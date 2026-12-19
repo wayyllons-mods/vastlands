@@ -29,6 +29,12 @@ Elevated Savanna, Jungle, & Plains, with nearby ocean.
 Elevated plains, Acacia, Birch & Oak forests, right on the ocean.
 921084619942216228
 
+Large hilled plains, forest, near water, with large rivers.
+16085872231271792
+
+Large, gently sloped elevated plains with nearby ocean, with nearby poplar forest, swamp, old growth birch, oak forest.
+-2061709377585553461
+
 Elevated Ice Spikes, Snowplains, & Taiga.
 4284062631164431294
 
