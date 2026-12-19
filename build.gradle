@@ -1,0 +1,7 @@
+// Root: shared config only. Data-only mod, no Java sources.
+subprojects {
+    apply plugin: 'base'
+    group = mod_group
+    version = "${mod_version}+${minecraft_version}"
+    base.archivesName = "${mod_id}-${project.name}"
+}

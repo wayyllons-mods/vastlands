@@ -1,0 +1,21 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version as int)
+}
+
+neoForge {
+    version = neoforge_version
+}
+
+processResources {
+    from(project(':common').file('src/main/resources'))
+    inputs.property 'version', mod_version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand 'version': mod_version, 'minecraft_version': minecraft_version,
+               'description': mod_description, 'license': mod_license, 'name': mod_name, 'id': mod_id
+    }
+    exclude '**/.keep'
+}

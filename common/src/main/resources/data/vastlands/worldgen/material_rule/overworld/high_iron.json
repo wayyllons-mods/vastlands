@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:ore_vein",
+  "ore_block": "minecraft:iron_ore",
+  "raw_ore_block": "minecraft:iron_ore",
+  "filler_block": "minecraft:stone",
+  "raw_ore_chance": 0.0,
+  "density": {
+    "type": "minecraft:range_choice",
+    "input": "minecraft:y",
+    "min_inclusive": 300.0,
+    "max_exclusive": 640.0,
+    "when_in_range": {
+      "type": "minecraft:range_choice",
+      "input": {
+        "type": "minecraft:noise",
+        "noise": "vastlands:ore_iron_high",
+        "xz_scale": 1.0,
+        "y_scale": 1.0
+      },
+      "min_inclusive": 0.66,
+      "max_exclusive": 1000000.0,
+      "when_in_range": {
+        "type": "minecraft:gradient",
+        "axis": "y",
+        "from_coordinate": 300,
+        "from_value": 0.0,
+        "to_coordinate": 400,
+        "to_value": 0.5
+      },
+      "when_out_of_range": 0.0
+    },
+    "when_out_of_range": 0.0
+  },
+  "richness": 0.5,
+  "filler_gap": -1.0
+}

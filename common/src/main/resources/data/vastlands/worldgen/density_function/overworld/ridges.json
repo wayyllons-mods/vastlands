@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:noise",
+    "noise": "vastlands:ridge",
+    "shift_x": "vastlands:overworld/shift_x",
+    "shift_z": "vastlands:overworld/shift_z",
+    "xz_scale": 0.03125,
+    "y_scale": 0.0
+  }
+}

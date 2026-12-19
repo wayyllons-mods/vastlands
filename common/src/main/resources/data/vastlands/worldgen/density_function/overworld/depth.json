@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:gradient",
+    "axis": "y",
+    "from_coordinate": -64,
+    "from_value": 1.5,
+    "to_coordinate": 640,
+    "to_value": -4.0
+  },
+  "right": "vastlands:overworld/offset"
+}
