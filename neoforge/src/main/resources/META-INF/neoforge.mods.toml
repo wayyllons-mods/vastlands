@@ -6,6 +6,9 @@ version = "${version}"
 displayName = "${name}"
 description = "${description}"
 
+[[mixins]]
+config = "vastlands.mixins.json"
+
 [[dependencies.${id}]]
 modId = "minecraft"
 type = "required"

@@ -10,6 +10,8 @@ repositories {
     maven { url = 'https://maven.fabricmc.net/' }
 }
 
+sourceSets.main.java.srcDir project(':common').file('src/main/java')
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"

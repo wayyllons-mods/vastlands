@@ -1,4 +1,4 @@
-// Root: shared config only. Data-only mod, no Java sources.
+// Root: shared config only. Worldgen is data; the only code is one shared mixin in :common/src/main/java.
 subprojects {
     apply plugin: 'base'
     group = mod_group

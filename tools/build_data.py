@@ -25,7 +25,7 @@ PARAMS = {
     # horizontal scale factors relative to vanilla (vanilla xz_scale is 0.25). Bigger climate scales =
     # bigger biomes (far fewer tiny biome patches); ridges are scaled most so river valleys are broad.
     'scale_continents': 2.5, 'scale_erosion': 4.0, 'scale_ridges': 8.0,
-    'scale_temperature': 3.0, 'scale_vegetation': 3.0,
+    'scale_temperature': 1.25, 'scale_vegetation': 1.25,
     # domain warp: vanilla warp amplitude (in noise units) with a 4x longer wavelength
     'shift_scale': 1.0, 'shift_octave_shift': -2,
     # continentalness = detail*w + mega*w + rift term, then bias remap (raw -> raw - bias above -0.6)
@@ -52,8 +52,13 @@ PARAMS = {
     'ocean_deepen': [(-1.1, 0.0), (-1.05, -38.0), (-1.0, -52.0), (-0.85, -50.0), (-0.6, -46.0), (-0.455, -40.0),
                      (-0.3, -32.0), (-0.19, -9.0), (-0.16, 0.0)],
     'trench_depth': -22.0, 'trench_halfwidth': 0.09,
+    # lower bound on ocean deepening + trench offset (blocks): keeps the solid floor above the lava aquifer (>= Y-48)
+    'ocean_floor_clamp': -60.0,
     # biome-side weirdness remap: |ridges| <= river_band_raw maps to vanilla river band 0.05
     'river_band_raw': 0.0225,
+    # biome variant (weirdness sign) scale; 0 = use terrain ridge sign
+    'variant_scale': 1.5,
+    'biome_erosion_jitter': 0.6, 'biome_erosion_scale': 1.3,
     # top slide (vanilla 240..256)
     'top_slide': (600, 624),
     # biome depth: terrain offset clamped to this height so cave biomes keep vanilla-like Y ranges;
@@ -263,7 +268,29 @@ write(DF + 'vegetation.json', climate_noise('vegetation', P['scale_vegetation'])
 # biome-side weirdness: widen the river band (|w|<0.05) to |ridges| < river_band_raw
 rb = P['river_band_raw']
 bw_pts = [(-1.2, -1.2), (-1.0, -1.0), (-0.3, -0.2666), (-rb, -0.05), (0.0, 0.0), (rb, 0.05), (0.3, 0.2666), (1.0, 1.0), (1.2, 1.2)]
-write(DF + 'biome_ridges.json', spline_df(ref('ridges'), bw_pts))
+if P['biome_erosion_jitter']:
+    # Biome-only erosion: identical to terrain erosion in mountains (< -0.375) and wetlands (> 0.45),
+    # but in the ordinary-land middle band a faster noise is mixed in so plains/forest-type slices
+    # are not stretched 4x like the terrain erosion.
+    noise_copy('erosion', 'erosion_detail')
+    # The result is clamped inside the band so mountain / windswept / swamp slices never appear on
+    # terrain that was not shaped for them.
+    k = P['biome_erosion_jitter']
+    jit = {'type': 'minecraft:clamp', 'min': -0.37, 'max': 0.445,
+           'input': add(ref('erosion'), mul(climate_noise('erosion_detail', P['biome_erosion_scale']), k))}
+    write(DF + 'biome_erosion.json', {'type': 'minecraft:range_choice', 'input': ref('erosion'),
+          'min_inclusive': -0.375, 'max_exclusive': 0.45, 'when_in_range': jit, 'when_out_of_range': ref('erosion')})
+if P['variant_scale']:
+    # Biome-only weirdness: magnitude follows the terrain ridges (river band, valley/peak slices stay
+    # consistent with the terrain), but the sign - which only picks vanilla's biome *variants* - comes
+    # from a faster noise so variant regions are not stretched 8x like the terrain ridges.
+    noise_copy('ridge', 'variant')
+    write(DF + 'biome_variant_sign.json', {'type': 'minecraft:range_choice',
+          'input': climate_noise('variant', P['variant_scale']), 'min_inclusive': -1000000.0, 'max_exclusive': 0.0,
+          'when_in_range': -1.0, 'when_out_of_range': 1.0})
+    write(DF + 'biome_ridges.json', mul(absf(spline_df(ref('ridges'), bw_pts)), ref('biome_variant_sign')))
+else:
+    write(DF + 'biome_ridges.json', spline_df(ref('ridges'), bw_pts))
 
 # vanilla shape splines with our coordinates
 van_offset = vload('worldgen/density_function/overworld/offset.json')
@@ -305,7 +332,8 @@ th = P['trench_halfwidth']
 trench_r = spline(ar, [(0.0, P['trench_depth'] / 128.0), (th, 0.0)], derivs=[0, 0])
 T = {'type': 'minecraft:spline', 'spline': spline(ref('continents'), [(-1.06, 0.0), (-1.0, trench_r), (-0.62, trench_r), (-0.5, 0.0)], derivs=[0, 0, 0, 0])}
 
-terrain = add(H, add(uplift, add(D, T)))
+DT = {'type': 'minecraft:max', 'left': add(D, T), 'right': P['ocean_floor_clamp'] / 128.0}
+terrain = add(H, add(uplift, DT))
 write(DF + 'offset_terrain.json', cache(terrain))
 write(DF + 'offset.json', cache({'type': 'minecraft:lerp', 'alpha': {'type': 'minecraft:blend_alpha'},
                                  'first': {'type': 'minecraft:blend_offset'},
@@ -390,7 +418,7 @@ ns['noise_router'] = {
     'chunk_surface_level': ref('chunk_surface_level'),
     'continents': ref('continents'),
     'depth': ref('biome_depth'),
-    'erosion': ref('erosion'),
+    'erosion': ref('biome_erosion') if P['biome_erosion_jitter'] else ref('erosion'),
     'final_density': ref('final_density'),
     'ridges': ref('biome_ridges'),
     'temperature': ref('temperature'),

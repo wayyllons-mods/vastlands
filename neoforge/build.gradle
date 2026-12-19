@@ -10,6 +10,8 @@ neoForge {
     version = neoforge_version
 }
 
+sourceSets.main.java.srcDir project(':common').file('src/main/java')
+
 processResources {
     from(project(':common').file('src/main/resources'))
     inputs.property 'version', mod_version

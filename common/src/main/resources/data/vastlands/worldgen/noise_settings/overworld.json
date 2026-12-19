@@ -82,7 +82,7 @@
     "chunk_surface_level": "vastlands:overworld/chunk_surface_level",
     "continents": "vastlands:overworld/continents",
     "depth": "vastlands:overworld/biome_depth",
-    "erosion": "vastlands:overworld/erosion",
+    "erosion": "vastlands:overworld/biome_erosion",
     "final_density": "vastlands:overworld/final_density",
     "ridges": "vastlands:overworld/biome_ridges",
     "temperature": "vastlands:overworld/temperature",

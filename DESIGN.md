@@ -50,7 +50,7 @@ splines (copied with coordinates re-pointed at Vastlands climate noises) and bui
 
 ### Horizontal scale and continents
 Climate noises are vastlands copies of the vanilla noise defs with lower `xz_scale`: continentalness
-detail 2.5x, erosion 4x, ridges/weirdness 8x, temperature/humidity 3x. Domain warp (`vastlands:shift`)
+detail 2.5x, erosion 4x, ridges/weirdness 8x (terrain), temperature/humidity 1.25x. Domain warp (`vastlands:shift`)
 has 4x the vanilla wavelength and vanilla amplitude in noise units (2x warp amplitude shredded rivers).
 
 Continentalness = 0.32 * detail + 0.1 * mega + 2.9 * (min(|n1|,|n2|) - 0.175), remapped with a bias of
@@ -63,6 +63,12 @@ Biome source and terrain read the same `continents` and `erosion`. The biome sou
 values: `biome_ridges` (monotone remap of ridges so |r| < 0.0225 maps to vanilla's river band |w| < 0.05,
 i.e. rivers ~2.2x vanilla width after the 8x scale) and `biome_depth` (terrain depth with offset capped at
 Y120 and -0.1 bias, so cave biomes keep vanilla-like Y ranges under tall terrain and never show at the surface).
+Biome size (retuned after feedback that 3x biomes were too large): the biome source gets
+`biome_erosion` = terrain erosion, except inside the ordinary-land band (-0.375..0.45) where a 1.3x-scale
+erosion noise (x0.6) is mixed in and the result is clamped back into the band. So mountain, windswept and
+swamp slices still only appear where the terrain is shaped for them. `biome_ridges` keeps the terrain
+|ridges| magnitude (river band, valley/peak slices), but its sign, which only picks vanilla's biome
+variants, comes from a 1.5x-scale noise (`biome_variant_sign`).
 No custom multi-noise parameter list was needed (biome_source stays `preset: minecraft:overworld`).
 
 ## Material rules
@@ -78,12 +84,16 @@ below ~Y520/600; taiga (0.25) gets snow above ~Y160 (vanilla behaviour at that a
 16384 blocks, step 32 (vanilla 12345 / 777 -> Vastlands 12345 / 777):
 * ocean-biome share 31.9% / 30.6% -> 43.6% / 46.8%
 * land height p50 71/70 -> 149/150; p90 108/104 -> 261/252; p99 149/137 -> 424/351; max 255/232 -> 598/454
-* ocean floor p50 49/49 -> 18/19 (p10 -8; min about -50)
+* ocean floor p50 49/49 -> 18/19 (p10 -8)
 * mean land slope 0.274/0.276 -> 0.265/0.271
 * river biome width median 24/24 -> 52/48; water channel 24/24 -> 60/48
-* tiny land-biome patches 13.97/13.36 per km2 -> 0.92/1.06; area-weighted median land patch 0.14 -> 2.2 km2.
-  The plain component median is about the same as vanilla (3072 vs 4096 blocks2) because single-cell slivers along
-  rivers and beaches still make up most of the components.
+* biome size: the median land-biome patch, weighted by area (the patch a random land point sits in), is
+  0.14 km2 in vanilla. It was 2.2 km2 in the first version (3x temperature/humidity, judged too large) and
+  is now 0.55 / 0.59 km2 (~4x vanilla area). Tiny land patches (<128x128) per km2: 13.97/13.36 -> 2.55/2.54.
+  `tools/patch.py <raw-dir>` computes the patch metric from a harness `--raw` grid.
+* Biome/terrain consistency: peaks/slopes/grove biome heights are unchanged (snowy_slopes p10 430, jagged
+  peaks p50 ~528). Swamps stay in the low basins and beaches stay at 63-70. Every vanilla surface biome
+  still appears; deep_dark only generates underground.
 
 49152 blocks, step 64:
 * ocean-biome share 45.3% / 53.7%; largest connected ocean 62% / 99% of ocean
@@ -97,13 +107,27 @@ Snapshots: `tools/metrics/`.
 * Ocean share varies by region (45-61% across 49k windows) because continents are very large features.
 * High-altitude ore densities are estimated, not measured in-game.
 * Taiga above ~Y160 is snowy (a vanilla altitude rule, kept as is).
-* Singleplayer: the overworld uses the custom `vastlands:overworld` dimension type, so vanilla marks the world
-  generation lifecycle experimental (`WorldDimensions.isStableOverworld` only accepts `minecraft:overworld`/
-  `overworld_caves` types). The client shows the "Experimental Settings" confirm on Create and a backup prompt on
-  every load (Fabric API does not suppress it). Avoiding it needs overriding `minecraft:dimension_type/overworld`
-  (which would also raise build height/clouds in existing and "Vanilla Default" worlds) or code. Servers unaffected.
 * Deepest trench floors reach Y -55, one block into the vanilla lava-aquifer level (-54): a few lava blocks touch
   ocean water there (141 contact blocks in ~800 deep-ocean chunks, seed 12345); they turn to obsidian on update.
+
+## Resolved: singleplayer "experimental" warning
+Cause: `WorldDimensions.bake` gives each level stem a lifecycle via `checkStability`; `isStableOverworld` only
+accepts the `minecraft:overworld`/`overworld_caves` dimension types (plus a stable overworld multi-noise biome
+source; noise settings are not checked). `vastlands:overworld` therefore made the LEVEL_STEM registry, and
+with it `allRegistriesLifecycle()`/`worldGenSettingsLifecycle()`, experimental: Create World asked for
+confirmation, every load asked for a backup and the world list showed "Experimental". Datapack registries
+themselves load as stable. NeoForge only remembers the confirmation per world (load prompt skipped after
+creation); the create-time confirmation and list label remained, so both loaders need the fix.
+Fix: `common/src/main/java/dev/vastlands/mixin/WorldDimensionsMixin.java` (config `vastlands.mixins.json`,
+registered in `fabric.mod.json` `mixins` and `neoforge.mods.toml` `[[mixins]]`; both loader builds add
+`:common`'s java dir as a source dir). It injects at RETURN of `isStableOverworld` and returns true only
+when the type is `vastlands:overworld` and vanilla's biome-source check passes, i.e. `vastlands:overworld` is
+treated exactly like `minecraft:overworld`. Anything else stays experimental: extra/missing dimensions, other
+custom dimension types, custom biome lists, and experimental feature flags (checked separately by the client).
+NeoForge needs no `@Mod` class. Verified on dedicated servers (both loaders) with a probe mixin printing
+`worldGenSettingsLifecycle()`: Vastlands -> stable (new and reloaded world); same jar without the mixin ->
+experimental; Vastlands + datapack adding a dimension / custom overworld biome list / other dimension type ->
+experimental; vanilla -> stable. Probe and test packs: `/home/claude/lt` (not shipped).
 
 ## In-game verification (Fabric 0.20.1 + Fabric API 0.170.0, NeoForge 26.3.0.119 dedicated servers)
 ~12k chunks generated on seeds 12345/777, parsed from region files: temperate ground at Y125-200 is 97-99% grass/dirt;
