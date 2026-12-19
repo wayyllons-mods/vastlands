@@ -29,6 +29,9 @@ Elevated Savanna, Jungle, & Plains, with nearby ocean.
 Elevated Ice Spikes, Snowplains, & Taiga.
 4284062631164431294
 
+Elevated Bad Lands w/ badlands forests, Large sloped jungle
+4032725538215315510
+
 License: MIT
 
 
