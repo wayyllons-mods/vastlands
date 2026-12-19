@@ -26,6 +26,9 @@ Output:
 Elevated Savanna, Jungle, & Plains, with nearby ocean.
 -1589742820976283960
 
+Elevated plains, Acacia, Birch & Oak forests, right on the ocean.
+921084619942216228
+
 Elevated Ice Spikes, Snowplains, & Taiga.
 4284062631164431294
 
