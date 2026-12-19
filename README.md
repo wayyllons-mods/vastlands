@@ -20,10 +20,6 @@ Output:
 - `fabric/build/libs/vastlands-fabric-0.2.0+26.3.jar`
 - `neoforge/build/libs/vastlands-neoforge-0.2.0+26.3.jar`
 
-License: MIT
-
-
-
 ## Cool Seeds
 -# Some cool seeds when using the mod.
 
@@ -32,3 +28,8 @@ Elevated Savanna, Jungle, & Plains, with nearby ocean.
 
 Elevated Ice Spikes, Snowplains, & Taiga.
 4284062631164431294
+
+License: MIT
+
+
+
