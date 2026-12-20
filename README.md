@@ -2,23 +2,45 @@
 
 Bigger oceans, wider rivers, higher and smoother terrain, world height -64 to 640.
 
-Worldgen mod for Minecraft Java 26.3, for Fabric and NeoForge. The worldgen is pure data
-(`common/src/main/resources/data/`); the only code is one small shared mixin
-(`common/src/main/java/dev/vastlands/mixin/WorldDimensionsMixin.java`) that keeps Vastlands worlds from being
-flagged "experimental" in singleplayer. Both are packaged into each loader jar.
+Worldgen mod for Minecraft Java 26.3 and 26.4, for Fabric and NeoForge. The worldgen is pure data
+(`versions/<mc>/resources/data/`, generated per Minecraft version by `tools/build_data.py`); the only code is one
+small shared mixin (`common/src/main/java/dev/vastlands/mixin/WorldDimensionsMixin.java`) that keeps Vastlands
+worlds from being flagged "experimental" in singleplayer. Both are packaged into each loader jar.
+
+## Which jar to use
+Each jar only loads on its own Minecraft version (the loaders refuse the others).
+
+| Minecraft | Fabric | NeoForge |
+|---|---|---|
+| 26.3 | `vastlands-fabric-0.2.0+26.3.jar` | `vastlands-neoforge-0.2.0+26.3.jar` |
+| 26.4, 26.4.1 | `vastlands-fabric-0.2.0+26.4.jar` | `vastlands-neoforge-0.2.0+26.4.jar` |
+
+The terrain is the same on both versions. 26.4's new ice caves also generate in Vastlands worlds
+(see DESIGN.md for details).
 
 ## Requirements
-- Fabric: Fabric Loader and Fabric API (for loading the mod's data as a data pack).
+- Fabric: Fabric Loader 0.19+ and Fabric API (for loading the mod's data as a data pack).
+  Tested with Loader 0.20.1, Fabric API 0.170.0+26.3 / 0.169.4+26.4 / 0.170.0+26.4.1.
 - NeoForge: nothing extra (no `@Mod` class; the mixin is registered via `[[mixins]]` in `neoforge.mods.toml`).
+  Tested with NeoForge 26.3.0.119, 26.4.0.34-beta and 26.4.1.4-beta.
 
 ## Build
-Needs JDK 25 (Gradle toolchain is set to 25).
+Needs JDK 25 (Gradle toolchain is set to 25). One build produces all four jars:
 
     ./gradlew build
 
 Output:
-- `fabric/build/libs/vastlands-fabric-0.2.0+26.3.jar`
-- `neoforge/build/libs/vastlands-neoforge-0.2.0+26.3.jar`
+- `fabric/26.3/build/libs/vastlands-fabric-0.2.0+26.3.jar`
+- `neoforge/26.3/build/libs/vastlands-neoforge-0.2.0+26.3.jar`
+- `fabric/26.4/build/libs/vastlands-fabric-0.2.0+26.4.jar`
+- `neoforge/26.4/build/libs/vastlands-neoforge-0.2.0+26.4.jar`
+
+Layout: each `(loader, Minecraft version)` pair is a Gradle subproject (`:fabric-26.4`, ...) in `<loader>/<mc>/`.
+They all use the shared `fabric/build.gradle` or `neoforge/build.gradle`. Version-specific inputs are in `versions/<mc>/`:
+`version.properties` (Minecraft, loader and Fabric API versions, metadata ranges) and `resources/` (generated
+worldgen data, lang and `pack.mcmeta`). To add a Minecraft version, dump its vanilla data, add an entry to
+`MC_VERSIONS` in `tools/build_data.py`, run `python3 -I tools/build_data.py --mc <mc>`, and add
+`versions/<mc>/version.properties`.
 
 ## Cool Seeds
 -# Some cool seeds when using the mod.

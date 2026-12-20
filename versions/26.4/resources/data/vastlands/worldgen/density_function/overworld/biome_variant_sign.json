@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:range_choice",
+  "input": {
+    "type": "minecraft:noise",
+    "noise": "vastlands:variant",
+    "shift_x": "vastlands:overworld/shift_x",
+    "shift_z": "vastlands:overworld/shift_z",
+    "xz_scale": 0.16666666666666666,
+    "y_scale": 0.0
+  },
+  "min_inclusive": -1000000.0,
+  "max_exclusive": 0.0,
+  "when_in_range": -1.0,
+  "when_out_of_range": 1.0
+}

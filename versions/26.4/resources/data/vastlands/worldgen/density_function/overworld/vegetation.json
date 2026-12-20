@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:noise",
+  "noise": "vastlands:vegetation",
+  "shift_x": "vastlands:overworld/shift_x",
+  "shift_z": "vastlands:overworld/shift_z",
+  "xz_scale": 0.2,
+  "y_scale": 0.0
+}

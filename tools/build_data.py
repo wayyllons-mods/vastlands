@@ -1,20 +1,46 @@
 #!/usr/bin/env python3
-"""Generates all Vastlands worldgen data from the vanilla 26.3 data dump.
+"""Generates all Vastlands worldgen data from a vanilla data dump, per Minecraft version.
 
-Usage: python3 -I tools/build_data.py [--vanilla /home/claude/vanilla-26.3/gen] [--out common/src/main/resources]
+Usage: python3 -I tools/build_data.py --mc 26.3|26.4 [--vanilla /home/claude/vanilla-<mc>/gen] [--out versions/<mc>/resources]
+       python3 -I tools/build_data.py --mc all
 
 Every vanilla-derived file is read from the vanilla dump and transformed here, so the
 mod can be regenerated for a new Minecraft version by re-dumping vanilla data and
-re-running this script. Tuning knobs are collected in the PARAMS block below.
+re-running this script. Tuning knobs are collected in the PARAMS block below; they are
+shared by all Minecraft versions (the design is identical, only vanilla formats differ).
+Per-version differences are handled structurally (copied from that version's vanilla files)
+and listed in MC_VERSIONS.
 """
-import argparse, copy, json, os, shutil, sys
+import argparse, copy, json, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..'))
+# Supported Minecraft versions: pack formats (from the server jar's version.json) and notes.
+#  26.3: data 121, resource 97.1. noise_settings has default_block; density functions use `interpolated`.
+#  26.4: data 129, resource 104. default_block removed (the vanilla material rule ends with an explicit stone
+#        rule, which we copy); `interpolated` -> `upscale` (copied as-is); new cave biome minecraft:ice_caves
+#        (in the hardcoded overworld biome parameter list; its surface rules are reached through the vanilla
+#        surface/underground rules we reference); debug_functions labels renamed (copied from vanilla).
+MC_VERSIONS = {
+    '26.3': {'data_format': 121, 'resource_format': 97},
+    '26.4': {'data_format': 129, 'resource_format': 104},
+}
 ap = argparse.ArgumentParser()
-ap.add_argument('--vanilla', default='/home/claude/vanilla-26.3/gen')
-ap.add_argument('--out', default=os.path.join(HERE, '..', 'common', 'src', 'main', 'resources'))
+ap.add_argument('--mc', default='all', choices=sorted(MC_VERSIONS) + ['all'])
+ap.add_argument('--vanilla', default=None, help='vanilla data dump (default /home/claude/vanilla-<mc>/gen)')
+ap.add_argument('--out', default=None, help='output resources dir (default versions/<mc>/resources)')
 ap.add_argument('--params', default=None, help='optional JSON file overriding PARAMS')
 args = ap.parse_args()
+if args.mc == 'all':
+    if args.vanilla or args.out:
+        sys.exit('--vanilla/--out cannot be combined with --mc all')
+    for v in sorted(MC_VERSIONS):
+        cmd = [sys.executable, '-I', os.path.abspath(__file__), '--mc', v] + (['--params', args.params] if args.params else [])
+        subprocess.run(cmd, check=True)
+    sys.exit(0)
+MC = args.mc
+args.vanilla = args.vanilla or f'/home/claude/vanilla-{MC}/gen'
+args.out = args.out or os.path.join(ROOT, 'versions', MC, 'resources')
 
 # ----------------------------------------------------------------------------------
 # PARAMS (all heights in blocks; "s" units are (height-63.5)/128 as in vanilla offset)
@@ -394,9 +420,15 @@ def high_ore(noise, ylo, yfull, yhi, thr, prob, richness, block):
     return {'type': 'minecraft:ore_vein', 'ore_block': block, 'raw_ore_block': block, 'filler_block': 'minecraft:stone',
             'raw_ore_chance': 0.0, 'density': dens, 'richness': richness, 'filler_gap': -1.0}
 
-seq = ['minecraft:bedrock_floor', 'minecraft:overworld/copper_ore_vein', 'minecraft:overworld/iron_ore_vein',
-       {'type': 'minecraft:condition', 'if_true': {'type': 'minecraft:above_preliminary_surface'},
-        'then_run': f'{NS}:overworld/surface'}]
+# Top-level sequence = vanilla's, with the surface rule re-pointed and the high-altitude ores inserted just
+# before the underground rule (26.4 adds a trailing stone rule, replacing noise_settings.default_block).
+van_seq = vload('worldgen/material_rule/overworld.json')['sequence']
+SURF_COND = {'type': 'minecraft:condition', 'if_true': {'type': 'minecraft:above_preliminary_surface'},
+             'then_run': 'minecraft:overworld/surface'}
+assert SURF_COND in van_seq and 'minecraft:overworld/underground' in van_seq, 'unexpected vanilla overworld material rule'
+ui = van_seq.index('minecraft:overworld/underground')
+seq = [dict(SURF_COND, then_run=f'{NS}:overworld/surface') if r == SURF_COND else r for r in van_seq[:ui]]
+tail = van_seq[ui:]
 if P['high_ores']:
     write(f'{NS}/worldgen/material_rule/overworld/high_coal.json',
           high_ore('ore_coal_high', 200, 300, TOP, 0.62, 0.55, 0.55, 'minecraft:coal_ore'))
@@ -406,7 +438,7 @@ if P['high_ores']:
           {'type': 'minecraft:condition', 'if_true': {'type': 'minecraft:biome', 'biome_is': MOUNTAIN_BIOMES},
            'then_run': high_ore('ore_emerald_high', 380, 460, TOP, 0.80, 0.35, 0.35, 'minecraft:emerald_ore')})
     seq += [f'{NS}:overworld/high_emerald', f'{NS}:overworld/high_iron', f'{NS}:overworld/high_coal']
-seq.append('minecraft:overworld/underground')
+seq += tail
 write(f'{NS}/worldgen/material_rule/overworld.json', {'type': 'minecraft:sequence', 'sequence': seq})
 
 # ================================================================ noise settings
@@ -425,10 +457,10 @@ ns['noise_router'] = {
     'vegetation': ref('vegetation'),
 }
 ns['aquifers'] = replace_refs(ns['aquifers'], REFMAP)
-ns['debug_functions'] = [
-    {'label': 'N', 'function': ref('final_density')}, {'label': 'C', 'function': ref('continents')},
-    {'label': 'E', 'function': ref('erosion')}, {'label': 'W', 'function': ref('ridges')},
-    {'label': 'D', 'function': ref('depth')}, {'label': 'PS', 'function': ref('preliminary_surface_level')}]
+# debug labels are taken from the vanilla entries for the same functions (26.3 "N", 26.4 "Final Density", ...)
+van_label = {d['function']: d['label'] for d in ns['debug_functions'] if isinstance(d['function'], str)}
+ns['debug_functions'] = [{'label': van_label[f'minecraft:overworld/{n}'], 'function': ref(n)} for n in
+                         ['final_density', 'continents', 'erosion', 'ridges', 'depth', 'preliminary_surface_level']]
 spawn_map = {'minecraft:overworld/continents': ref('continents'), 'minecraft:overworld/erosion': ref('erosion'),
              'minecraft:overworld/ridges': ref('ridges'), 'minecraft:overworld/temperature': ref('temperature'),
              'minecraft:overworld/vegetation': ref('vegetation')}
@@ -459,4 +491,13 @@ lp = os.path.join(OUT, 'assets', NS, 'lang', 'en_us.json')
 os.makedirs(os.path.dirname(lp), exist_ok=True)
 json.dump(lang, open(lp, 'w'), indent=2)
 
-print(f'wrote {len(written)} data files under {DATA}')
+# ================================================================ pack.mcmeta (this jar's Minecraft version only)
+# One pack.mcmeta serves both the data pack and the resource pack (lang) of the mod; the range spans this
+# version's resource and data formats. Loader metadata restricts each jar to its own Minecraft version.
+fmt = MC_VERSIONS[MC]
+with open(os.path.join(OUT, 'pack.mcmeta'), 'w') as f:
+    json.dump({'pack': {'description': 'Vastlands: bigger oceans, wider rivers, higher terrain',
+                        'min_format': fmt['resource_format'], 'max_format': fmt['data_format']}}, f, indent=2)
+    f.write('\n')
+
+print(f'[{MC}] wrote {len(written)} data files under {DATA}')

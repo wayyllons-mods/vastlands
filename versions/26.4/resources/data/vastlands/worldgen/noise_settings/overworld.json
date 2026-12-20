@@ -1,0 +1,137 @@
+{
+  "aquifers": {
+    "barrier": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:aquifer_barrier",
+      "xz_scale": 1.0,
+      "y_scale": 0.5
+    },
+    "exclusion": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:sub",
+        "left": -0.225,
+        "right": "vastlands:overworld/erosion"
+      },
+      "right": {
+        "type": "minecraft:max",
+        "left": {
+          "type": "minecraft:sub",
+          "left": "vastlands:overworld/depth",
+          "right": 0.9
+        },
+        "right": 0.0
+      }
+    },
+    "fluid_level_floodedness": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:aquifer_fluid_level_floodedness",
+      "xz_scale": 1.0,
+      "y_scale": 0.67
+    },
+    "fluid_level_spread": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:aquifer_fluid_level_spread",
+      "xz_scale": 1.0,
+      "y_scale": 0.7142857142857143
+    },
+    "lava": {
+      "type": "minecraft:noise",
+      "noise": "minecraft:aquifer_lava",
+      "xz_scale": 1.0,
+      "y_scale": 1.0
+    },
+    "surface_level": "vastlands:overworld/preliminary_surface_level"
+  },
+  "debug_functions": [
+    {
+      "label": "Final Density",
+      "function": "vastlands:overworld/final_density"
+    },
+    {
+      "label": "Continents",
+      "function": "vastlands:overworld/continents"
+    },
+    {
+      "label": "Erosion",
+      "function": "vastlands:overworld/erosion"
+    },
+    {
+      "label": "Ridges",
+      "function": "vastlands:overworld/ridges"
+    },
+    {
+      "label": "Depth",
+      "function": "vastlands:overworld/depth"
+    },
+    {
+      "label": "Prelim Surface",
+      "function": "vastlands:overworld/preliminary_surface_level"
+    }
+  ],
+  "default_fluid": "minecraft:water",
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "material_rule": "vastlands:overworld",
+  "noise": {
+    "min_y": -64,
+    "height": 704
+  },
+  "noise_router": {
+    "chunk_surface_level": "vastlands:overworld/chunk_surface_level",
+    "continents": "vastlands:overworld/continents",
+    "depth": "vastlands:overworld/biome_depth",
+    "erosion": "vastlands:overworld/biome_erosion",
+    "final_density": "vastlands:overworld/final_density",
+    "ridges": "vastlands:overworld/biome_ridges",
+    "temperature": "vastlands:overworld/temperature",
+    "vegetation": "vastlands:overworld/vegetation"
+  },
+  "sea_level": 63,
+  "spawn_target": [
+    {
+      "vastlands:overworld/continents": [
+        -0.11,
+        1.0
+      ],
+      "vastlands:overworld/erosion": [
+        -1.0,
+        1.0
+      ],
+      "vastlands:overworld/ridges": [
+        -1.0,
+        -0.16
+      ],
+      "vastlands:overworld/temperature": [
+        -1.0,
+        1.0
+      ],
+      "vastlands:overworld/vegetation": [
+        -1.0,
+        1.0
+      ]
+    },
+    {
+      "vastlands:overworld/continents": [
+        -0.11,
+        1.0
+      ],
+      "vastlands:overworld/erosion": [
+        -1.0,
+        1.0
+      ],
+      "vastlands:overworld/ridges": [
+        0.16,
+        1.0
+      ],
+      "vastlands:overworld/temperature": [
+        -1.0,
+        1.0
+      ],
+      "vastlands:overworld/vegetation": [
+        -1.0,
+        1.0
+      ]
+    }
+  ]
+}

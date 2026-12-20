@@ -1,0 +1,6 @@
+grid 128x128 step 128, water-topped columns 51.8%
+minecraft:deep_dark        columns 12.32%  samples   15900  Y p5/p50/p95 -64/-48/-28  max -28  depth-below-surface p5/p50/p95 164/263/474 min 113
+minecraft:dripstone_caves  columns 14.50%  samples   35984  Y p5/p50/p95 -16/36/80  max 92  depth-below-surface p5/p50/p95 63/177/389 min 11
+minecraft:ice_caves        columns  3.34%  samples    3025  Y p5/p50/p95 -64/-32/32  max 60  depth-below-surface p5/p50/p95 56/77/98 min 26
+minecraft:lush_caves       columns 16.44%  samples   22522  Y p5/p50/p95 -60/4/64  max 92  depth-below-surface p5/p50/p95 48/83/215 min 1
+minecraft:sulfur_caves     columns  4.47%  samples    6577  Y p5/p50/p95 -60/28/72  max 92  depth-below-surface p5/p50/p95 57/113/196 min 4

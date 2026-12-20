@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:lerp",
+    "alpha": {
+      "type": "minecraft:blend_alpha"
+    },
+    "first": {
+      "type": "minecraft:blend_offset"
+    },
+    "second": {
+      "type": "minecraft:add",
+      "left": -0.50375,
+      "right": "vastlands:overworld/offset_terrain"
+    }
+  }
+}

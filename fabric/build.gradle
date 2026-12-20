@@ -1,5 +1,6 @@
+// Shared by :fabric-<mc> (project dir fabric/<mc>); version-specific values come from versions/<mc>/version.properties.
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17.21'
+    id 'net.fabricmc.fabric-loom'
 }
 
 java {
@@ -10,7 +11,8 @@ repositories {
     maven { url = 'https://maven.fabricmc.net/' }
 }
 
-sourceSets.main.java.srcDir project(':common').file('src/main/java')
+sourceSets.main.java.srcDirs = [project(':common').file('src/main/java')]
+sourceSets.main.resources.srcDirs = [file('../src/main/resources')]
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
@@ -20,10 +22,10 @@ dependencies {
 
 processResources {
     from(project(':common').file('src/main/resources'))
-    inputs.property 'version', mod_version
-    filesMatching('fabric.mod.json') {
-        expand 'version': mod_version, 'minecraft_version': minecraft_version,
-               'description': mod_description, 'license': mod_license, 'name': mod_name, 'id': mod_id
-    }
+    from(versionResources)
+    def props = ['version': project.version, 'minecraft_range': fabric_minecraft_range,
+                 'description': mod_description, 'license': mod_license, 'name': mod_name, 'id': mod_id]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
     exclude '**/.keep'
 }

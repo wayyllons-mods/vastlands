@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "vastlands:overworld/erosion",
+  "min_inclusive": -0.375,
+  "max_exclusive": 0.45,
+  "when_in_range": {
+    "type": "minecraft:clamp",
+    "min": -0.37,
+    "max": 0.445,
+    "input": {
+      "type": "minecraft:add",
+      "left": "vastlands:overworld/erosion",
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:noise",
+          "noise": "vastlands:erosion_detail",
+          "shift_x": "vastlands:overworld/shift_x",
+          "shift_z": "vastlands:overworld/shift_z",
+          "xz_scale": 0.1923076923076923,
+          "y_scale": 0.0
+        },
+        "right": 0.6
+      }
+    }
+  },
+  "when_out_of_range": "vastlands:overworld/erosion"
+}

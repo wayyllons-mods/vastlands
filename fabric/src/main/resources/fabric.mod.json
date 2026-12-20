@@ -9,7 +9,7 @@
   "environment": "*",
   "mixins": ["vastlands.mixins.json"],
   "depends": {
-    "minecraft": "~${minecraft_version}",
+    "minecraft": "${minecraft_range}",
     "fabricloader": ">=0.19.0",
     "fabric-resource-loader-v1": "*"
   }

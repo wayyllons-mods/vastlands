@@ -12,6 +12,6 @@ config = "vastlands.mixins.json"
 [[dependencies.${id}]]
 modId = "minecraft"
 type = "required"
-versionRange = "[${minecraft_version},)"
+versionRange = "${minecraft_range}"
 ordering = "NONE"
 side = "BOTH"

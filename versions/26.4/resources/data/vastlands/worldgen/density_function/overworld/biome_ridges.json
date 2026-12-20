@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:mul",
+  "left": {
+    "type": "minecraft:abs",
+    "input": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "vastlands:overworld/ridges",
+        "points": [
+          {
+            "location": -1.2,
+            "value": -1.2,
+            "derivative": 1.0
+          },
+          {
+            "location": -1.0,
+            "value": -1.0,
+            "derivative": 1.0189046227308278
+          },
+          {
+            "location": -0.3,
+            "value": -0.2666,
+            "derivative": 0.8761584567444864
+          },
+          {
+            "location": -0.0225,
+            "value": -0.05,
+            "derivative": 1.3371959322326883
+          },
+          {
+            "location": 0.0,
+            "value": 0.0,
+            "derivative": 2.2222222222222223
+          },
+          {
+            "location": 0.0225,
+            "value": 0.05,
+            "derivative": 1.3371959322326883
+          },
+          {
+            "location": 0.3,
+            "value": 0.2666,
+            "derivative": 0.8761584567444864
+          },
+          {
+            "location": 1.0,
+            "value": 1.0,
+            "derivative": 1.0189046227308278
+          },
+          {
+            "location": 1.2,
+            "value": 1.2,
+            "derivative": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "right": "vastlands:overworld/biome_variant_sign"
+}

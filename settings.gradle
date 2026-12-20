@@ -7,4 +7,18 @@ pluginManagement {
     }
 }
 rootProject.name = 'vastlands'
-include 'common', 'fabric', 'neoforge'
+include 'common'
+
+// One subproject per (loader, Minecraft version): :fabric-26.3, :neoforge-26.4, ...
+// Each lives in <loader>/<mc>/ (build output only) and uses the shared <loader>/build.gradle;
+// version-specific inputs are in versions/<mc>/ (version.properties + generated resources).
+def mcVersions = new File(settingsDir, 'versions').listFiles()
+        .findAll { new File(it, 'version.properties').file }*.name.sort()
+mcVersions.each { mc ->
+    ['fabric', 'neoforge'].each { loader ->
+        include "${loader}-${mc}"
+        def p = project(":${loader}-${mc}")
+        p.projectDir = new File(settingsDir, "${loader}/${mc}")
+        p.buildFileName = '../build.gradle'
+    }
+}
