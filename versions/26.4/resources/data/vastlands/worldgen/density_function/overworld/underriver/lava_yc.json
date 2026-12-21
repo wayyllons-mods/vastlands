@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": -54.5,
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:noise",
+        "noise": "vastlands:underriver_lava_level",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      },
+      "right": 1.0
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:sqrt",
+    "input": {
+      "type": "minecraft:max",
+      "left": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:square",
+          "input": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:mul",
+                "left": "vastlands:overworld/lake/c_ca",
+                "right": "vastlands:overworld/lake/c_dx"
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": "vastlands:overworld/lake/c_sa",
+                "right": "vastlands:overworld/lake/c_dz"
+              }
+            },
+            "right": "vastlands:overworld/lake/c_inv_e"
+          }
+        },
+        "right": {
+          "type": "minecraft:square",
+          "input": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:sub",
+              "left": {
+                "type": "minecraft:mul",
+                "left": "vastlands:overworld/lake/c_ca",
+                "right": "vastlands:overworld/lake/c_dz"
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": "vastlands:overworld/lake/c_sa",
+                "right": "vastlands:overworld/lake/c_dx"
+              }
+            },
+            "right": "vastlands:overworld/lake/c__e"
+          }
+        }
+      },
+      "right": 0.0
+    }
+  }
+}

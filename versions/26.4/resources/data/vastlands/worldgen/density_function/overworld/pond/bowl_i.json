@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:upscale",
+  "input": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/pond/t",
+    "min_inclusive": -1000000.0,
+    "max_exclusive": 0.0,
+    "when_in_range": {
+      "type": "minecraft:range_choice",
+      "input": "vastlands:overworld/pond/near",
+      "min_inclusive": 0.5,
+      "max_exclusive": 2.0,
+      "when_in_range": {
+        "type": "minecraft:range_choice",
+        "input": "vastlands:overworld/pond/valid",
+        "min_inclusive": 0.5,
+        "max_exclusive": 2.0,
+        "when_in_range": 1.0,
+        "when_out_of_range": 0.0
+      },
+      "when_out_of_range": 0.0
+    },
+    "when_out_of_range": 0.0
+  },
+  "x": {
+    "cell_size": 4,
+    "mode": "interpolate_linear"
+  },
+  "y": {
+    "cell_size": 8,
+    "mode": "interpolate_linear"
+  },
+  "z": {
+    "cell_size": 4,
+    "mode": "interpolate_linear"
+  }
+}

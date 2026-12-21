@@ -1,0 +1,46 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "vastlands:overworld/coast/biome_continents",
+  "min_inclusive": -0.2,
+  "max_exclusive": -0.105,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": {
+      "type": "minecraft:max",
+      "left": "vastlands:overworld/coast/delta_flats",
+      "right": "vastlands:overworld/coast/bars_w"
+    },
+    "min_inclusive": 0.5,
+    "max_exclusive": 10.0,
+    "when_in_range": 0.3,
+    "when_out_of_range": {
+      "type": "minecraft:lerp",
+      "alpha": {
+        "type": "minecraft:max",
+        "left": "vastlands:overworld/coast/cliff_bw",
+        "right": "vastlands:overworld/coast/fjord_zone"
+      },
+      "first": {
+        "type": "minecraft:range_choice",
+        "input": "vastlands:overworld/biome_erosion",
+        "min_inclusive": -0.375,
+        "max_exclusive": -0.2225,
+        "when_in_range": -0.2,
+        "when_out_of_range": "vastlands:overworld/biome_erosion"
+      },
+      "second": {
+        "type": "minecraft:min",
+        "left": "vastlands:overworld/biome_erosion",
+        "right": -0.26
+      }
+    }
+  },
+  "when_out_of_range": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/coast/delta_flats",
+    "min_inclusive": 0.5,
+    "max_exclusive": 10.0,
+    "when_in_range": 0.6,
+    "when_out_of_range": "vastlands:overworld/biome_erosion"
+  }
+}

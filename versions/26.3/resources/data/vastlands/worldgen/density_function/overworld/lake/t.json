@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:sub",
+    "left": "vastlands:overworld/lake/rhow",
+    "right": "vastlands:overworld/lake/_r"
+  }
+}

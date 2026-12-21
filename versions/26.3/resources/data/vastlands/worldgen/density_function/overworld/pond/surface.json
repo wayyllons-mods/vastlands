@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:add",
+  "left": "vastlands:overworld/pond/_l",
+  "right": 0.0
+}

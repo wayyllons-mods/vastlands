@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:noise",
+    "noise": "vastlands:underriver_river_path",
+    "xz_scale": 1.0,
+    "y_scale": 0.0,
+    "shift_x": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:noise",
+          "noise": "vastlands:underriver_river_warp_a",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "right": 130.0
+      },
+      "right": 0.0
+    },
+    "shift_z": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:noise",
+          "noise": "vastlands:underriver_river_warp_b",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "right": 130.0
+      },
+      "right": 0.0
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:noise",
+    "noise": "vastlands:ridge",
+    "shift_x": {
+      "type": "minecraft:add",
+      "left": "vastlands:overworld/lake/p0_wx",
+      "right": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/lake/p1_dx",
+        "right": 0.03125
+      }
+    },
+    "shift_z": {
+      "type": "minecraft:add",
+      "left": "vastlands:overworld/lake/p0_wz",
+      "right": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/lake/p1_dz",
+        "right": 0.03125
+      }
+    },
+    "xz_scale": 0.03125,
+    "y_scale": 0.0
+  }
+}

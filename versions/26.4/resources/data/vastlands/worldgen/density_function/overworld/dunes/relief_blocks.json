@@ -1,0 +1,5 @@
+{
+  "type": "minecraft:mul",
+  "left": "vastlands:overworld/dunes/relief",
+  "right": 128.0
+}

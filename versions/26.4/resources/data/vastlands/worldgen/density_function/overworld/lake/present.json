@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/lake/up",
+    "min_inclusive": 0.0,
+    "max_exclusive": 0.9,
+    "when_in_range": 1.0,
+    "when_out_of_range": 0.0
+  }
+}

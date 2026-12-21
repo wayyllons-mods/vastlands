@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:min",
+  "left": {
+    "type": "minecraft:abs",
+    "input": {
+      "type": "minecraft:noise",
+      "noise": "vastlands:continents_rift",
+      "shift_x": {
+        "type": "minecraft:add",
+        "left": "vastlands:overworld/lake/p0_wx",
+        "right": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/lake/p0_dx",
+          "right": 0.05555555555555555
+        }
+      },
+      "shift_z": {
+        "type": "minecraft:add",
+        "left": "vastlands:overworld/lake/p0_wz",
+        "right": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/lake/p0_dz",
+          "right": 0.05555555555555555
+        }
+      },
+      "xz_scale": 0.05555555555555555,
+      "y_scale": 0.0
+    }
+  },
+  "right": {
+    "type": "minecraft:abs",
+    "input": {
+      "type": "minecraft:noise",
+      "noise": "vastlands:continents_rift2",
+      "shift_x": {
+        "type": "minecraft:add",
+        "left": "vastlands:overworld/lake/p0_wx",
+        "right": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/lake/p0_dx",
+          "right": 0.05555555555555555
+        }
+      },
+      "shift_z": {
+        "type": "minecraft:add",
+        "left": "vastlands:overworld/lake/p0_wz",
+        "right": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/lake/p0_dz",
+          "right": 0.05555555555555555
+        }
+      },
+      "xz_scale": 0.05555555555555555,
+      "y_scale": 0.0
+    }
+  }
+}

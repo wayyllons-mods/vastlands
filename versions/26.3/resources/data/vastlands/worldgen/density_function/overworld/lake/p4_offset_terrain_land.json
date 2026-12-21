@@ -1,0 +1,334 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "vastlands:overworld/lake/p4_offset_vanilla",
+        "points": [
+          {
+            "location": -0.18359375,
+            "value": -0.18359375,
+            "derivative": 1.0
+          },
+          {
+            "location": 0.05078125,
+            "value": 0.05078125,
+            "derivative": 1.2
+          },
+          {
+            "location": 0.12890625,
+            "value": 0.16015625,
+            "derivative": 1.5749999999999997
+          },
+          {
+            "location": 0.20703125,
+            "value": 0.30078125,
+            "derivative": 2.0992665036674816
+          },
+          {
+            "location": 0.36328125,
+            "value": 0.71484375,
+            "derivative": 2.9297088262056414
+          },
+          {
+            "location": 0.67578125,
+            "value": 1.76953125,
+            "derivative": 3.4797136038186163
+          },
+          {
+            "location": 1.06640625,
+            "value": 3.17578125,
+            "derivative": 2.731034482758621
+          },
+          {
+            "location": 1.45703125,
+            "value": 4.03515625,
+            "derivative": 0.8
+          }
+        ]
+      }
+    },
+    "right": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "vastlands:overworld/lake/p4_continents",
+            "points": [
+              {
+                "location": -0.17,
+                "value": 0.0,
+                "derivative": 0.0
+              },
+              {
+                "location": -0.135,
+                "value": 0.109375,
+                "derivative": 3.97857964347326
+              },
+              {
+                "location": -0.08,
+                "value": 0.4296875,
+                "derivative": 5.052859855451929
+              },
+              {
+                "location": 0.0,
+                "value": 0.78125,
+                "derivative": 2.450482109665428
+              },
+              {
+                "location": 0.12,
+                "value": 0.9765625,
+                "derivative": 0.7128193430656934
+              },
+              {
+                "location": 0.3,
+                "value": 1.0546875,
+                "derivative": 0.11663085274824699
+              },
+              {
+                "location": 1.0,
+                "value": 1.09375,
+                "derivative": 0.0
+              }
+            ]
+          }
+        },
+        "right": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "vastlands:overworld/lake/p4_erosion",
+            "points": [
+              {
+                "location": -0.5,
+                "value": 1.0,
+                "derivative": 0.0
+              },
+              {
+                "location": -0.35,
+                "value": {
+                  "coordinate": {
+                    "type": "minecraft:abs",
+                    "input": "vastlands:overworld/lake/p4_ridges"
+                  },
+                  "points": [
+                    {
+                      "location": 0.0,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.021,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.36,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 1.0,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    }
+                  ]
+                },
+                "derivative": 0.0
+              },
+              {
+                "location": 0.45,
+                "value": {
+                  "coordinate": {
+                    "type": "minecraft:abs",
+                    "input": "vastlands:overworld/lake/p4_ridges"
+                  },
+                  "points": [
+                    {
+                      "location": 0.0,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.021,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.36,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 1.0,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    }
+                  ]
+                },
+                "derivative": 0.0
+              },
+              {
+                "location": 0.63,
+                "value": {
+                  "coordinate": {
+                    "type": "minecraft:abs",
+                    "input": "vastlands:overworld/lake/p4_ridges"
+                  },
+                  "points": [
+                    {
+                      "location": 0.0,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.021,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.36,
+                      "value": 0.5,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 1.0,
+                      "value": 0.5,
+                      "derivative": 0.0
+                    }
+                  ]
+                },
+                "derivative": 0.0
+              }
+            ]
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:max",
+        "left": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": "vastlands:overworld/lake/p4_continents",
+              "points": [
+                {
+                  "location": -1.1,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": -1.05,
+                  "value": -0.296875,
+                  "derivative": -3.197115384615382
+                },
+                {
+                  "location": -1.0,
+                  "value": -0.40625,
+                  "derivative": 0.0
+                },
+                {
+                  "location": -0.85,
+                  "value": -0.390625,
+                  "derivative": 0.11278195488721805
+                },
+                {
+                  "location": -0.6,
+                  "value": -0.359375,
+                  "derivative": 0.1876425133012415
+                },
+                {
+                  "location": -0.455,
+                  "value": -0.3125,
+                  "derivative": 0.35841342324642916
+                },
+                {
+                  "location": -0.3,
+                  "value": -0.25,
+                  "derivative": 0.6696919087592844
+                },
+                {
+                  "location": -0.19,
+                  "value": -0.0703125,
+                  "derivative": 1.993012764084507
+                },
+                {
+                  "location": -0.16,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            }
+          },
+          "right": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": "vastlands:overworld/lake/p4_continents",
+              "points": [
+                {
+                  "location": -1.06,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": -1.0,
+                  "value": {
+                    "coordinate": {
+                      "type": "minecraft:abs",
+                      "input": "vastlands:overworld/lake/p4_ridges"
+                    },
+                    "points": [
+                      {
+                        "location": 0.0,
+                        "value": -0.171875,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.09,
+                        "value": 0.0,
+                        "derivative": 0.0
+                      }
+                    ]
+                  },
+                  "derivative": 0.0
+                },
+                {
+                  "location": -0.62,
+                  "value": {
+                    "coordinate": {
+                      "type": "minecraft:abs",
+                      "input": "vastlands:overworld/lake/p4_ridges"
+                    },
+                    "points": [
+                      {
+                        "location": 0.0,
+                        "value": -0.171875,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.09,
+                        "value": 0.0,
+                        "derivative": 0.0
+                      }
+                    ]
+                  },
+                  "derivative": 0.0
+                },
+                {
+                  "location": -0.5,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            }
+          }
+        },
+        "right": -0.46875
+      }
+    }
+  }
+}

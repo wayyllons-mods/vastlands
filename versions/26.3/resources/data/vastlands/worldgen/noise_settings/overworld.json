@@ -7,41 +7,61 @@
       "y_scale": 0.5
     },
     "exclusion": {
-      "type": "minecraft:min",
-      "left": {
-        "type": "minecraft:sub",
-        "left": -0.225,
-        "right": "vastlands:overworld/erosion"
+      "type": "minecraft:range_choice",
+      "input": "minecraft:y",
+      "min_inclusive": 40.0,
+      "max_exclusive": 86.0,
+      "when_in_range": {
+        "type": "minecraft:range_choice",
+        "input": "vastlands:overworld/underriver/river_dist2",
+        "min_inclusive": 0.0,
+        "max_exclusive": 484.0,
+        "when_in_range": -1.0,
+        "when_out_of_range": {
+          "type": "minecraft:min",
+          "left": {
+            "type": "minecraft:sub",
+            "left": -0.225,
+            "right": "vastlands:overworld/erosion"
+          },
+          "right": {
+            "type": "minecraft:max",
+            "left": {
+              "type": "minecraft:sub",
+              "left": "vastlands:overworld/depth",
+              "right": 0.9
+            },
+            "right": 0.0
+          }
+        }
       },
-      "right": {
-        "type": "minecraft:max",
+      "when_out_of_range": {
+        "type": "minecraft:min",
         "left": {
           "type": "minecraft:sub",
-          "left": "vastlands:overworld/depth",
-          "right": 0.9
+          "left": -0.225,
+          "right": "vastlands:overworld/erosion"
         },
-        "right": 0.0
+        "right": {
+          "type": "minecraft:max",
+          "left": {
+            "type": "minecraft:sub",
+            "left": "vastlands:overworld/depth",
+            "right": 0.9
+          },
+          "right": 0.0
+        }
       }
     },
-    "fluid_level_floodedness": {
-      "type": "minecraft:noise",
-      "noise": "minecraft:aquifer_fluid_level_floodedness",
-      "xz_scale": 1.0,
-      "y_scale": 0.67
-    },
-    "fluid_level_spread": {
-      "type": "minecraft:noise",
-      "noise": "minecraft:aquifer_fluid_level_spread",
-      "xz_scale": 1.0,
-      "y_scale": 0.7142857142857143
-    },
+    "fluid_level_floodedness": "vastlands:overworld/pond/aq_floodedness",
+    "fluid_level_spread": "vastlands:overworld/water_aq_spread",
     "lava": {
       "type": "minecraft:noise",
       "noise": "minecraft:aquifer_lava",
       "xz_scale": 1.0,
       "y_scale": 1.0
     },
-    "surface_level": "vastlands:overworld/preliminary_surface_level"
+    "surface_level": "vastlands:overworld/pond/aq_surface"
   },
   "debug_functions": [
     {
@@ -80,11 +100,11 @@
   },
   "noise_router": {
     "chunk_surface_level": "vastlands:overworld/chunk_surface_level",
-    "continents": "vastlands:overworld/continents",
+    "continents": "vastlands:overworld/coast/biome_continents",
     "depth": "vastlands:overworld/biome_depth",
-    "erosion": "vastlands:overworld/biome_erosion",
+    "erosion": "vastlands:overworld/coast/biome_erosion",
     "final_density": "vastlands:overworld/final_density",
-    "ridges": "vastlands:overworld/biome_ridges",
+    "ridges": "vastlands:overworld/coast/biome_ridges",
     "temperature": "vastlands:overworld/temperature",
     "vegetation": "vastlands:overworld/vegetation"
   },

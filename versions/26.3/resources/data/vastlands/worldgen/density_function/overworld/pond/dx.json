@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:sub",
+    "left": "vastlands:overworld/pond/lx",
+    "right": "vastlands:overworld/pond/jx"
+  }
+}

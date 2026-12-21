@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:noise",
+  "noise": "vastlands:continents_mega",
+  "shift_x": {
+    "type": "minecraft:add",
+    "left": "vastlands:overworld/pond/cp0_wx",
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/pond/c_dx",
+        "right": -1.0
+      },
+      "right": 0.06944444444444445
+    }
+  },
+  "shift_z": {
+    "type": "minecraft:add",
+    "left": "vastlands:overworld/pond/cp0_wz",
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/pond/c_dz",
+        "right": -1.0
+      },
+      "right": 0.06944444444444445
+    }
+  },
+  "xz_scale": 1.1111111111111112,
+  "y_scale": 0.0
+}

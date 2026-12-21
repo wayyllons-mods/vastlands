@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": "vastlands:overworld/lake/rho",
+    "right": {
+      "type": "minecraft:add",
+      "left": 1.0,
+      "right": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/lake/shore",
+        "right": 0.28
+      }
+    }
+  }
+}

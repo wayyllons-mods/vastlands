@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:range_choice",
+    "input": {
+      "type": "minecraft:sub",
+      "left": {
+        "type": "minecraft:sub",
+        "left": 64.0,
+        "right": "vastlands:overworld/pond/c__b"
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": -36.0,
+        "right": "vastlands:overworld/pond/c__b"
+      }
+    },
+    "min_inclusive": 0.0,
+    "max_exclusive": 1000000.0,
+    "when_in_range": 1.0,
+    "when_out_of_range": 0.0
+  }
+}

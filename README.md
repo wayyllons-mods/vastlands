@@ -1,6 +1,7 @@
 # Vastlands
 
-Bigger oceans, wider rivers, higher and smoother terrain, world height -64 to 640.
+Bigger oceans, wider rivers, higher and smoother terrain, world height -64 to 640, upland lakes and ponds,
+sea cliffs, fjords and river deltas, desert dunes, and underground rivers.
 
 Worldgen mod for Minecraft Java 26.3 and 26.4, for Fabric and NeoForge. The worldgen is pure data
 (`versions/<mc>/resources/data/`, generated per Minecraft version by `tools/build_data.py`); the only code is one
@@ -12,11 +13,25 @@ Each jar only loads on its own Minecraft version (the loaders refuse the others)
 
 | Minecraft | Fabric | NeoForge |
 |---|---|---|
-| 26.3 | `vastlands-fabric-0.2.0+26.3.jar` | `vastlands-neoforge-0.2.0+26.3.jar` |
-| 26.4, 26.4.1 | `vastlands-fabric-0.2.0+26.4.jar` | `vastlands-neoforge-0.2.0+26.4.jar` |
+| 26.3 | `vastlands-fabric-0.3.0+26.3.jar` | `vastlands-neoforge-0.3.0+26.3.jar` |
+| 26.4, 26.4.1 | `vastlands-fabric-0.3.0+26.4.jar` | `vastlands-neoforge-0.3.0+26.4.jar` |
 
-The terrain is the same on both versions. 26.4's new ice caves also generate in Vastlands worlds
-(see DESIGN.md for details).
+The terrain is the same on both versions. 26.4's new ice caves also generate in Vastlands worlds, at about vanilla
+depth (see DESIGN.md for details).
+
+New in 0.3.0:
+- Upland lakes: about 0.7-0.8 lakes per km2 of land above Y100 (lake levels Y90-470), mostly 40-190 blocks across,
+  with flat water in real hollows and banks; frozen in cold biomes. Most of them use the river / frozen river biome.
+- Small ponds: about 10 per km2 of land above Y70 (16 on plateaus, 8-9 on hills, 7-8 in mountains, ~5 as desert
+  oases), 12-28 blocks across, 2-5 deep, one flat water level, in the surrounding land biome.
+- Coastal variety: sea cliffs (about a quarter of the coastline, 24-78 blocks high), fjords on cold coasts (deep
+  U-shaped channels up to ~4 km inland), and river deltas with flats, lagoons and sand bars.
+- Desert dunes: wind-aligned transverse dunes, 6-20 blocks high, in deserts.
+- Underground rivers at about sea level under the uplands (water-filled winding tunnels), and rare lava tunnels near
+  the bottom of the world.
+- 26.4 ice caves moved up to about vanilla depth (no longer reaching bedrock or the lava level).
+- Existing Vastlands worlds: only newly generated chunks get the new features, so lakes, cliffs or dunes can be cut
+  off at the border of already-generated terrain.
 
 ## Requirements
 - Fabric: Fabric Loader 0.19+ and Fabric API (for loading the mod's data as a data pack).
@@ -30,10 +45,10 @@ Needs JDK 25 (Gradle toolchain is set to 25). One build produces all four jars:
     ./gradlew build
 
 Output:
-- `fabric/26.3/build/libs/vastlands-fabric-0.2.0+26.3.jar`
-- `neoforge/26.3/build/libs/vastlands-neoforge-0.2.0+26.3.jar`
-- `fabric/26.4/build/libs/vastlands-fabric-0.2.0+26.4.jar`
-- `neoforge/26.4/build/libs/vastlands-neoforge-0.2.0+26.4.jar`
+- `fabric/26.3/build/libs/vastlands-fabric-0.3.0+26.3.jar`
+- `neoforge/26.3/build/libs/vastlands-neoforge-0.3.0+26.3.jar`
+- `fabric/26.4/build/libs/vastlands-fabric-0.3.0+26.4.jar`
+- `neoforge/26.4/build/libs/vastlands-neoforge-0.3.0+26.4.jar`
 
 Layout: each `(loader, Minecraft version)` pair is a Gradle subproject (`:fabric-26.4`, ...) in `<loader>/<mc>/`.
 They all use the shared `fabric/build.gradle` or `neoforge/build.gradle`. Version-specific inputs are in `versions/<mc>/`:

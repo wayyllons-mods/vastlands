@@ -1,0 +1,100 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/dunes/mask",
+    "min_inclusive": 0.0001,
+    "max_exclusive": 1000000.0,
+    "when_in_range": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": {
+              "type": "minecraft:sub",
+              "left": "vastlands:overworld/dunes/phase",
+              "right": {
+                "type": "minecraft:floor",
+                "input": "vastlands:overworld/dunes/phase"
+              }
+            },
+            "points": [
+              {
+                "location": 0.0,
+                "value": 0.0,
+                "derivative": 0.0
+              },
+              {
+                "location": 0.1,
+                "value": 0.0,
+                "derivative": 0.0
+              },
+              {
+                "location": 0.42,
+                "value": 0.45,
+                "derivative": 1.6651982378854628
+              },
+              {
+                "location": 0.66,
+                "value": 0.93,
+                "derivative": 1.4
+              },
+              {
+                "location": 0.72,
+                "value": 1.0,
+                "derivative": 0.0
+              },
+              {
+                "location": 0.78,
+                "value": 0.9,
+                "derivative": -2.3846153846153824
+              },
+              {
+                "location": 0.9,
+                "value": 0.28,
+                "derivative": -4.459305993690854
+              },
+              {
+                "location": 0.97,
+                "value": 0.0,
+                "derivative": 0.0
+              },
+              {
+                "location": 1.0,
+                "value": 0.0,
+                "derivative": 0.0
+              }
+            ]
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:clamp",
+            "min": 6.0,
+            "max": 20.0,
+            "input": {
+              "type": "minecraft:add",
+              "left": 13.0,
+              "right": {
+                "type": "minecraft:mul",
+                "left": {
+                  "type": "minecraft:noise",
+                  "noise": "vastlands:dune_height",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                },
+                "right": 9.0
+              }
+            }
+          },
+          "right": 0.0078125
+        }
+      },
+      "right": "vastlands:overworld/dunes/mask"
+    },
+    "when_out_of_range": 0.0
+  }
+}

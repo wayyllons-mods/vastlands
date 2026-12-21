@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:interpolated",
+  "cell_size_xz": 4,
+  "cell_size_y": 8,
+  "input": {
+    "type": "minecraft:cache",
+    "input": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:add",
+        "left": 63.5,
+        "right": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/offset_terrain_base",
+          "right": 128.0
+        }
+      },
+      "right": "vastlands:overworld/pond/delta"
+    }
+  }
+}

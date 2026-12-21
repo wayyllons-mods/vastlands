@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:mul",
+      "left": "vastlands:overworld/pond/c__e",
+      "right": {
+        "type": "minecraft:add",
+        "left": "vastlands:overworld/pond/c__r",
+        "right": 14.0
+      }
+    },
+    "right": 1.3333333333333333
+  }
+}

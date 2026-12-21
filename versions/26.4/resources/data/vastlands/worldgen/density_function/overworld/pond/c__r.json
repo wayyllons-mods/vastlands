@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "vastlands:overworld/pond/c_ur",
+      "points": [
+        {
+          "location": 0.0,
+          "value": 7.0,
+          "derivative": 5.280000000000001
+        },
+        {
+          "location": 0.5,
+          "value": 9.64,
+          "derivative": 6.8236933797909405
+        },
+        {
+          "location": 0.8,
+          "value": 12.36,
+          "derivative": 10.884397736459174
+        },
+        {
+          "location": 1.0,
+          "value": 15.0,
+          "derivative": 13.200000000000006
+        }
+      ]
+    }
+  }
+}

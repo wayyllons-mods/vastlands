@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "vastlands:overworld/coast/cliff_sel",
+      "points": [
+        {
+          "location": 0.13,
+          "value": 0.0,
+          "derivative": 0.0
+        },
+        {
+          "location": 0.19,
+          "value": 1.0,
+          "derivative": 0.0
+        }
+      ]
+    }
+  }
+}

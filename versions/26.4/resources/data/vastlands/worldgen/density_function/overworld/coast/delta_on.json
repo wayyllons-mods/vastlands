@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:add",
+        "left": 1.0,
+        "right": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/coast/cold",
+          "right": -1.0
+        }
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": 1.0,
+        "right": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/coast/cliff_on",
+          "right": -1.0
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "minecraft:noise",
+          "noise": "vastlands:coast_delta",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "points": [
+          {
+            "location": 0.2,
+            "value": 0.0,
+            "derivative": 0.0
+          },
+          {
+            "location": 0.28,
+            "value": 1.0,
+            "derivative": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:add",
+  "left": "vastlands:overworld/lake/_l",
+  "right": {
+    "type": "minecraft:clamp",
+    "input": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:max",
+        "left": "vastlands:overworld/lake/t",
+        "right": 0.0
+      },
+      "right": 0.5
+    },
+    "min": 0.0,
+    "max": 30.0
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "vastlands:overworld/continents",
+        "points": [
+          {
+            "location": -0.25,
+            "value": 0.0,
+            "derivative": 0.0
+          },
+          {
+            "location": -0.228,
+            "value": {
+              "coordinate": {
+                "type": "minecraft:abs",
+                "input": "vastlands:overworld/ridges"
+              },
+              "points": [
+                {
+                  "location": 0.0,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.1,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.16,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            },
+            "derivative": 0.0
+          },
+          {
+            "location": -0.19,
+            "value": {
+              "coordinate": {
+                "type": "minecraft:abs",
+                "input": "vastlands:overworld/ridges"
+              },
+              "points": [
+                {
+                  "location": 0.0,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.1,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.17,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            },
+            "derivative": 0.0
+          },
+          {
+            "location": -0.16,
+            "value": {
+              "coordinate": {
+                "type": "minecraft:abs",
+                "input": "vastlands:overworld/ridges"
+              },
+              "points": [
+                {
+                  "location": 0.0,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.08,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.14,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            },
+            "derivative": 0.0
+          },
+          {
+            "location": -0.12,
+            "value": {
+              "coordinate": {
+                "type": "minecraft:abs",
+                "input": "vastlands:overworld/ridges"
+              },
+              "points": [
+                {
+                  "location": 0.0,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.05,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.1,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            },
+            "derivative": 0.0
+          },
+          {
+            "location": -0.07,
+            "value": {
+              "coordinate": {
+                "type": "minecraft:abs",
+                "input": "vastlands:overworld/ridges"
+              },
+              "points": [
+                {
+                  "location": 0.0,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.025,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.060000000000000005,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            },
+            "derivative": 0.0
+          },
+          {
+            "location": -0.04,
+            "value": 0.0,
+            "derivative": 0.0
+          }
+        ]
+      }
+    },
+    "right": "vastlands:overworld/coast/delta_on"
+  }
+}

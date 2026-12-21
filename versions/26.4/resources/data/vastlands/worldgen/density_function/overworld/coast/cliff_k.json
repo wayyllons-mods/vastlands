@@ -1,0 +1,114 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "vastlands:overworld/coast/cliff_sel",
+            "points": [
+              {
+                "location": 0.13,
+                "value": 0.0,
+                "derivative": 0.0
+              },
+              {
+                "location": 0.17,
+                "value": 0.1875,
+                "derivative": 2.256944444444444
+              },
+              {
+                "location": 0.33,
+                "value": 0.390625,
+                "derivative": 1.0501103305412949
+              },
+              {
+                "location": 0.5800000000000001,
+                "value": 0.609375,
+                "derivative": 0.0
+              }
+            ]
+          }
+        },
+        "right": {
+          "type": "minecraft:add",
+          "left": 1.0,
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:noise",
+              "noise": "vastlands:coast_cliff_height",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "right": 0.25
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": {
+              "type": "minecraft:abs",
+              "input": "vastlands:overworld/ridges"
+            },
+            "points": [
+              {
+                "location": 0.03,
+                "value": 0.0,
+                "derivative": 0.0
+              },
+              {
+                "location": 0.1,
+                "value": 1.0,
+                "derivative": 0.0
+              }
+            ]
+          }
+        },
+        "right": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "vastlands:overworld/erosion",
+            "points": [
+              {
+                "location": 0.3,
+                "value": 1.0,
+                "derivative": 0.0
+              },
+              {
+                "location": 0.5,
+                "value": 0.0,
+                "derivative": 0.0
+              }
+            ]
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "vastlands:overworld/continents",
+        "points": [
+          {
+            "location": -0.1,
+            "value": 1.0,
+            "derivative": 0.0
+          },
+          {
+            "location": -0.04,
+            "value": 0.0,
+            "derivative": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "vastlands:overworld/offset",
+      "points": [
+        {
+          "location": -0.421875,
+          "value": 2.0,
+          "derivative": 0.0
+        },
+        {
+          "location": -0.265625,
+          "value": 0.0,
+          "derivative": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:floor",
+    "input": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:add",
+          "left": -36.0,
+          "right": "vastlands:overworld/pond/c__b"
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/pond/c_ujx",
+          "right": {
+            "type": "minecraft:max",
+            "left": {
+              "type": "minecraft:sub",
+              "left": {
+                "type": "minecraft:sub",
+                "left": 64.0,
+                "right": "vastlands:overworld/pond/c__b"
+              },
+              "right": {
+                "type": "minecraft:add",
+                "left": -36.0,
+                "right": "vastlands:overworld/pond/c__b"
+              }
+            },
+            "right": 0.0
+          }
+        }
+      },
+      "right": 0.5
+    }
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "vastlands:overworld/pond/zone_d",
+  "min_inclusive": 0.5,
+  "max_exclusive": 2.0,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/pond/valid",
+    "min_inclusive": 0.5,
+    "max_exclusive": 2.0,
+    "when_in_range": {
+      "type": "minecraft:range_choice",
+      "input": "vastlands:overworld/pond/t",
+      "min_inclusive": -1000000.0,
+      "max_exclusive": 14.0,
+      "when_in_range": {
+        "type": "minecraft:range_choice",
+        "input": "vastlands:overworld/pond/valid",
+        "min_inclusive": 0.5,
+        "max_exclusive": 2.0,
+        "when_in_range": {
+          "type": "minecraft:range_choice",
+          "input": {
+            "type": "minecraft:sub",
+            "left": "minecraft:y",
+            "right": "vastlands:overworld/pond/_l"
+          },
+          "min_inclusive": -16.0,
+          "max_exclusive": 1000000.0,
+          "when_in_range": 0.6,
+          "when_out_of_range": {
+            "type": "minecraft:range_choice",
+            "input": "minecraft:y",
+            "min_inclusive": -64.0,
+            "max_exclusive": -30.0,
+            "when_in_range": {
+              "type": "minecraft:range_choice",
+              "input": "vastlands:overworld/underriver/lava_dist2",
+              "min_inclusive": 0.0,
+              "max_exclusive": 196.0,
+              "when_in_range": -1.0,
+              "when_out_of_range": {
+                "type": "minecraft:range_choice",
+                "input": "minecraft:y",
+                "min_inclusive": 40.0,
+                "max_exclusive": 86.0,
+                "when_in_range": {
+                  "type": "minecraft:range_choice",
+                  "input": "vastlands:overworld/underriver/river_dist2",
+                  "min_inclusive": 0.0,
+                  "max_exclusive": 484.0,
+                  "when_in_range": 1.0,
+                  "when_out_of_range": {
+                    "type": "minecraft:min",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "minecraft:aquifer_fluid_level_floodedness",
+                      "xz_scale": 1.0,
+                      "y_scale": 0.67
+                    },
+                    "right": 0.39
+                  }
+                },
+                "when_out_of_range": {
+                  "type": "minecraft:min",
+                  "left": {
+                    "type": "minecraft:noise",
+                    "noise": "minecraft:aquifer_fluid_level_floodedness",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.67
+                  },
+                  "right": 0.39
+                }
+              }
+            },
+            "when_out_of_range": {
+              "type": "minecraft:range_choice",
+              "input": "minecraft:y",
+              "min_inclusive": 40.0,
+              "max_exclusive": 86.0,
+              "when_in_range": {
+                "type": "minecraft:range_choice",
+                "input": "vastlands:overworld/underriver/river_dist2",
+                "min_inclusive": 0.0,
+                "max_exclusive": 484.0,
+                "when_in_range": 1.0,
+                "when_out_of_range": {
+                  "type": "minecraft:min",
+                  "left": {
+                    "type": "minecraft:noise",
+                    "noise": "minecraft:aquifer_fluid_level_floodedness",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.67
+                  },
+                  "right": 0.39
+                }
+              },
+              "when_out_of_range": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:noise",
+                  "noise": "minecraft:aquifer_fluid_level_floodedness",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.67
+                },
+                "right": 0.39
+              }
+            }
+          }
+        },
+        "when_out_of_range": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:y",
+          "min_inclusive": -64.0,
+          "max_exclusive": -30.0,
+          "when_in_range": {
+            "type": "minecraft:range_choice",
+            "input": "vastlands:overworld/underriver/lava_dist2",
+            "min_inclusive": 0.0,
+            "max_exclusive": 196.0,
+            "when_in_range": -1.0,
+            "when_out_of_range": {
+              "type": "minecraft:range_choice",
+              "input": "minecraft:y",
+              "min_inclusive": 40.0,
+              "max_exclusive": 86.0,
+              "when_in_range": {
+                "type": "minecraft:range_choice",
+                "input": "vastlands:overworld/underriver/river_dist2",
+                "min_inclusive": 0.0,
+                "max_exclusive": 484.0,
+                "when_in_range": 1.0,
+                "when_out_of_range": {
+                  "type": "minecraft:min",
+                  "left": {
+                    "type": "minecraft:noise",
+                    "noise": "minecraft:aquifer_fluid_level_floodedness",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.67
+                  },
+                  "right": 0.39
+                }
+              },
+              "when_out_of_range": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:noise",
+                  "noise": "minecraft:aquifer_fluid_level_floodedness",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.67
+                },
+                "right": 0.39
+              }
+            }
+          },
+          "when_out_of_range": {
+            "type": "minecraft:range_choice",
+            "input": "minecraft:y",
+            "min_inclusive": 40.0,
+            "max_exclusive": 86.0,
+            "when_in_range": {
+              "type": "minecraft:range_choice",
+              "input": "vastlands:overworld/underriver/river_dist2",
+              "min_inclusive": 0.0,
+              "max_exclusive": 484.0,
+              "when_in_range": 1.0,
+              "when_out_of_range": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:noise",
+                  "noise": "minecraft:aquifer_fluid_level_floodedness",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.67
+                },
+                "right": 0.39
+              }
+            },
+            "when_out_of_range": {
+              "type": "minecraft:min",
+              "left": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:aquifer_fluid_level_floodedness",
+                "xz_scale": 1.0,
+                "y_scale": 0.67
+              },
+              "right": 0.39
+            }
+          }
+        }
+      },
+      "when_out_of_range": {
+        "type": "minecraft:range_choice",
+        "input": "minecraft:y",
+        "min_inclusive": -64.0,
+        "max_exclusive": -30.0,
+        "when_in_range": {
+          "type": "minecraft:range_choice",
+          "input": "vastlands:overworld/underriver/lava_dist2",
+          "min_inclusive": 0.0,
+          "max_exclusive": 196.0,
+          "when_in_range": -1.0,
+          "when_out_of_range": {
+            "type": "minecraft:range_choice",
+            "input": "minecraft:y",
+            "min_inclusive": 40.0,
+            "max_exclusive": 86.0,
+            "when_in_range": {
+              "type": "minecraft:range_choice",
+              "input": "vastlands:overworld/underriver/river_dist2",
+              "min_inclusive": 0.0,
+              "max_exclusive": 484.0,
+              "when_in_range": 1.0,
+              "when_out_of_range": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:noise",
+                  "noise": "minecraft:aquifer_fluid_level_floodedness",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.67
+                },
+                "right": 0.39
+              }
+            },
+            "when_out_of_range": {
+              "type": "minecraft:min",
+              "left": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:aquifer_fluid_level_floodedness",
+                "xz_scale": 1.0,
+                "y_scale": 0.67
+              },
+              "right": 0.39
+            }
+          }
+        },
+        "when_out_of_range": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:y",
+          "min_inclusive": 40.0,
+          "max_exclusive": 86.0,
+          "when_in_range": {
+            "type": "minecraft:range_choice",
+            "input": "vastlands:overworld/underriver/river_dist2",
+            "min_inclusive": 0.0,
+            "max_exclusive": 484.0,
+            "when_in_range": 1.0,
+            "when_out_of_range": {
+              "type": "minecraft:min",
+              "left": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:aquifer_fluid_level_floodedness",
+                "xz_scale": 1.0,
+                "y_scale": 0.67
+              },
+              "right": 0.39
+            }
+          },
+          "when_out_of_range": {
+            "type": "minecraft:min",
+            "left": {
+              "type": "minecraft:noise",
+              "noise": "minecraft:aquifer_fluid_level_floodedness",
+              "xz_scale": 1.0,
+              "y_scale": 0.67
+            },
+            "right": 0.39
+          }
+        }
+      }
+    },
+    "when_out_of_range": {
+      "type": "minecraft:range_choice",
+      "input": "vastlands:overworld/lake/zone_d",
+      "min_inclusive": 0.5,
+      "max_exclusive": 2.0,
+      "when_in_range": "vastlands:overworld/lake/aq_floodedness",
+      "when_out_of_range": {
+        "type": "minecraft:range_choice",
+        "input": "minecraft:y",
+        "min_inclusive": -64.0,
+        "max_exclusive": -30.0,
+        "when_in_range": {
+          "type": "minecraft:range_choice",
+          "input": "vastlands:overworld/underriver/lava_dist2",
+          "min_inclusive": 0.0,
+          "max_exclusive": 196.0,
+          "when_in_range": -1.0,
+          "when_out_of_range": {
+            "type": "minecraft:range_choice",
+            "input": "minecraft:y",
+            "min_inclusive": 40.0,
+            "max_exclusive": 86.0,
+            "when_in_range": {
+              "type": "minecraft:range_choice",
+              "input": "vastlands:overworld/underriver/river_dist2",
+              "min_inclusive": 0.0,
+              "max_exclusive": 484.0,
+              "when_in_range": 1.0,
+              "when_out_of_range": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:noise",
+                  "noise": "minecraft:aquifer_fluid_level_floodedness",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.67
+                },
+                "right": 0.39
+              }
+            },
+            "when_out_of_range": {
+              "type": "minecraft:min",
+              "left": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:aquifer_fluid_level_floodedness",
+                "xz_scale": 1.0,
+                "y_scale": 0.67
+              },
+              "right": 0.39
+            }
+          }
+        },
+        "when_out_of_range": {
+          "type": "minecraft:range_choice",
+          "input": "minecraft:y",
+          "min_inclusive": 40.0,
+          "max_exclusive": 86.0,
+          "when_in_range": {
+            "type": "minecraft:range_choice",
+            "input": "vastlands:overworld/underriver/river_dist2",
+            "min_inclusive": 0.0,
+            "max_exclusive": 484.0,
+            "when_in_range": 1.0,
+            "when_out_of_range": {
+              "type": "minecraft:min",
+              "left": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:aquifer_fluid_level_floodedness",
+                "xz_scale": 1.0,
+                "y_scale": 0.67
+              },
+              "right": 0.39
+            }
+          },
+          "when_out_of_range": {
+            "type": "minecraft:min",
+            "left": {
+              "type": "minecraft:noise",
+              "noise": "minecraft:aquifer_fluid_level_floodedness",
+              "xz_scale": 1.0,
+              "y_scale": 0.67
+            },
+            "right": 0.39
+          }
+        }
+      }
+    }
+  },
+  "when_out_of_range": "vastlands:overworld/lake/aq_floodedness"
+}

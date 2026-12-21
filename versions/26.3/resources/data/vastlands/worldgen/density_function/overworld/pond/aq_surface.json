@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "vastlands:overworld/pond/zone_s",
+  "min_inclusive": 0.5,
+  "max_exclusive": 2.0,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/pond/valid",
+    "min_inclusive": 0.5,
+    "max_exclusive": 2.0,
+    "when_in_range": "vastlands:overworld/pond/surface",
+    "when_out_of_range": "vastlands:overworld/lake/aq_surface"
+  },
+  "when_out_of_range": "vastlands:overworld/lake/aq_surface"
+}

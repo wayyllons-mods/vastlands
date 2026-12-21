@@ -1,0 +1,82 @@
+{
+  "type": "minecraft:upscale",
+  "input": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/lake/near",
+    "min_inclusive": 0.5,
+    "max_exclusive": 2.0,
+    "when_in_range": {
+      "type": "minecraft:range_choice",
+      "input": "vastlands:overworld/lake/valid",
+      "min_inclusive": 0.5,
+      "max_exclusive": 2.0,
+      "when_in_range": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:min",
+          "left": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:sub",
+              "left": 30.0,
+              "right": "vastlands:overworld/lake/t"
+            },
+            "right": 0.1
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:sub",
+              "left": "minecraft:y",
+              "right": {
+                "type": "minecraft:sub",
+                "left": "vastlands:overworld/lake/_l",
+                "right": 40.0
+              }
+            },
+            "right": 0.1
+          }
+        },
+        "right": {
+          "type": "minecraft:min",
+          "left": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:sub",
+              "left": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:add",
+                  "left": 63.5,
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": "vastlands:overworld/offset_terrain_base",
+                    "right": 128.0
+                  }
+                },
+                "right": "vastlands:overworld/lake/delta"
+              },
+              "right": "minecraft:y"
+            },
+            "right": 0.1
+          },
+          "right": 0.4
+        }
+      },
+      "when_out_of_range": -1.0
+    },
+    "when_out_of_range": -1.0
+  },
+  "x": {
+    "cell_size": 4,
+    "mode": "interpolate_linear"
+  },
+  "y": {
+    "cell_size": 8,
+    "mode": "interpolate_linear"
+  },
+  "z": {
+    "cell_size": 4,
+    "mode": "interpolate_linear"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "vastlands:overworld/offset",
+        "points": [
+          {
+            "location": -0.84375,
+            "value": 2.0,
+            "derivative": 0.0
+          },
+          {
+            "location": -0.6875,
+            "value": 0.0,
+            "derivative": 0.0
+          }
+        ]
+      }
+    },
+    "right": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": {
+          "type": "minecraft:noise",
+          "noise": "vastlands:underriver_lava_rarity",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "points": [
+          {
+            "location": 0.05,
+            "value": 2.0,
+            "derivative": 0.0
+          },
+          {
+            "location": 0.2,
+            "value": 0.0,
+            "derivative": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

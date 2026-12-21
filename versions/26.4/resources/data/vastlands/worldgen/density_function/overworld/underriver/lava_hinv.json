@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": {
+        "type": "minecraft:noise",
+        "noise": "vastlands:underriver_lava_shape",
+        "xz_scale": 0.7,
+        "y_scale": 0.0
+      },
+      "points": [
+        {
+          "location": -0.5,
+          "value": 0.25,
+          "derivative": 0.0
+        },
+        {
+          "location": 0.5,
+          "value": 0.16666666666666666,
+          "derivative": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": "vastlands:overworld/coast/t_delta",
+    "right": {
+      "type": "minecraft:mul",
+      "left": "vastlands:overworld/coast/bars_w",
+      "right": {
+        "type": "minecraft:max",
+        "left": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": "vastlands:overworld/coast/bar_n",
+              "points": [
+                {
+                  "location": 0.0,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.025,
+                  "value": -0.01171875,
+                  "derivative": -0.6818181818181819
+                },
+                {
+                  "location": 0.05,
+                  "value": -0.04296875,
+                  "derivative": -0.8212309820193638
+                },
+                {
+                  "location": 0.12,
+                  "value": -0.08203125,
+                  "derivative": 0.0
+                }
+              ]
+            }
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": "vastlands:overworld/coast/t_delta",
+            "right": -1.0
+          }
+        },
+        "right": 0.0
+      }
+    }
+  }
+}

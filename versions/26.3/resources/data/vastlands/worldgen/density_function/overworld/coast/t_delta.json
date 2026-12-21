@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:add",
+      "left": "vastlands:overworld/coast/t_fjord",
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/coast/delta_flats",
+          "right": {
+            "type": "minecraft:max",
+            "left": {
+              "type": "minecraft:add",
+              "left": "vastlands:overworld/coast/t_fjord",
+              "right": {
+                "type": "minecraft:mul",
+                "left": "vastlands:overworld/coast/delta_flats_lvl",
+                "right": -1.0
+              }
+            },
+            "right": 0.0
+          }
+        },
+        "right": -1.0
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/coast/delta_flats",
+        "right": {
+          "type": "minecraft:spline",
+          "spline": {
+            "coordinate": "vastlands:overworld/continents",
+            "points": [
+              {
+                "location": -0.18,
+                "value": 1.0,
+                "derivative": 0.0
+              },
+              {
+                "location": -0.168,
+                "value": 0.0,
+                "derivative": 0.0
+              }
+            ]
+          }
+        }
+      },
+      "right": {
+        "type": "minecraft:max",
+        "left": {
+          "type": "minecraft:add",
+          "left": "vastlands:overworld/coast/delta_flats_lvl",
+          "right": {
+            "type": "minecraft:mul",
+            "left": "vastlands:overworld/coast/t_fjord",
+            "right": -1.0
+          }
+        },
+        "right": 0.0
+      }
+    }
+  }
+}

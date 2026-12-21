@@ -1,0 +1,115 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:min",
+    "left": {
+      "type": "minecraft:max",
+      "left": "vastlands:overworld/coast/base",
+      "right": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:add",
+          "left": -4.00390625,
+          "right": "vastlands:overworld/coast/cliff_k"
+        },
+        "right": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "vastlands:overworld/continents",
+                "points": [
+                  {
+                    "location": -0.165,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.159,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  }
+                ]
+              }
+            },
+            "right": 2.0
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:clamp",
+              "input": {
+                "type": "minecraft:mul",
+                "left": "vastlands:overworld/coast/cliff_k",
+                "right": 16.0
+              },
+              "min": 0.0,
+              "max": 1.0
+            },
+            "right": 2.0
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "vastlands:overworld/continents",
+          "points": [
+            {
+              "location": -0.215,
+              "value": -0.23046875,
+              "derivative": 0.0
+            },
+            {
+              "location": -0.18,
+              "value": -0.07421875,
+              "derivative": 4.976436788300774
+            },
+            {
+              "location": -0.1665,
+              "value": -0.0007812500000000111,
+              "derivative": 4.665811415085554
+            },
+            {
+              "location": -0.1645,
+              "value": 0.0078125,
+              "derivative": 9.009230936880597
+            },
+            {
+              "location": -0.163,
+              "value": 4.50390625,
+              "derivative": 0.0
+            }
+          ]
+        }
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:add",
+          "left": 1.0,
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:clamp",
+              "input": {
+                "type": "minecraft:mul",
+                "left": "vastlands:overworld/coast/cliff_k",
+                "right": 16.0
+              },
+              "min": 0.0,
+              "max": 1.0
+            },
+            "right": -1.0
+          }
+        },
+        "right": 6.0
+      }
+    }
+  }
+}

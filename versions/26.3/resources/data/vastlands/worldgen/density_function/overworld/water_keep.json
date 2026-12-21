@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:min",
+    "left": "vastlands:overworld/lake/keep",
+    "right": "vastlands:overworld/pond/keep"
+  }
+}

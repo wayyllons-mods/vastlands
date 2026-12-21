@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": 63.5,
+    "right": {
+      "type": "minecraft:mul",
+      "left": "vastlands:overworld/pond/p1_offset_terrain_land",
+      "right": 128.0
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:spline",
+    "spline": {
+      "coordinate": "vastlands:overworld/pond/p0_continents_raw",
+      "points": [
+        {
+          "location": -1.0,
+          "value": -1.3,
+          "derivative": 0.9433962264150942
+        },
+        {
+          "location": -0.735,
+          "value": -1.05,
+          "derivative": 1.4767795841699594
+        },
+        {
+          "location": -0.62,
+          "value": -0.75,
+          "derivative": 2.2471775879577094
+        },
+        {
+          "location": -0.45,
+          "value": -0.42,
+          "derivative": 1.161446814582293
+        },
+        {
+          "location": -0.22,
+          "value": -0.235,
+          "derivative": 0.8676046176046176
+        },
+        {
+          "location": 1.5,
+          "value": 1.485,
+          "derivative": 1.0000000000000002
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "vastlands:overworld/lake/valid",
+  "min_inclusive": 0.5,
+  "max_exclusive": 2.0,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": {
+      "type": "minecraft:sub",
+      "left": {
+        "type": "minecraft:sub",
+        "left": {
+          "type": "minecraft:sqrt",
+          "input": {
+            "type": "minecraft:max",
+            "left": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:square",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:mul",
+                      "left": "vastlands:overworld/lake/ca",
+                      "right": {
+                        "type": "minecraft:sub",
+                        "left": "vastlands:overworld/lake/dx",
+                        "right": "vastlands:overworld/pond/dx"
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": "vastlands:overworld/lake/sa",
+                      "right": {
+                        "type": "minecraft:sub",
+                        "left": "vastlands:overworld/lake/dz",
+                        "right": "vastlands:overworld/pond/dz"
+                      }
+                    }
+                  },
+                  "right": "vastlands:overworld/lake/inv_e"
+                }
+              },
+              "right": {
+                "type": "minecraft:square",
+                "input": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:sub",
+                    "left": {
+                      "type": "minecraft:mul",
+                      "left": "vastlands:overworld/lake/ca",
+                      "right": {
+                        "type": "minecraft:sub",
+                        "left": "vastlands:overworld/lake/dz",
+                        "right": "vastlands:overworld/pond/dz"
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": "vastlands:overworld/lake/sa",
+                      "right": {
+                        "type": "minecraft:sub",
+                        "left": "vastlands:overworld/lake/dx",
+                        "right": "vastlands:overworld/pond/dx"
+                      }
+                    }
+                  },
+                  "right": "vastlands:overworld/lake/_e"
+                }
+              }
+            },
+            "right": 0.0
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/lake/_r",
+          "right": 1.3888888888888888
+        }
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": 78.0,
+        "right": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:sqrt",
+            "input": {
+              "type": "minecraft:max",
+              "left": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:square",
+                  "input": {
+                    "type": "minecraft:add",
+                    "left": "vastlands:overworld/pond/_b",
+                    "right": 52.0
+                  }
+                },
+                "right": {
+                  "type": "minecraft:square",
+                  "input": {
+                    "type": "minecraft:add",
+                    "left": "vastlands:overworld/pond/_b",
+                    "right": 24.0
+                  }
+                }
+              },
+              "right": 0.0
+            }
+          },
+          "right": "vastlands:overworld/lake/_e"
+        }
+      }
+    },
+    "min_inclusive": 0.0,
+    "max_exclusive": 1000000.0,
+    "when_in_range": 1.0,
+    "when_out_of_range": 0.0
+  },
+  "when_out_of_range": 1.0
+}

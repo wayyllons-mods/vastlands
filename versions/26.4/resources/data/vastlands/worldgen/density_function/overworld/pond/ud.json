@@ -1,0 +1,84 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:abs",
+      "input": {
+        "type": "minecraft:sub",
+        "left": {
+          "type": "minecraft:sub",
+          "left": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:noise",
+                "noise": "vastlands:pond_hash",
+                "xz_scale": 0.40625,
+                "y_scale": 0.0,
+                "shift_x": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": "vastlands:overworld/pond/lx",
+                    "right": -0.40625
+                  },
+                  "right": 6000.5
+                },
+                "shift_z": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": "vastlands:overworld/pond/lz",
+                    "right": -0.40625
+                  },
+                  "right": 4200.25
+                }
+              },
+              "right": 1.0
+            },
+            "right": 23.0
+          },
+          "right": {
+            "type": "minecraft:floor",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:noise",
+                  "noise": "vastlands:pond_hash",
+                  "xz_scale": 0.40625,
+                  "y_scale": 0.0,
+                  "shift_x": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:mul",
+                      "left": "vastlands:overworld/pond/lx",
+                      "right": -0.40625
+                    },
+                    "right": 6000.5
+                  },
+                  "shift_z": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:mul",
+                      "left": "vastlands:overworld/pond/lz",
+                      "right": -0.40625
+                    },
+                    "right": 4200.25
+                  }
+                },
+                "right": 1.0
+              },
+              "right": 23.0
+            }
+          }
+        },
+        "right": 0.5
+      }
+    },
+    "right": 2.0
+  }
+}

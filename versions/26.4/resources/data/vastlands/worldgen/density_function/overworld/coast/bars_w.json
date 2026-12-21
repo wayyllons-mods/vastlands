@@ -1,0 +1,79 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "vastlands:overworld/continents",
+        "points": [
+          {
+            "location": -0.285,
+            "value": 0.0,
+            "derivative": 0.0
+          },
+          {
+            "location": -0.265,
+            "value": {
+              "coordinate": {
+                "type": "minecraft:abs",
+                "input": "vastlands:overworld/ridges"
+              },
+              "points": [
+                {
+                  "location": 0.0,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.096,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.16,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            },
+            "derivative": 0.0
+          },
+          {
+            "location": -0.235,
+            "value": {
+              "coordinate": {
+                "type": "minecraft:abs",
+                "input": "vastlands:overworld/ridges"
+              },
+              "points": [
+                {
+                  "location": 0.0,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.096,
+                  "value": 1.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.16,
+                  "value": 0.0,
+                  "derivative": 0.0
+                }
+              ]
+            },
+            "derivative": 0.0
+          },
+          {
+            "location": -0.222,
+            "value": 0.0,
+            "derivative": 0.0
+          }
+        ]
+      }
+    },
+    "right": "vastlands:overworld/coast/delta_on"
+  }
+}

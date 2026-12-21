@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:mul",
+  "left": "vastlands:overworld/lake/c_present",
+  "right": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/lake/c_tzone",
+    "min_inclusive": -1000000.0,
+    "max_exclusive": 60.0,
+    "when_in_range": 1.0,
+    "when_out_of_range": 0.0
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:floor",
+    "input": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:mul",
+          "left": "vastlands:overworld/lake/_e",
+          "right": "vastlands:overworld/lake/_r"
+        },
+        "right": 1.25
+      },
+      "right": 14.5
+    }
+  }
+}

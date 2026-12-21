@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "vastlands:overworld/coast/biome_continents",
+  "min_inclusive": -0.2,
+  "max_exclusive": -0.105,
+  "when_in_range": {
+    "type": "minecraft:lerp",
+    "alpha": {
+      "type": "minecraft:max",
+      "left": "vastlands:overworld/coast/cliff_bw",
+      "right": "vastlands:overworld/coast/fjord_zone"
+    },
+    "first": "vastlands:overworld/lake/biome_ridges",
+    "second": {
+      "type": "minecraft:clamp",
+      "input": "vastlands:overworld/lake/biome_ridges",
+      "min": -0.39,
+      "max": 0.39
+    }
+  },
+  "when_out_of_range": "vastlands:overworld/lake/biome_ridges"
+}

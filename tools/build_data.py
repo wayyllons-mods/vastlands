@@ -23,7 +23,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..'))
 #        surface/underground rules we reference); debug_functions labels renamed (copied from vanilla).
 MC_VERSIONS = {
     '26.3': {'data_format': 121, 'resource_format': 97},
-    '26.4': {'data_format': 129, 'resource_format': 104},
+    '26.4': {'data_format': 129, 'resource_format': 104, 'ice_caves': True},
 }
 ap = argparse.ArgumentParser()
 ap.add_argument('--mc', default='all', choices=sorted(MC_VERSIONS) + ['all'])
@@ -90,10 +90,58 @@ PARAMS = {
     # biome depth: terrain offset clamped to this height so cave biomes keep vanilla-like Y ranges;
     # bias pushes cave biomes ~13 blocks further below the surface (no cave biomes leaking to the surface)
     'biome_depth_cap_y': 120.0, 'biome_depth_bias': -0.1,
+    # 26.4 ice caves (see biome_depth): footprint = temperature/continentalness/humidity below these; lift in depth units
+    'ice_cave_temperature': -0.2, 'ice_cave_continents': -0.15, 'ice_cave_humidity': 0.68, 'ice_cave_weirdness_min': -0.6,
+    'ice_cave_lift': 0.1, 'ice_cave_min_y': -48,
     # taller caves: cheese / cave-layer y_scale (vanilla 0.6667 / 8.0)
     'cheese_y_scale': 0.5, 'cave_layer_y_scale': 6.0,
     # high-altitude ore supplements (vastlands only, via ore_vein material rules)
     'high_ores': True,
+    # high-altitude lakes (see build_lakes / DESIGN.md "Lakes"); lengths in blocks
+    'lakes': True,
+    'lake_cell': 768,                 # one candidate lake per lake_cell x lake_cell cell
+    'lake_chance': 0.9,               # share of cells with a candidate lake (before terrain checks)
+    'lake_hash_scale': 0.375,         # dyadic (exact in float), see geom()
+    'lake_radius': (16.0, 130.0),     # radius range (skewed to small lakes)
+    'lake_elongation': 0.35,          # max extra length of the major axis (x1.35)
+    'lake_shore_wobble': 0.28,        # shoreline irregularity (fraction of radius)
+    'lake_depth': (3.0, 14.0),        # max water depth range (scaled with radius, +-20% random)
+    'lake_max_depth': 20.0,           # lake beds are never deeper than this (natural hollows are filled up)
+    'lake_rim_margin': 4.0,           # lake level is this far below the lowest of 5 terrain samples
+    'lake_level_range': (90.0, 470.0),
+    'lake_center_cut_max': 18.0,      # reject lakes whose centre would be carved deeper than this (slopes)
+    'lake_bank_slope': (0.3, 0.02),   # bank height above the water: k1*t + k2*t^2 (t = blocks from shore)
+    'lake_dam_slope': 1.0,            # outer slope of the small embankment where the ground is below the rim
+    'lake_dam_reach': 16.0,           # ... which ends this far outside the active zone (never spreads into valleys)
+    'lake_zone_active': 14.0,         # aquifer cells with the lake level: up to this far outside the shore
+    'lake_zone_spread': 60.0,         # (cell-corner test) aquifer spread forced high inside 1.25R + this
+    'lake_zone_surface': 90.0,        # aquifer surface_level = lake level (+ bank) inside 1.25R + this
+    'lake_zone_dry': 100.0,           # no other aquifer water inside 1.25R + this
+    'lake_aquifer_depth': 32.0,       # aquifer cells down to L - this get the lake level (covers the deepest water)
+    'lake_smooth_zone': (20.0, 50.0), # 3D noise and jaggedness fade back in between these distances from shore
+    'lake_seal_depth': 40.0,          # no noise caves from L - this up to the surface (below the aquifer cells above) ...
+    'lake_biome_inset': -3.0,         # river biome from this far inside the shoreline
+    'lake_seal_zone': 30.0,           # ... within this distance of the shore (fades over ~4 blocks)
+    'lake_rim_dist': 14.0,            # rim samples this far outside 1.25 R (x elongation)
+    'lake_coast_margin': True,
+    'lake_share_far': True,
+    # SCALE-DEPENDENT: typical change of continentalness / |ridges| per block near coasts and rivers, used to turn
+    # a lake/pond extent (blocks) into router-value margins for the coast/river clearance tests. They scale with
+    # 1/scale_continents and 1/scale_ridges (re-derive them if the horizontal scales change)
+    'water_c_per_block': 2.5e-4, 'water_r_per_block': 6e-4, 'water_river_r_per_block': 5.5e-4,           # rim samples reuse the centre's domain warp and continent mega/rift terms (cheaper)
+    # small ponds (0.3.0): same mechanism as lakes on a finer grid (pond_cell divides lake_cell); lake cells take
+    # precedence (no pond whose zone could touch a valid lake's zone); keys as for lakes
+    'ponds': True,
+    'pond_cell': 192,                 # one candidate pond per pond_cell x pond_cell cell (must divide lake_cell)
+    'pond_chance': 0.95, 'pond_hash_scale': 0.40625,
+    'pond_radius': (7.0, 15.0), 'pond_elongation': 0.25, 'pond_shore_wobble': 0.25,
+    'pond_depth': (2.0, 5.0), 'pond_max_depth': 6.0, 'pond_rim_margin': 2.0, 'pond_level_range': (70.0, 470.0),
+    'pond_center_cut_max': 7.0, 'pond_bank_slope': (0.3, 0.03), 'pond_dam_slope': 1.0, 'pond_dam_reach': 8.0,
+    'pond_zone_active': 14.0,         # aquifer cells with the pond level: up to this far outside the shore
+    'pond_box_west': 52.0, 'pond_box_east': 24.0,  # zone box beyond B (west side: aquifer surface footprint)
+    'pond_aquifer_depth': 16.0, 'pond_smooth_zone': (8.0, 24.0), 'pond_seal_depth': 16.0, 'pond_seal_zone': 16.0,
+    'pond_rim_dist': 10.0, 'pond_coast_margin': True,
+    'pond_river_r': 0.05,             # |ridges| at the pond centre above this + ~5.5e-4 per block of pond extent (rivers)
 }
 if args.params:
     PARAMS.update(json.load(open(args.params)))
@@ -112,6 +160,7 @@ def vload(rel):
 
 
 written = []
+OBJ = {}  # rel path -> object, for cloning density-function chains (lakes)
 for sub in ('vastlands', 'minecraft'):
     shutil.rmtree(os.path.join(DATA, sub), ignore_errors=True)
 
@@ -123,6 +172,7 @@ def write(rel, obj):
         json.dump(obj, f, indent=2)
         f.write('\n')
     written.append(rel)
+    OBJ[rel] = obj
 
 
 def S(h):
@@ -358,8 +408,462 @@ th = P['trench_halfwidth']
 trench_r = spline(ar, [(0.0, P['trench_depth'] / 128.0), (th, 0.0)], derivs=[0, 0])
 T = {'type': 'minecraft:spline', 'spline': spline(ref('continents'), [(-1.06, 0.0), (-1.0, trench_r), (-0.62, trench_r), (-0.5, 0.0)], derivs=[0, 0, 0, 0])}
 
+# ================================================================ high-altitude lakes and small ponds
+# Flat-surfaced freshwater lakes in the uplands, made by the noise stage + aquifer (see DESIGN.md "Lakes").
+# The plane is cut into lake cells (lake_cell blocks square). Per cell, pseudo-random constants (presence,
+# radius, jitter, orientation, elongation, depth) come from a noise sampled at the cell centre (noise `shift_x`
+# = distance to the centre). The lake level L is constant per cell: the terrain height is evaluated at the lake
+# centre and four rim points by clones of the terrain density chain re-pointed at those points (domain warp
+# included), L = floor(min(...)) - lake_rim_margin. The terrain is carved into a bowl below L and held at >= L
+# around it (bank / small embankment), 3D noise is faded out near the lake, and the aquifer is told
+# (surface_level = L, floodedness, spread) to fill the bowl with water exactly up to L.
+# Ponds (0.3.0) are the same construction on a finer grid (pond_cell, which divides lake_cell) with small
+# radii/depths and their own density functions under overworld/pond/*; lakes take precedence.
+def num(v): return float(v)
+def sub(a, b): return {'type': 'minecraft:sub', 'left': a, 'right': b}
+def mn(a, b): return {'type': 'minecraft:min', 'left': a, 'right': b}
+def mx(a, b): return {'type': 'minecraft:max', 'left': a, 'right': b}
+def sq(a): return {'type': 'minecraft:square', 'input': a}
+def sqrt_(a): return {'type': 'minecraft:sqrt', 'input': {'type': 'minecraft:max', 'left': a, 'right': 0.0}}
+def floor_(a): return {'type': 'minecraft:floor', 'input': a}
+def clampf(a, lo, hi): return {'type': 'minecraft:clamp', 'input': a, 'min': num(lo), 'max': num(hi)}
+def choose(inp, lo, hi, a, b):
+    return {'type': 'minecraft:range_choice', 'input': inp, 'min_inclusive': num(lo), 'max_exclusive': num(hi),
+            'when_in_range': a, 'when_out_of_range': b}
+def ind(inp, lo, hi): return choose(inp, lo, hi, 1.0, 0.0)
+BIG = 1000000.0
+WKIND = ['lake']  # which water body build_water() is writing ('lake' or 'pond')
+
+
+def lname(n):  # resource paths must be lower case: R -> _r, invE -> inv_e
+    return ''.join('_' + ch.lower() if ch.isupper() else ch for ch in n)
+def lref(n, kind=None): return ref((kind or WKIND[0]) + '/' + lname(n))
+def lwrite(n, obj): write(DF + WKIND[0] + '/' + lname(n) + '.json', obj)
+
+
+def abs_coord(axis):
+    """exact block coordinate for |c| < 16M (sum of clamped 1M-wide gradients; values are limited to +-1e6)"""
+    parts = []
+    for k in range(16):
+        parts.append({'type': 'minecraft:gradient', 'axis': axis, 'from_coordinate': k * 1000000,
+                      'to_coordinate': (k + 1) * 1000000, 'from_value': 0.0, 'to_value': 1000000.0})
+        parts.append({'type': 'minecraft:gradient', 'axis': axis, 'from_coordinate': -k * 1000000,
+                      'to_coordinate': -(k + 1) * 1000000, 'from_value': 0.0, 'to_value': -1000000.0})
+    out = parts[0]
+    for p_ in parts[1:]:
+        out = add(out, p_)
+    return out
+
+
+def _find_interp(o):
+    if isinstance(o, dict):
+        if o.get('type') in ('minecraft:interpolated', 'minecraft:upscale'):
+            return o
+        for v in o.values():
+            r = _find_interp(v)
+            if r: return r
+    elif isinstance(o, list):
+        for v in o:
+            r = _find_interp(v)
+            if r: return r
+    return None
+
+
+def interp(inp):
+    """vanilla 4x8x4 cell interpolation node (26.3 `interpolated`, 26.4 `upscale`, copied from the vanilla noodle):
+    the input is only evaluated at cell corners. Used for the per-block lake/pond terms in final_density so their
+    per-column inputs (terrain clones) are not evaluated for all 256 columns of a chunk."""
+    d = copy.deepcopy(_find_interp(vload('worldgen/density_function/overworld/caves/noodle.json')))
+    d['input'] = inp
+    return d
+
+
+def cell_const(inp):
+    """per-cell constants (lake/pond level, validity, centre height). (An 8-block interpolation grid for these was
+    tried in the 0.3.0 merge and was slower in game; plain cache.)"""
+    return cache(inp)
+
+
+def build_water(kind):
+    """Writes overworld/<kind>/* (kind 'lake' or 'pond'; parameters P['<kind>_*']); aquifer composition below."""
+    WKIND[0] = kind
+    Q = lambda k: P[f'{kind}_{k}']
+    C = Q('cell')
+    write(f'{NS}/worldgen/noise/{kind}_hash.json', {'base_octave': 0, 'octave_count': 1, 'base_amplitude': 1.0, 'amplitude_modifiers': [1.0]})
+    if kind == 'lake':
+        # shoreline wobble (~50-100 block features)
+        write(f'{NS}/worldgen/noise/lake_shore.json', {'base_octave': -6, 'octave_count': 2, 'base_amplitude': 1.0, 'amplitude_modifiers': [1.0, 0.5]})
+    else:
+        # ponds: ~10-25 block features
+        write(f'{NS}/worldgen/noise/pond_shore.json', {'base_octave': -4, 'octave_count': 2, 'base_amplitude': 1.0, 'amplitude_modifiers': [1.0, 0.5]})
+
+    # ---- cell geometry, in block context (k=1) and in aquifer-spread context (k=16: the aquifer samples
+    # fluid_level_spread at (x>>4, y/40, z>>4), so coordinates are scaled back up by 16 there)
+    def geom(k, tag):
+        for ax in 'xz':
+            # position relative to the cell centre, in blocks: (k*c mod C) - C/2
+            # rounded to whole blocks: the float gradient carries ~1e-3 jitter, and every per-cell constant below
+            # must come out bit-identical in every column of the cell (0.3.0 merge fix; with a dyadic hash_scale the
+            # hash-noise input is then exact, and so are the clone sample points)
+            lwrite(f'{tag}l{ax}', floor_(add({'type': 'minecraft:gradient', 'axis': ax, 'tiling': 'repeat', 'from_coordinate': 0,
+                                   'to_coordinate': C // k, 'from_value': -C / 2, 'to_value': C / 2}, 0.5)))
+        sh = Q('hash_scale')
+        def u(i):
+            # pseudo-random constant per cell, ~uniform in [0,1): frac of a scaled noise sampled at the cell centre
+            n_ = {'type': 'minecraft:noise', 'noise': f'{NS}:{kind}_hash', 'xz_scale': sh * k, 'y_scale': 0.0,
+                  'shift_x': add(mul(lref(f'{tag}lx'), -sh), 1000.0 * i + 0.5),
+                  'shift_z': add(mul(lref(f'{tag}lz'), -sh), 700.0 * i + 0.25)}
+            # triangle wave of the scaled noise (continuous in v): the noise input is rebuilt per column from float
+            # gradients, so v carries ~1e-3 jitter; a plain frac(v) jumped by 1 wherever v sat near an integer,
+            # splitting a lake/pond into two halves with different constants (0.3.0 merge fix)
+            v = mul(add(n_, 1.0), 23.0)
+            return cache(mul(absf(sub(sub(v, floor_(v)), 0.5)), 2.0))
+        for i, nm in enumerate(['up', 'ur', 'ujx', 'ujz', 'uo', 'ue', 'ud']):
+            lwrite(f'{tag}{nm}', u(i))
+        lwrite(f'{tag}present', cache(ind(lref(f'{tag}up'), 0.0, Q('chance'))))
+        r0, r1 = Q('radius')
+        rs = [(0.0, r0), (0.5, r0 + 0.25 * (r1 - r0)), (0.8, r0 + 0.64 * (r1 - r0)), (1.0, r1)] if kind == 'lake' else \
+             [(0.0, r0), (0.5, r0 + 0.33 * (r1 - r0)), (0.8, r0 + 0.67 * (r1 - r0)), (1.0, r1)]
+        lwrite(f'{tag}R', cache(spline_df(lref(f'{tag}ur'), rs)))
+        e = Q('elongation')
+        lwrite(f'{tag}E', cache(add(1.0, mul(lref(f'{tag}ue'), e))))
+        lwrite(f'{tag}invE', cache(spline_df(lref(f'{tag}ue'), [(t / 4, 1.0 / (1 + e * t / 4)) for t in range(5)])))
+        # cos/sin of a random angle in [0, pi)
+        import math
+        lwrite(f'{tag}ca', cache(spline_df(lref(f'{tag}uo'), [(t / 8, math.cos(math.pi * t / 8)) for t in range(9)],
+                                           derivs=[-math.pi * math.sin(math.pi * t / 8) for t in range(9)])))
+        lwrite(f'{tag}sa', cache(spline_df(lref(f'{tag}uo'), [(t / 8, math.sin(math.pi * t / 8)) for t in range(9)],
+                                           derivs=[math.pi * math.cos(math.pi * t / 8) for t in range(9)])))
+        # jitter of the centre, limited so the whole zone stays inside its cell
+        if kind == 'lake':
+            zone = Q('zone_dry')
+            jmax = mx(sub(C / 2 - 8.0, mul(lref(f'{tag}E'), add(mul(lref(f'{tag}R'), 1.25), zone))), 0.0)
+            lwrite(f'{tag}jx', cache(floor_(add(mul(sub(mul(lref(f'{tag}ujx'), 2.0), 1.0), jmax), 0.5))))
+            lwrite(f'{tag}jz', cache(floor_(add(mul(sub(mul(lref(f'{tag}ujz'), 2.0), 1.0), jmax), 0.5))))
+        else:
+            # ponds: axis-aligned zone boxes around the centre (see pond zones below), B = outer radius of the
+            # active aquifer cells (water outline incl. elongation + wobble, plus zone_active). The boxes reach
+            # 48 blocks further west (the aquifer samples surface levels up to 48 blocks west of a cell).
+            lwrite(f'{tag}B', cache(mul(mul(lref(f'{tag}E'), add(lref(f'{tag}R'), Q('zone_active'))), 1.0 / (1.0 - Q('shore_wobble')))))
+            Bx = lref(f'{tag}B'); h_ = C / 2 - 8.0; zw, ze = Q('box_west'), Q('box_east')
+            lo, hi = add(-h_ + zw, Bx), sub(h_ - ze, Bx)
+            lwrite(f'{tag}fits', cache(ind(sub(hi, lo), 0.0, BIG)))
+            lwrite(f'{tag}jx', cache(floor_(add(add(lo, mul(lref(f'{tag}ujx'), mx(sub(hi, lo), 0.0))), 0.5))))
+            lwrite(f'{tag}jz', cache(floor_(add(mul(sub(mul(lref(f'{tag}ujz'), 2.0), 1.0), mx(sub(h_ - ze, Bx), 0.0)), 0.5))))
+        lwrite(f'{tag}dx', cache(sub(lref(f'{tag}lx'), lref(f'{tag}jx'))))
+        lwrite(f'{tag}dz', cache(sub(lref(f'{tag}lz'), lref(f'{tag}jz'))))
+        along = add(mul(lref(f'{tag}ca'), lref(f'{tag}dx')), mul(lref(f'{tag}sa'), lref(f'{tag}dz')))
+        across = sub(mul(lref(f'{tag}ca'), lref(f'{tag}dz')), mul(lref(f'{tag}sa'), lref(f'{tag}dx')))
+        lwrite(f'{tag}rho', cache(sqrt_(add(sq(mul(along, lref(f'{tag}invE'))), sq(mul(across, lref(f'{tag}E')))))))
+        # zone distance (no shore wobble): <0 inside 1.25 R
+        lwrite(f'{tag}tzone', cache(sub(lref(f'{tag}rho'), mul(lref(f'{tag}R'), 1.25))))
+    geom(1, '')
+    geom(16, 'c_')
+
+    # ---- terrain height at the centre and 4 rim points: clones of the terrain chain. The clones use the land
+    # terrain before coast shaping (offset_terrain_land); water bodies that could reach cliffs/deltas/fjords are
+    # rejected below, and the carving is applied relative to the actual (coast-shaped) terrain.
+    chain = ['continents_detail', 'continents_mega', 'continents_rift', 'continents_raw', 'continents', 'erosion',
+             'ridges', 'ridges_folded', 'offset_vanilla', 'offset_terrain_land']
+    X, Z = abs_coord('x'), abs_coord('z')
+    lwrite('ax', cache(floor_(add(X, 0.5)))); lwrite('az', cache(floor_(add(Z, 0.5))))
+    lwrite('ds', cache(floor_(add(mul(mul(lref('E'), lref('R')), 1.25), Q('rim_dist') + 0.5))))
+    pts = [('p0', 0, 0), ('p1', 1, 0), ('p2', -1, 0), ('p3', 0, 1), ('p4', 0, -1)]
+    if kind == 'pond':
+        # ponds: centre + 2 rim points; the -x/-z rim heights are mirrored (2 h0 - h), i.e. a planar slope estimate
+        # plus the one-sided drop (cheaper: 3 terrain clones instead of 5)
+        pts = [('p0', 0, 0), ('p1', 1, 0), ('p3', 0, 1)]
+    for pn, ox, oz in pts:
+        # Δ = sample point - current column, in blocks
+        dX = sub(mul(lref('ds'), float(ox)), lref('dx')) if ox else mul(lref('dx'), -1.0)
+        dZ = sub(mul(lref('ds'), float(oz)), lref('dz')) if oz else mul(lref('dz'), -1.0)
+        lwrite(f'{pn}_dx', cache(dX)); lwrite(f'{pn}_dz', cache(dZ))
+        DX, DZ = lref(f'{pn}_dx'), lref(f'{pn}_dz')
+        ss = P['shift_scale']
+        # vanilla shift_a(x,z) = 4*offset(x/4, 0, z/4); shift_b(x,z) = 4*offset(z/4, x/4, 0); evaluated at the point
+        wx = mul({'type': 'minecraft:noise', 'noise': f'{NS}:shift', 'xz_scale': 0.25, 'y_scale': 0.0,
+                  'shift_x': mul(DX, 0.25), 'shift_z': mul(DZ, 0.25)}, 4.0 * ss)
+        wz = mul({'type': 'minecraft:noise', 'noise': f'{NS}:shift', 'xz_scale': 0.25, 'y_scale': 0.0,
+                  'shift_x': mul(add(sub(lref('az'), lref('ax')), DZ), 0.25),
+                  'shift_y': mul(add(lref('ax'), DX), 0.25),
+                  'shift_z': mul(lref('az'), -0.25)}, 4.0 * ss)
+        # ponds (rim points <= ~60 blocks from the centre): the domain warp and the very-low-frequency continent
+        # terms (mega, rift) are taken at the centre for all 5 points (cheaper; still constant per cell)
+        shared = (kind == 'pond' or P.get('lake_share_far')) and pn != 'p0'
+        wp = 'p0' if shared else pn
+        if not shared:
+            lwrite(f'{pn}_wx', cache(wx)); lwrite(f'{pn}_wz', cache(wz))
+        rmap = {ref(c): lref(f'{pn}_{c}') for c in chain}
+        if shared:
+            rmap.update({ref(c): lref(f'p0_{c}') for c in ('continents_mega', 'continents_rift')})
+
+        def repoint(d, wp=wp, DX=DX, DZ=DZ):
+            if d.get('type') == 'minecraft:noise' and d.get('shift_x') == ref('shift_x'):
+                d = dict(d)
+                s_ = d['xz_scale']
+                d['shift_x'] = add(lref(f'{wp}_wx'), mul(DX, s_))
+                d['shift_z'] = add(lref(f'{wp}_wz'), mul(DZ, s_))
+            return d
+        cl = [c for c in chain if not (shared and c in ('continents_mega', 'continents_rift'))]
+        cl += (['temperature'] if pn == 'p0' and COAST and Q('coast_margin') else [])
+        for c in cl:
+            o = OBJ[DF + c + '.json']
+            o = walk(replace_refs(copy.deepcopy(o), rmap), repoint)
+            lwrite(f'{pn}_{c}', o)
+        lwrite(f'{pn}_h', cache(add(63.5, mul(lref(f'{pn}_offset_terrain_land'), 128.0))))
+    if kind == 'pond':
+        # terrain height at the pond centre in the aquifer-spread context (coordinates = block / 16, see geom(16)):
+        # a clone of the chain with noise scales x16; used to limit the forced spread to the Y bands near the pond
+        DX, DZ = mul(lref('c_dx'), -1.0), mul(lref('c_dz'), -1.0)
+        ss = P['shift_scale']
+        lwrite('cp0_wx', cache(mul({'type': 'minecraft:noise', 'noise': f'{NS}:shift', 'xz_scale': 4.0, 'y_scale': 0.0,
+                                    'shift_x': mul(DX, 0.25), 'shift_z': mul(DZ, 0.25)}, 4.0 * ss)))
+        lwrite('cp0_wz', cache(mul({'type': 'minecraft:noise', 'noise': f'{NS}:shift', 'xz_scale': 4.0, 'y_scale': 0.0,
+                                    'shift_x': mul(add(mul(sub(lref('az'), lref('ax')), 16.0), DZ), 0.25),
+                                    'shift_y': mul(add(mul(lref('ax'), 16.0), DX), 0.25),
+                                    'shift_z': mul(lref('az'), -4.0)}, 4.0 * ss)))
+        rmap = {ref(c): lref(f'cp0_{c}') for c in chain}
+
+        def repoint16(d, DX=DX, DZ=DZ):
+            if d.get('type') == 'minecraft:noise' and d.get('shift_x') == ref('shift_x'):
+                d = dict(d)
+                s_ = d['xz_scale']
+                d['xz_scale'] = s_ * 16.0
+                d['shift_x'] = add(lref('cp0_wx'), mul(DX, s_))
+                d['shift_z'] = add(lref('cp0_wz'), mul(DZ, s_))
+            else:
+                assert d.get('type') != 'minecraft:noise', d
+            return d
+        for c in chain:
+            lwrite(f'cp0_{c}', walk(replace_refs(copy.deepcopy(OBJ[DF + c + '.json']), rmap), repoint16))
+        lwrite('cp0_h', cache(add(63.5, mul(lref('cp0_offset_terrain_land'), 128.0))))
+    hmin = lref('p0_h')
+    for pn, _, _ in pts[1:]:
+        hmin = mn(hmin, lref(f'{pn}_h'))
+        if kind == 'pond':
+            hmin = mn(hmin, sub(mul(lref('p0_h'), 2.0), lref(f'{pn}_h')))
+    lwrite('L', cell_const(floor_(sub(hmin, Q('rim_margin')))))
+    lwrite('p0_hc', cell_const(lref('p0_h')))
+    ylo, yhi = Q('level_range')
+    valid = mul(mul(lref('present'), ind(lref('L'), ylo, yhi)),
+                ind(sub(lref('p0_h'), lref('L')), -BIG, Q('center_cut_max')))
+    # dbg_*: individual acceptance tests, for the harness probe only (not referenced by the generator)
+    lwrite('dbg_level', ind(lref('L'), ylo, yhi)); lwrite('dbg_cut', ind(sub(lref('p0_h'), lref('L')), -BIG, Q('center_cut_max')))
+    # extent of the terrain change around the centre (blocks), for the clearance tests below
+    ext = add(lref('ds'), 20.0)
+    if COAST and Q('coast_margin'):
+        # FEATURE:coast clearance: no water body where coast shaping could reach it. Coast band (cliffs, deltas)
+        # ends at continentalness -0.04; fjords are cold (T < -0.2), selected by coast_fjord > 0 and reach
+        # |ridges| < 0.15 up to c = 0.42. Gradients near coasts ~2.5e-4 (c) and ~6e-4 (|r|) per block.
+        cfj = {'type': 'minecraft:noise', 'noise': f'{NS}:coast_fjord', 'xz_scale': 1.0, 'y_scale': 0.0,
+               'shift_x': lref('p0_dx'), 'shift_z': lref('p0_dz')}
+        c0, r0_ = lref('p0_continents'), absf(lref('p0_ridges'))
+        # inside the coast band only where neither a cliff nor a delta can form: cliff selection noise (+ cold
+        # boost) below its threshold and delta selection noise below its threshold (or cold), with a margin for the
+        # noise change across the extent (both noises are ~2k-block features)
+        def cnoise(nm):
+            return {'type': 'minecraft:noise', 'noise': f'{NS}:coast_{nm}', 'xz_scale': 1.0, 'y_scale': 0.0,
+                    'shift_x': lref('p0_dx'), 'shift_z': lref('p0_dz')}
+        marg = mul(ext, 2e-4)
+        cold_p0 = ind(lref('p0_temperature'), -BIG, coast.COLD[1] + 0.03)
+        cliff_free = ind(add(add(cnoise('cliff'), mul(cold_p0, coast.CLIFF_COLD_BOOST)), marg), -BIG, coast.CLIFF_T)
+        delta_free = clampf(add(ind(lref('p0_temperature'), -BIG, coast.COLD[0] - 0.03),
+                                ind(add(cnoise('delta'), marg), -BIG, coast.DELTA_T)), 0.0, 1.0)
+        coast_ok = clampf(add(ind(sub(c0, mul(ext, P['water_c_per_block'])), -0.04, BIG),
+                              mul(ind(sub(c0, mul(ext, P['water_c_per_block'])), -0.15, BIG), mul(cliff_free, delta_free))), 0.0, 1.0)
+        fj_far = add(ind(sub(c0, mul(ext, P['water_c_per_block'])), 0.42, BIG), ind(sub(r0_, mul(ext, P['water_r_per_block'])), 0.15, BIG))
+        fjord_ok = choose(lref('p0_temperature'), -BIG, -0.17, choose(cfj, -0.03, BIG, clampf(fj_far, 0.0, 1.0), 1.0), 1.0)
+        valid = mul(valid, mul(coast_ok, fjord_ok))
+        lwrite('dbg_coast', mul(coast_ok, fjord_ok))
+    if kind == 'pond':
+        valid = mul(valid, lref('fits'))
+        # no pond near a river (|ridges| small along river lines)
+        valid = mul(valid, ind(sub(absf(lref('p0_ridges')), mul(ext, P['water_river_r_per_block'])), Q('river_r'), BIG))
+        lwrite('dbg_river', ind(sub(absf(lref('p0_ridges')), mul(ext, P['water_river_r_per_block'])), Q('river_r'), BIG))
+    if kind == 'pond' and P['lakes']:
+        # lakes take precedence: the pond's whole zone must stay clear of a valid lake's zone. Pond cells nest in
+        # lake cells, so the lake geometry seen at this column is the one of the pond's lake cell.
+        ox_, oz_ = sub(lref('dx', 'lake'), lref('dx')), sub(lref('dz', 'lake'), lref('dz'))  # pond centre - lake centre
+        al = add(mul(lref('ca', 'lake'), ox_), mul(lref('sa', 'lake'), oz_))
+        ac = sub(mul(lref('ca', 'lake'), oz_), mul(lref('sa', 'lake'), ox_))
+        rho_l = sqrt_(add(sq(mul(al, lref('inv_e', 'lake'))), sq(mul(ac, lref('E', 'lake')))))
+        # pond zone boxes lie within sqrt(2) * (B + box_west) of the centre; they must stay clear of the lake's active
+        # aquifer cells plus their surface footprint (shore + zone_active + 64; rho <= E * distance)
+        pond_ext = sqrt_(add(sq(add(lref('B'), Q('box_west'))), sq(add(lref('B'), Q('box_east')))))
+        clear = sub(sub(rho_l, mul(lref('R', 'lake'), 1.0 / (1.0 - P['lake_shore_wobble']))),
+                    add(P['lake_zone_active'] + 64.0, mul(pond_ext, lref('E', 'lake'))))
+        lake_ok = choose(lref('valid', 'lake'), 0.5, 2.0, ind(clear, 0.0, BIG), 1.0)
+        valid = mul(valid, lake_ok)
+        lwrite('dbg_lake', lake_ok)
+    lwrite('valid', cell_const(valid))
+
+    # ---- shape at this column
+    lwrite('shore', {'type': 'minecraft:noise', 'noise': f'{NS}:{kind}_shore', 'xz_scale': 1.0, 'y_scale': 0.0})
+    lwrite('rhow', cache(mul(lref('rho'), add(1.0, mul(lref('shore'), Q('shore_wobble'))))))
+    lwrite('t', cache(sub(lref('rhow'), lref('R'))))            # blocks outside the shoreline (<0: in the water)
+    d0, d1 = Q('depth')
+    if kind == 'lake':
+        depth = mul(clampf(add(2.5, mul(lref('R'), 0.1)), d0, d1), add(0.8, mul(lref('ud'), 0.4)))
+    else:
+        depth = clampf(mul(add(1.5, mul(lref('R'), 0.22)), add(0.8, mul(lref('ud'), 0.4))), d0, d1)
+    r2 = sq(mul(lref('rhow'), {'type': 'minecraft:reciprocal', 'input': lref('R')}))
+    k1, k2 = Q('bank_slope')
+    tpos = mx(lref('t'), 0.0)
+    # bowl profile: lakes parabolic; ponds flat-bottomed (full depth inside r < 0.6) so small ponds survive the
+    # 4-block horizontal / 8-block vertical interpolation of the noise stage
+    prof = sub(1.0, r2) if kind == 'lake' else mn(mul(sub(1.0, r2), 1.6), 1.0)
+    bowl = choose(lref('t'), -BIG, 0.0, mul(mul(depth, -1.0), prof), add(mul(tpos, k1), mul(sq(tpos), k2)))
+    rim, ma = Q('rim_margin'), Q('zone_active')
+    dam = choose(lref('t'), -BIG, 0.0, -BIG,
+                 choose(lref('t'), 0.0, ma + Q('dam_reach'),
+                        mn(mul(tpos, k1), sub(rim, mul(mx(sub(lref('t'), ma), 0.0), Q('dam_slope')))), -BIG))
+    h0 = add(63.5, mul(ref('offset_terrain_base'), 128.0))
+    bedmin = choose(lref('t'), -BIG, 0.0, sub(lref('L'), Q('max_depth')), -BIG)  # only under the water
+    newh = mx(mx(mn(h0, add(lref('L'), bowl)), add(lref('L'), dam)), bedmin)
+    # `near`: cheap per-column gate (candidate present and within reach of its shore) tested before `valid`, so
+    # point samplers (biome source, aquifer, surface) only evaluate the terrain clones near a candidate lake/pond
+    reach = max(ma + Q('dam_reach'), Q('smooth_zone')[1], Q('seal_zone')) + 2.0
+    lwrite('near', cache(choose(lref('present'), 0.5, 2.0, ind(lref('t'), -BIG, reach), 0.0)))
+    def gated(v, other):
+        return choose(lref('near'), 0.5, 2.0, choose(lref('valid'), 0.5, 2.0, v, other), other)
+    lwrite('delta', cache(gated(sub(newh, h0), 0.0)))
+    # cave seal: no noise caves in the bed / banks between L - seal_depth and the designed surface,
+    # within seal_zone blocks of the shore (keeps cave openings from breaching the rim below the water level;
+    # also applied after the underground-river carve, so river tunnels cannot breach a bed either)
+    sd, sz = Q('seal_depth'), Q('seal_zone')
+    surf_h = add(h0, lref('delta'))
+    # interpolated (cell corners only, see interp); the surface ramp is gentle (0.1/block) so linear
+    # interpolation over 8-block cells keeps the top of the seal within ~1-2 blocks of the designed surface
+    seal = mn(mn(mul(sub(sz, lref('t')), 0.1), mul(sub('minecraft:y', sub(lref('L'), sd)), 0.1)),
+              mn(mul(sub(surf_h, 'minecraft:y'), 0.1), 0.4))
+    lwrite('seal', interp(gated(seal, -1.0)))
+    if kind == 'pond':
+        # explicit (non-interpolated) bowl: the noise stage interpolates final_density over 8-block vertical cells
+        # and terrain density is quartered above the surface, which lifts a few-block-deep bowl by up to ~3 blocks
+        # (small ponds came out dry); air from the designed bed up to L + 3 inside the shoreline
+        # (2D inputs interpolated from cell corners: in-bowl indicator, L, designed surface; exact in Y)
+        lwrite('bowl_i', interp(choose(lref('t'), -BIG, 0.0, gated(1.0, 0.0), 0.0)))
+        lwrite('l_i', interp(lref('L')))
+        lwrite('surf_i', interp(cache(surf_h)))
+        lwrite('carve', choose(lref('bowl_i'), 0.5, 2.0, choose(sub('minecraft:y', lref('l_i')), -BIG, 3.0,
+                                                                mul(sub(lref('surf_i'), 'minecraft:y'), 0.2), 1.0), 1.0))
+    if kind == 'lake':
+        # biome: lake water surfaces get weirdness 0 (vanilla's river band), so lakes are river / frozen river biome
+        # (fish, seagrass, no village starts on the water) where vanilla would put a river in a valley there
+        lwrite('biome_ridges', choose(mul(lref('present'), ind(lref('tzone'), -BIG, 0.0)), 0.5, 2.0,
+                                      choose(lref('t'), -BIG, P['lake_biome_inset'],
+                                             choose(lref('valid'), 0.5, 2.0, 0.0, ref('biome_ridges')), ref('biome_ridges')),
+                                      ref('biome_ridges')))
+    # 3D-noise / jaggedness fade near the water (1 = untouched)
+    f0, f1 = Q('smooth_zone')
+    lwrite('keep', cache(gated(spline_df(lref('t'), [(f0, 0.0), (f1, 1.0)], flat_ends=True), 1.0)))
+
+    # ---- aquifer inputs (Aquifer.NoiseBasedAquifer: a partially flooded aquifer cell gets the level
+    # min(lowest surface_level over a ~64x32 block footprint, cell middle + 10 * spread); floodedness in (0.4, 0.8)
+    # = partially flooded, < 0.4 = dry). `outer` values outside this kind's zones.
+    # nested range_choice: in sampleValue mode (how the aquifer reads these) only the taken branch is evaluated,
+    # so the cheap per-cell tests (presence, distance) come first and the terrain clones are only sampled near water
+    if kind == 'lake':
+        zone_s = mul(lref('present'), ind(lref('tzone'), -BIG, Q('zone_surface')))
+        lwrite('surface', add(lref('L'), clampf(mul(tpos, 0.5), 0.0, 30.0)))
+        lwrite('zone_s', cache(zone_s))
+        zone_d = mul(lref('present'), ind(lref('tzone'), -BIG, Q('zone_dry')))
+        lwrite('zone_d', cache(zone_d))
+        lwrite('spread_zone', mul(lref('c_present'), ind(lref('c_tzone'), -BIG, Q('zone_spread'))))
+    else:
+        # ponds: one box (x from -(B + box_west) to B + box_east, z +-(B + box_east)) holds the surface level at L
+        # (flat, so every active cell's 13-point footprint minimum is exactly L) and is 'dry' outside the active
+        # cells; the forced spread covers the 16-block grid squares of the active cells (|dx|,|dz| <= B + 12 from
+        # the square centre) but only in the 40-block spread bands near the pond (centre height h: the level is
+        # within h-7..h-2, active cells down to L - aquifer_depth); 'dry' covers those bands too (Y >= h - 80), so
+        # deeper aquifers under ponds stay vanilla.
+        zw, ze = Q('box_west'), Q('box_east')
+        def box(dx_, dz_, w_, e_):
+            return choose(sub(dx_, mul(lref('B'), -1.0)), -w_, BIG, choose(sub(dx_, lref('B')), -BIG, e_,
+                          choose(sub(absf(dz_), lref('B')), -BIG, e_, 1.0, 0.0), 0.0), 0.0)
+        lwrite('box', cache(box(lref('dx'), lref('dz'), zw, ze)))
+        lwrite('surface', add(lref('L'), 0.0))
+        lwrite('zone_s', choose(lref('present'), 0.5, 2.0, lref('box'), 0.0))
+        lwrite('zone_d', choose(lref('present'), 0.5, 2.0, choose(lref('box'), 0.5, 2.0,
+                                ind(sub('minecraft:y', lref('p0_hc')), -80.0, BIG) if P.get('pond_zone_band', True) else 1.0, 0.0), 0.0))
+        cbox = choose(sub(absf(add(lref('c_dx'), 8.0)), lref('c_B')), -BIG, 12.0,
+                      choose(sub(absf(add(lref('c_dz'), 8.0)), lref('c_B')), -BIG, 12.0, 1.0, 0.0), 0.0)
+        lwrite('spread_zone', choose(lref('c_present'), 0.5, 2.0, choose(cbox, 0.5, 2.0,
+                                     ind(sub(mul('minecraft:y', 40.0), lref('cp0_h')), -77.0, 23.0), 0.0), 0.0))
+    return Q
+
+
+def water_active(kind, dry):
+    """floodedness inside kind's dry zone: lake level in the active cells, `dry` elsewhere"""
+    WKIND[0] = kind
+    Q = lambda k: P[f'{kind}_{k}']
+    return choose(lref('t'), -BIG, Q('zone_active'),
+                  choose(lref('valid'), 0.5, 2.0,
+                         choose(sub('minecraft:y', lref('L')), -Q('aquifer_depth'), BIG, 0.6, dry), dry), dry)
+
+
 DT = {'type': 'minecraft:max', 'left': add(D, T), 'right': P['ocean_floor_clamp'] / 128.0}
 terrain = add(H, add(uplift, DT))
+
+# ---------------------------------------------------------------- feature composition (0.3.0)
+# terrain:      land (base) -> coast (cliffs/fjords/deltas) -> lakes + ponds (carving relative to the coast-shaped
+#               terrain; levels from clones of the land terrain, placement clear of coast shaping) -> dunes (relief
+#               faded out near lakes/ponds and on low ground, which then includes lake/pond banks and deltas)
+# final_density: caves -> underground-river carve (min) -> lake/pond seal (max) -> + beardifier
+# aquifers:     vanilla -> underground rivers (floodedness/exclusion) -> lakes/ponds (their zones take precedence,
+#               except that the river override still applies inside their dry zones below the active cells)
+# router:       lakes (weirdness) -> coast.apply_router last
+COAST = P.get('coast', True)  # FEATURE:coast on/off -- coastal variety: sea cliffs, cold-region fjords, river deltas (tools/features/coast.py)
+DUNES = P.get('dunes', True)  # FEATURE:dunes on/off -- desert dune relief (tools/features/dunes.py)
+UNDERRIVER = P.get('underriver_on', True)  # FEATURE:underriver on/off -- underground rivers + lava tunnels (tools/features/underriver.py)
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, 'features'))
+write(DF + 'offset_terrain_land.json', cache(terrain))
+terrain = ref('offset_terrain_land')
+# FEATURE:coast begin
+if COAST:
+    import coast
+    COAST_CTX = argparse.Namespace(write=write, ref=ref, spline=spline, spline_df=spline_df, add=add, mul=mul, absf=absf,
+                                   cache=cache, S=S, P=P, NS=NS, DF=DF)
+    terrain = coast.apply_terrain(COAST_CTX, terrain)
+# FEATURE:coast end
+# FEATURE:underriver begin (built here so lakes/ponds can wrap its aquifer override)
+if UNDERRIVER:
+    from features import underriver
+    UR = underriver.build(write, NS, ref('offset'), vload('worldgen/density_function/overworld/caves/noodle.json'),
+                          P.get('underriver'))
+# FEATURE:underriver end
+
+
+def ur_fl(f):
+    """underground-river floodedness wrap (identity when the feature is off)"""
+    return UR.wrap_aquifers({'fluid_level_floodedness': f, 'exclusion': 0.0})['fluid_level_floodedness'] if UNDERRIVER else f
+
+
+WATER = [k for k in ('lake', 'pond') if P[k + 's']]
+if WATER:
+    write(DF + 'offset_terrain_base.json', cache(terrain))
+    for k in WATER:
+        build_water(k)
+    terrain = add(ref('offset_terrain_base'), mul(lref('delta', 'lake'), 1.0 / 128.0)) if 'lake' in WATER else ref('offset_terrain_base')
+    if 'pond' in WATER:
+        terrain = add(terrain, mul(lref('delta', 'pond'), 1.0 / 128.0))
+    keep = lref('keep', WATER[0])
+    for k in WATER[1:]:
+        keep = mn(keep, lref('keep', k))
+    write(DF + 'water_keep.json', cache(keep))
+# FEATURE:dunes begin
+if DUNES:
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location('vl_dunes', os.path.join(HERE, 'features', 'dunes.py'))
+    _dunes = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_dunes)
+    # mask inputs = what the biome source sees (coast-steered continents/erosion when FEATURE:coast is on)
+    terrain = _dunes.apply(write, NS, ref, {
+        'temperature': ref('temperature'),
+        'continents': ref('coast/biome_continents') if COAST else ref('continents'), 'ridges': ref('ridges'),
+        'erosion': ref('coast/biome_erosion') if COAST else (ref('biome_erosion') if P['biome_erosion_jitter'] else ref('erosion'))},
+        terrain, keep=ref('water_keep') if WATER else None)
+# FEATURE:dunes end
 write(DF + 'offset_terrain.json', cache(terrain))
 write(DF + 'offset.json', cache({'type': 'minecraft:lerp', 'alpha': {'type': 'minecraft:blend_alpha'},
                                  'first': {'type': 'minecraft:blend_offset'},
@@ -375,12 +879,34 @@ write(DF + 'jaggedness.json', jag)
 
 write(DF + 'depth.json', add(copy.deepcopy(GRAD), ref('offset')))
 cap = -0.50375 + S(P['biome_depth_cap_y'])
-write(DF + 'biome_depth.json', add(copy.deepcopy(GRAD), add({'type': 'minecraft:min', 'left': ref('offset'), 'right': cap}, P['biome_depth_bias'])))
+bd = add(copy.deepcopy(GRAD), add({'type': 'minecraft:min', 'left': ref('offset'), 'right': cap}, P['biome_depth_bias']))
+if MC_VERSIONS[MC].get('ice_caves'):
+    # 26.4 ice caves (cold ocean/coast columns, depth 0.2..0.9; as the nearest cave biome they fill most cool oceans):
+    # inside their climate footprint (cool, ocean/coast, not humid = no lush caves, weirdness > -0.6 = no sulfur caves) the -0.1 biome-depth
+    # bias is cancelled (band moves ~13 blocks up, still >= ~25 blocks below the sea floor nominally), and below
+    # Y ice_cave_min_y the band is pushed to depth 1.0 (underground ocean biome) so ice caves never reach the lava
+    # aquifer (Y-54) or bedrock. Depths >= 0.85 (deep dark etc.) and everything outside the footprint are unchanged.
+    write(DF + 'biome_depth_base.json', bd)
+    B_ = 1000000.0
+    def ch(inp, lo, hi, a_, b_):
+        return {'type': 'minecraft:range_choice', 'input': inp, 'min_inclusive': float(lo), 'max_exclusive': float(hi),
+                'when_in_range': a_, 'when_out_of_range': b_}
+    d0 = ref('biome_depth_base')
+    gate = mul(mul(ch(ref('temperature'), -B_, P['ice_cave_temperature'], 1.0, 0.0), ch(ref('continents'), -B_, P['ice_cave_continents'], 1.0, 0.0)),
+               mul(ch(ref('vegetation'), -B_, P['ice_cave_humidity'], 1.0, 0.0), ch(ref('biome_ridges'), P['ice_cave_weirdness_min'], B_, 1.0, 0.0)))
+    lifted = ch('minecraft:y', -B_, P['ice_cave_min_y'], ch(d0, -B_, 0.95, 1.0, d0), ch(d0, -B_, 0.85, add(d0, P['ice_cave_lift']), d0))
+    bd = ch(gate, 0.5, 2.0, lifted, d0)
+write(DF + 'biome_depth.json', bd)
 
 for nm in ['sloped_cheese', 'preliminary_surface_level', 'chunk_surface_level', 'caves/noodle']:
     o = vload(f'worldgen/density_function/overworld/{nm}.json')
     o = walk(o, fix_y_dependence)
-    write(DF + nm + '.json', replace_refs(o, REFMAP))
+    o = replace_refs(o, REFMAP)
+    if nm == 'sloped_cheese' and WATER:
+        # lakes/ponds: fade the 3D noise and jaggedness out near shores so banks hold the water level exactly
+        o = replace_refs(o, {'minecraft:overworld/base_3d_noise': mul('minecraft:overworld/base_3d_noise', ref('water_keep')),
+                             ref('jaggedness'): mul(ref('jaggedness'), ref('water_keep'))})
+    write(DF + nm + '.json', o)
 
 fd = vload('worldgen/density_function/overworld/final_density.json')
 fd = walk(fd, fix_y_dependence)
@@ -391,7 +917,18 @@ def taller_caves(d):
         d = dict(d); d['y_scale'] = P['cave_layer_y_scale']
     return d
 fd = walk(fd, taller_caves)
-write(DF + 'final_density.json', replace_refs(fd, REFMAP))
+fd = replace_refs(fd, REFMAP)
+if UNDERRIVER:  # FEATURE:underriver -- river/lava tunnel carve (min) inside the beardifier add
+    fd = UR.wrap_final_density(fd)
+if WATER:
+    # lakes/ponds: solid shell around beds/banks (see lake/seal), applied after the underground-river carve so
+    # tunnels cannot breach a bed; beardifier stays outside
+    assert fd['type'] == 'minecraft:add' and fd['right'] == {'type': 'minecraft:beardifier'}
+    if 'pond' in WATER:
+        fd['left'] = mn(fd['left'], lref('carve', 'pond'))
+    for k in WATER:
+        fd['left'] = mx(fd['left'], lref('seal', k))
+write(DF + 'final_density.json', fd)
 
 # ================================================================ material rules
 surf = vload('worldgen/material_rule/overworld/surface.json')
@@ -452,11 +989,45 @@ ns['noise_router'] = {
     'depth': ref('biome_depth'),
     'erosion': ref('biome_erosion') if P['biome_erosion_jitter'] else ref('erosion'),
     'final_density': ref('final_density'),
-    'ridges': ref('biome_ridges'),
+    'ridges': ref('lake/biome_ridges') if P['lakes'] else ref('biome_ridges'),
     'temperature': ref('temperature'),
     'vegetation': ref('vegetation'),
 }
+if COAST:  # FEATURE:coast -- biome-side continents/erosion/ridges matching cliffs, fjords and deltas (last on the router)
+    coast.apply_router(COAST_CTX, ns['noise_router'])
 ns['aquifers'] = replace_refs(ns['aquifers'], REFMAP)
+aq = ns['aquifers']
+VFL, VSP, VSURF = aq['fluid_level_floodedness'], aq['fluid_level_spread'], aq['surface_level']
+if UNDERRIVER:  # FEATURE:underriver -- river zone: exclusion off (floodedness: ur_fl below)
+    aq['exclusion'] = UR.wrap_aquifers({'fluid_level_floodedness': 0.0, 'exclusion': aq['exclusion']})['exclusion']
+# floodedness: vanilla wrapped by the underground-river override; inside a lake/pond zone the water body decides
+# (level L in its active cells, 'dry' = vanilla capped below 0.4 elsewhere, with the river override re-applied to
+# that cap so tunnels below the water body keep their sea-level water). Valid ponds never overlap valid lake zones;
+# a present but invalid pond falls back to the lake chain inside lake zones and to 'dry' elsewhere (its spread is
+# forced high, so vanilla partially flooded cells there would fill up to the surface).
+DRY = ur_fl(mn(VFL, 0.39))
+fl = ur_fl(VFL)
+surf_ = VSURF
+spread = VSP
+if 'lake' in WATER:
+    WKIND[0] = 'lake'
+    lake_fl = choose(lref('zone_d'), 0.5, 2.0, water_active('lake', DRY), fl)
+    lwrite('aq_floodedness', lake_fl); fl = lref('aq_floodedness')
+    lwrite('aq_surface', choose(lref('zone_s'), 0.5, 2.0, choose(lref('valid'), 0.5, 2.0, lref('surface'), surf_), surf_))
+    surf_ = lref('aq_surface')
+    spread = choose(lref('spread_zone'), 0.5, 2.0, 30.0, spread)
+if 'pond' in WATER:
+    inv_p = choose(lref('zone_d', 'lake'), 0.5, 2.0, fl, DRY) if 'lake' in WATER else DRY
+    WKIND[0] = 'pond'
+    lwrite('aq_floodedness', choose(lref('zone_d'), 0.5, 2.0, choose(lref('valid'), 0.5, 2.0, water_active('pond', DRY), inv_p), fl))
+    fl = lref('aq_floodedness')
+    lwrite('aq_surface', choose(lref('zone_s'), 0.5, 2.0, choose(lref('valid'), 0.5, 2.0, lref('surface'), surf_), surf_))
+    surf_ = lref('aq_surface')
+    spread = choose(lref('spread_zone'), 0.5, 2.0, 30.0, spread)
+if WATER:
+    write(DF + 'water_aq_spread.json', spread)
+    spread = ref('water_aq_spread')
+aq['fluid_level_floodedness'], aq['surface_level'], aq['fluid_level_spread'] = fl, surf_, spread
 # debug labels are taken from the vanilla entries for the same functions (26.3 "N", 26.4 "Final Density", ...)
 van_label = {d['function']: d['label'] for d in ns['debug_functions'] if isinstance(d['function'], str)}
 ns['debug_functions'] = [{'label': van_label[f'minecraft:overworld/{n}'], 'function': ref(n)} for n in

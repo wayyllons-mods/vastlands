@@ -1,20 +1,73 @@
 {
-  "type": "minecraft:add",
-  "left": {
-    "type": "minecraft:gradient",
-    "axis": "y",
-    "from_coordinate": -64,
-    "from_value": 1.5,
-    "to_coordinate": 640,
-    "to_value": -4.0
-  },
-  "right": {
-    "type": "minecraft:add",
+  "type": "minecraft:range_choice",
+  "input": {
+    "type": "minecraft:mul",
     "left": {
-      "type": "minecraft:min",
-      "left": "vastlands:overworld/offset",
-      "right": -0.06234375000000003
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:range_choice",
+        "input": "vastlands:overworld/temperature",
+        "min_inclusive": -1000000.0,
+        "max_exclusive": -0.2,
+        "when_in_range": 1.0,
+        "when_out_of_range": 0.0
+      },
+      "right": {
+        "type": "minecraft:range_choice",
+        "input": "vastlands:overworld/continents",
+        "min_inclusive": -1000000.0,
+        "max_exclusive": -0.15,
+        "when_in_range": 1.0,
+        "when_out_of_range": 0.0
+      }
     },
-    "right": -0.1
-  }
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:range_choice",
+        "input": "vastlands:overworld/vegetation",
+        "min_inclusive": -1000000.0,
+        "max_exclusive": 0.68,
+        "when_in_range": 1.0,
+        "when_out_of_range": 0.0
+      },
+      "right": {
+        "type": "minecraft:range_choice",
+        "input": "vastlands:overworld/biome_ridges",
+        "min_inclusive": -0.6,
+        "max_exclusive": 1000000.0,
+        "when_in_range": 1.0,
+        "when_out_of_range": 0.0
+      }
+    }
+  },
+  "min_inclusive": 0.5,
+  "max_exclusive": 2.0,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": "minecraft:y",
+    "min_inclusive": -1000000.0,
+    "max_exclusive": -48.0,
+    "when_in_range": {
+      "type": "minecraft:range_choice",
+      "input": "vastlands:overworld/biome_depth_base",
+      "min_inclusive": -1000000.0,
+      "max_exclusive": 0.95,
+      "when_in_range": 1.0,
+      "when_out_of_range": "vastlands:overworld/biome_depth_base"
+    },
+    "when_out_of_range": {
+      "type": "minecraft:range_choice",
+      "input": "vastlands:overworld/biome_depth_base",
+      "min_inclusive": -1000000.0,
+      "max_exclusive": 0.85,
+      "when_in_range": {
+        "type": "minecraft:add",
+        "left": "vastlands:overworld/biome_depth_base",
+        "right": 0.1
+      },
+      "when_out_of_range": "vastlands:overworld/biome_depth_base"
+    }
+  },
+  "when_out_of_range": "vastlands:overworld/biome_depth_base"
 }

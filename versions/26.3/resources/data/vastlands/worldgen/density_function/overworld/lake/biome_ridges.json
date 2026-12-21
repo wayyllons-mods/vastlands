@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:range_choice",
+  "input": {
+    "type": "minecraft:mul",
+    "left": "vastlands:overworld/lake/present",
+    "right": {
+      "type": "minecraft:range_choice",
+      "input": "vastlands:overworld/lake/tzone",
+      "min_inclusive": -1000000.0,
+      "max_exclusive": 0.0,
+      "when_in_range": 1.0,
+      "when_out_of_range": 0.0
+    }
+  },
+  "min_inclusive": 0.5,
+  "max_exclusive": 2.0,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/lake/t",
+    "min_inclusive": -1000000.0,
+    "max_exclusive": -3.0,
+    "when_in_range": {
+      "type": "minecraft:range_choice",
+      "input": "vastlands:overworld/lake/valid",
+      "min_inclusive": 0.5,
+      "max_exclusive": 2.0,
+      "when_in_range": 0.0,
+      "when_out_of_range": "vastlands:overworld/biome_ridges"
+    },
+    "when_out_of_range": "vastlands:overworld/biome_ridges"
+  },
+  "when_out_of_range": "vastlands:overworld/biome_ridges"
+}

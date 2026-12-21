@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:sub",
+    "left": "vastlands:overworld/lake/c_rho",
+    "right": {
+      "type": "minecraft:mul",
+      "left": "vastlands:overworld/lake/c__r",
+      "right": 1.25
+    }
+  }
+}

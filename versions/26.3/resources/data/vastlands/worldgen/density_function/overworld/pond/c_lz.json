@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:floor",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:gradient",
+      "axis": "z",
+      "tiling": "repeat",
+      "from_coordinate": 0,
+      "to_coordinate": 12,
+      "from_value": -96.0,
+      "to_value": 96.0
+    },
+    "right": 0.5
+  }
+}

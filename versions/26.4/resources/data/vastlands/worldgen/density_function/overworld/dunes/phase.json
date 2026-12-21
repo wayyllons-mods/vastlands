@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:add",
+  "left": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:gradient",
+      "axis": "x",
+      "tiling": "repeat",
+      "from_coordinate": 0,
+      "to_coordinate": 65536,
+      "from_value": 0.0,
+      "to_value": 821.0
+    },
+    "right": {
+      "type": "minecraft:gradient",
+      "axis": "z",
+      "tiling": "repeat",
+      "from_coordinate": 0,
+      "to_coordinate": 65536,
+      "from_value": 0.0,
+      "to_value": 299.0
+    }
+  },
+  "right": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:noise",
+        "noise": "vastlands:dune_warp_big",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      },
+      "right": 1.6
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:noise",
+        "noise": "vastlands:dune_warp_small",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      },
+      "right": 0.5
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:range_choice",
+  "input": "vastlands:overworld/pond/bowl_i",
+  "min_inclusive": 0.5,
+  "max_exclusive": 2.0,
+  "when_in_range": {
+    "type": "minecraft:range_choice",
+    "input": {
+      "type": "minecraft:sub",
+      "left": "minecraft:y",
+      "right": "vastlands:overworld/pond/l_i"
+    },
+    "min_inclusive": -1000000.0,
+    "max_exclusive": 3.0,
+    "when_in_range": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:sub",
+        "left": "vastlands:overworld/pond/surf_i",
+        "right": "minecraft:y"
+      },
+      "right": 0.2
+    },
+    "when_out_of_range": 1.0
+  },
+  "when_out_of_range": 1.0
+}

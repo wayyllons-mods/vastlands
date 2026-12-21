@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/lake/near",
+    "min_inclusive": 0.5,
+    "max_exclusive": 2.0,
+    "when_in_range": {
+      "type": "minecraft:range_choice",
+      "input": "vastlands:overworld/lake/valid",
+      "min_inclusive": 0.5,
+      "max_exclusive": 2.0,
+      "when_in_range": {
+        "type": "minecraft:spline",
+        "spline": {
+          "coordinate": "vastlands:overworld/lake/t",
+          "points": [
+            {
+              "location": 20.0,
+              "value": 0.0,
+              "derivative": 0.0
+            },
+            {
+              "location": 50.0,
+              "value": 1.0,
+              "derivative": 0.0
+            }
+          ]
+        }
+      },
+      "when_out_of_range": 1.0
+    },
+    "when_out_of_range": 1.0
+  }
+}

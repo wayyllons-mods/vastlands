@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:range_choice",
+  "input": {
+    "type": "minecraft:sub",
+    "left": "vastlands:overworld/pond/p0_h",
+    "right": "vastlands:overworld/pond/_l"
+  },
+  "min_inclusive": -1000000.0,
+  "max_exclusive": 7.0,
+  "when_in_range": 1.0,
+  "when_out_of_range": 0.0
+}

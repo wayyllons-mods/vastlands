@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:floor",
+    "input": {
+      "type": "minecraft:sub",
+      "left": {
+        "type": "minecraft:min",
+        "left": {
+          "type": "minecraft:min",
+          "left": {
+            "type": "minecraft:min",
+            "left": {
+              "type": "minecraft:min",
+              "left": "vastlands:overworld/lake/p0_h",
+              "right": "vastlands:overworld/lake/p1_h"
+            },
+            "right": "vastlands:overworld/lake/p2_h"
+          },
+          "right": "vastlands:overworld/lake/p3_h"
+        },
+        "right": "vastlands:overworld/lake/p4_h"
+      },
+      "right": 4.0
+    }
+  }
+}

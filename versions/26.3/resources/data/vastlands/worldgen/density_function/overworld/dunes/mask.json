@@ -1,0 +1,192 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:range_choice",
+    "input": "vastlands:overworld/temperature",
+    "min_inclusive": 0.55,
+    "max_exclusive": 1000000.0,
+    "when_in_range": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "vastlands:overworld/temperature",
+                "points": [
+                  {
+                    "location": 0.55,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.61,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  }
+                ]
+              }
+            },
+            "right": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "vastlands:overworld/coast/biome_continents",
+                "points": [
+                  {
+                    "location": -0.17,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": -0.14,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  }
+                ]
+              }
+            }
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:max",
+              "left": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:spline",
+                  "spline": {
+                    "coordinate": "vastlands:overworld/coast/biome_continents",
+                    "points": [
+                      {
+                        "location": 0.0,
+                        "value": 1.0,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": 0.03,
+                        "value": 0.0,
+                        "derivative": 0.0
+                      }
+                    ]
+                  }
+                },
+                "right": {
+                  "type": "minecraft:spline",
+                  "spline": {
+                    "coordinate": "vastlands:overworld/coast/biome_erosion",
+                    "points": [
+                      {
+                        "location": -0.2225,
+                        "value": 0.0,
+                        "derivative": 0.0
+                      },
+                      {
+                        "location": -0.19,
+                        "value": 1.0,
+                        "derivative": 0.0
+                      }
+                    ]
+                  }
+                }
+              },
+              "right": {
+                "type": "minecraft:spline",
+                "spline": {
+                  "coordinate": "vastlands:overworld/coast/biome_erosion",
+                  "points": [
+                    {
+                      "location": 0.05,
+                      "value": 0.0,
+                      "derivative": 0.0
+                    },
+                    {
+                      "location": 0.08,
+                      "value": 1.0,
+                      "derivative": 0.0
+                    }
+                  ]
+                }
+              }
+            },
+            "right": {
+              "type": "minecraft:spline",
+              "spline": {
+                "coordinate": "vastlands:overworld/coast/biome_erosion",
+                "points": [
+                  {
+                    "location": 0.42,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.45,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.55,
+                    "value": 0.0,
+                    "derivative": 0.0
+                  },
+                  {
+                    "location": 0.58,
+                    "value": 1.0,
+                    "derivative": 0.0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": {
+                "type": "minecraft:abs",
+                "input": "vastlands:overworld/ridges"
+              },
+              "points": [
+                {
+                  "location": 0.0225,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.06,
+                  "value": 1.0,
+                  "derivative": 0.0
+                }
+              ]
+            }
+          },
+          "right": {
+            "type": "minecraft:spline",
+            "spline": {
+              "coordinate": "vastlands:overworld/dunes/base_terrain",
+              "points": [
+                {
+                  "location": 0.01171875,
+                  "value": 0.0,
+                  "derivative": 0.0
+                },
+                {
+                  "location": 0.09765625,
+                  "value": 1.0,
+                  "derivative": 0.0
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": "vastlands:overworld/water_keep"
+    },
+    "when_out_of_range": 0.0
+  }
+}

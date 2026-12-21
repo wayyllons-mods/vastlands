@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": "vastlands:overworld/lake/dx",
+    "right": -1.0
+  }
+}

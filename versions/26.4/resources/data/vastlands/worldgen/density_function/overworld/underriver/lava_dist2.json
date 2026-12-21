@@ -1,0 +1,125 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:range_choice",
+    "input": {
+      "type": "minecraft:abs",
+      "input": "vastlands:overworld/underriver/lava_p"
+    },
+    "min_inclusive": 0.0,
+    "max_exclusive": 0.08,
+    "when_in_range": {
+      "type": "minecraft:div",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:square",
+          "input": "vastlands:overworld/underriver/lava_p"
+        },
+        "right": 16.0
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:square",
+            "input": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:noise",
+                "noise": "vastlands:underriver_lava_path",
+                "xz_scale": 1.0,
+                "y_scale": 0.0,
+                "shift_x": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "vastlands:underriver_lava_warp_a",
+                      "xz_scale": 1.0,
+                      "y_scale": 0.0,
+                      "shift_x": 4.0
+                    },
+                    "right": 40.0
+                  },
+                  "right": 4.0
+                },
+                "shift_z": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "vastlands:underriver_lava_warp_b",
+                      "xz_scale": 1.0,
+                      "y_scale": 0.0,
+                      "shift_x": 4.0
+                    },
+                    "right": 40.0
+                  },
+                  "right": 0.0
+                }
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": "vastlands:overworld/underriver/lava_p",
+                "right": -1.0
+              }
+            }
+          },
+          "right": {
+            "type": "minecraft:square",
+            "input": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:noise",
+                "noise": "vastlands:underriver_lava_path",
+                "xz_scale": 1.0,
+                "y_scale": 0.0,
+                "shift_x": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "vastlands:underriver_lava_warp_a",
+                      "xz_scale": 1.0,
+                      "y_scale": 0.0,
+                      "shift_z": 4.0
+                    },
+                    "right": 40.0
+                  },
+                  "right": 0.0
+                },
+                "shift_z": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:noise",
+                      "noise": "vastlands:underriver_lava_warp_b",
+                      "xz_scale": 1.0,
+                      "y_scale": 0.0,
+                      "shift_z": 4.0
+                    },
+                    "right": 40.0
+                  },
+                  "right": 4.0
+                }
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": "vastlands:overworld/underriver/lava_p",
+                "right": -1.0
+              }
+            }
+          }
+        },
+        "right": 1e-12
+      }
+    },
+    "when_out_of_range": 1000000.0
+  }
+}

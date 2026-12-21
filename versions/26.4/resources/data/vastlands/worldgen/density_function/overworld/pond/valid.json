@@ -1,0 +1,405 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:mul",
+              "left": "vastlands:overworld/pond/present",
+              "right": {
+                "type": "minecraft:range_choice",
+                "input": "vastlands:overworld/pond/_l",
+                "min_inclusive": 70.0,
+                "max_exclusive": 470.0,
+                "when_in_range": 1.0,
+                "when_out_of_range": 0.0
+              }
+            },
+            "right": {
+              "type": "minecraft:range_choice",
+              "input": {
+                "type": "minecraft:sub",
+                "left": "vastlands:overworld/pond/p0_h",
+                "right": "vastlands:overworld/pond/_l"
+              },
+              "min_inclusive": -1000000.0,
+              "max_exclusive": 7.0,
+              "when_in_range": 1.0,
+              "when_out_of_range": 0.0
+            }
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:clamp",
+              "input": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:range_choice",
+                  "input": {
+                    "type": "minecraft:sub",
+                    "left": "vastlands:overworld/pond/p0_continents",
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:add",
+                        "left": "vastlands:overworld/pond/ds",
+                        "right": 20.0
+                      },
+                      "right": 0.00025
+                    }
+                  },
+                  "min_inclusive": -0.04,
+                  "max_exclusive": 1000000.0,
+                  "when_in_range": 1.0,
+                  "when_out_of_range": 0.0
+                },
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": {
+                    "type": "minecraft:range_choice",
+                    "input": {
+                      "type": "minecraft:sub",
+                      "left": "vastlands:overworld/pond/p0_continents",
+                      "right": {
+                        "type": "minecraft:mul",
+                        "left": {
+                          "type": "minecraft:add",
+                          "left": "vastlands:overworld/pond/ds",
+                          "right": 20.0
+                        },
+                        "right": 0.00025
+                      }
+                    },
+                    "min_inclusive": -0.15,
+                    "max_exclusive": 1000000.0,
+                    "when_in_range": 1.0,
+                    "when_out_of_range": 0.0
+                  },
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": {
+                      "type": "minecraft:range_choice",
+                      "input": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:add",
+                          "left": {
+                            "type": "minecraft:noise",
+                            "noise": "vastlands:coast_cliff",
+                            "xz_scale": 1.0,
+                            "y_scale": 0.0,
+                            "shift_x": "vastlands:overworld/pond/p0_dx",
+                            "shift_z": "vastlands:overworld/pond/p0_dz"
+                          },
+                          "right": {
+                            "type": "minecraft:mul",
+                            "left": {
+                              "type": "minecraft:range_choice",
+                              "input": "vastlands:overworld/pond/p0_temperature",
+                              "min_inclusive": -1000000.0,
+                              "max_exclusive": -0.17,
+                              "when_in_range": 1.0,
+                              "when_out_of_range": 0.0
+                            },
+                            "right": 0.1
+                          }
+                        },
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:add",
+                            "left": "vastlands:overworld/pond/ds",
+                            "right": 20.0
+                          },
+                          "right": 0.0002
+                        }
+                      },
+                      "min_inclusive": -1000000.0,
+                      "max_exclusive": 0.13,
+                      "when_in_range": 1.0,
+                      "when_out_of_range": 0.0
+                    },
+                    "right": {
+                      "type": "minecraft:clamp",
+                      "input": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:range_choice",
+                          "input": "vastlands:overworld/pond/p0_temperature",
+                          "min_inclusive": -1000000.0,
+                          "max_exclusive": -0.32999999999999996,
+                          "when_in_range": 1.0,
+                          "when_out_of_range": 0.0
+                        },
+                        "right": {
+                          "type": "minecraft:range_choice",
+                          "input": {
+                            "type": "minecraft:add",
+                            "left": {
+                              "type": "minecraft:noise",
+                              "noise": "vastlands:coast_delta",
+                              "xz_scale": 1.0,
+                              "y_scale": 0.0,
+                              "shift_x": "vastlands:overworld/pond/p0_dx",
+                              "shift_z": "vastlands:overworld/pond/p0_dz"
+                            },
+                            "right": {
+                              "type": "minecraft:mul",
+                              "left": {
+                                "type": "minecraft:add",
+                                "left": "vastlands:overworld/pond/ds",
+                                "right": 20.0
+                              },
+                              "right": 0.0002
+                            }
+                          },
+                          "min_inclusive": -1000000.0,
+                          "max_exclusive": 0.2,
+                          "when_in_range": 1.0,
+                          "when_out_of_range": 0.0
+                        }
+                      },
+                      "min": 0.0,
+                      "max": 1.0
+                    }
+                  }
+                }
+              },
+              "min": 0.0,
+              "max": 1.0
+            },
+            "right": {
+              "type": "minecraft:range_choice",
+              "input": "vastlands:overworld/pond/p0_temperature",
+              "min_inclusive": -1000000.0,
+              "max_exclusive": -0.17,
+              "when_in_range": {
+                "type": "minecraft:range_choice",
+                "input": {
+                  "type": "minecraft:noise",
+                  "noise": "vastlands:coast_fjord",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0,
+                  "shift_x": "vastlands:overworld/pond/p0_dx",
+                  "shift_z": "vastlands:overworld/pond/p0_dz"
+                },
+                "min_inclusive": -0.03,
+                "max_exclusive": 1000000.0,
+                "when_in_range": {
+                  "type": "minecraft:clamp",
+                  "input": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:range_choice",
+                      "input": {
+                        "type": "minecraft:sub",
+                        "left": "vastlands:overworld/pond/p0_continents",
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:add",
+                            "left": "vastlands:overworld/pond/ds",
+                            "right": 20.0
+                          },
+                          "right": 0.00025
+                        }
+                      },
+                      "min_inclusive": 0.42,
+                      "max_exclusive": 1000000.0,
+                      "when_in_range": 1.0,
+                      "when_out_of_range": 0.0
+                    },
+                    "right": {
+                      "type": "minecraft:range_choice",
+                      "input": {
+                        "type": "minecraft:sub",
+                        "left": {
+                          "type": "minecraft:abs",
+                          "input": "vastlands:overworld/pond/p0_ridges"
+                        },
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": {
+                            "type": "minecraft:add",
+                            "left": "vastlands:overworld/pond/ds",
+                            "right": 20.0
+                          },
+                          "right": 0.0006
+                        }
+                      },
+                      "min_inclusive": 0.15,
+                      "max_exclusive": 1000000.0,
+                      "when_in_range": 1.0,
+                      "when_out_of_range": 0.0
+                    }
+                  },
+                  "min": 0.0,
+                  "max": 1.0
+                },
+                "when_out_of_range": 1.0
+              },
+              "when_out_of_range": 1.0
+            }
+          }
+        },
+        "right": "vastlands:overworld/pond/fits"
+      },
+      "right": {
+        "type": "minecraft:range_choice",
+        "input": {
+          "type": "minecraft:sub",
+          "left": {
+            "type": "minecraft:abs",
+            "input": "vastlands:overworld/pond/p0_ridges"
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "minecraft:add",
+              "left": "vastlands:overworld/pond/ds",
+              "right": 20.0
+            },
+            "right": 0.00055
+          }
+        },
+        "min_inclusive": 0.05,
+        "max_exclusive": 1000000.0,
+        "when_in_range": 1.0,
+        "when_out_of_range": 0.0
+      }
+    },
+    "right": {
+      "type": "minecraft:range_choice",
+      "input": "vastlands:overworld/lake/valid",
+      "min_inclusive": 0.5,
+      "max_exclusive": 2.0,
+      "when_in_range": {
+        "type": "minecraft:range_choice",
+        "input": {
+          "type": "minecraft:sub",
+          "left": {
+            "type": "minecraft:sub",
+            "left": {
+              "type": "minecraft:sqrt",
+              "input": {
+                "type": "minecraft:max",
+                "left": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:square",
+                    "input": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:mul",
+                          "left": "vastlands:overworld/lake/ca",
+                          "right": {
+                            "type": "minecraft:sub",
+                            "left": "vastlands:overworld/lake/dx",
+                            "right": "vastlands:overworld/pond/dx"
+                          }
+                        },
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": "vastlands:overworld/lake/sa",
+                          "right": {
+                            "type": "minecraft:sub",
+                            "left": "vastlands:overworld/lake/dz",
+                            "right": "vastlands:overworld/pond/dz"
+                          }
+                        }
+                      },
+                      "right": "vastlands:overworld/lake/inv_e"
+                    }
+                  },
+                  "right": {
+                    "type": "minecraft:square",
+                    "input": {
+                      "type": "minecraft:mul",
+                      "left": {
+                        "type": "minecraft:sub",
+                        "left": {
+                          "type": "minecraft:mul",
+                          "left": "vastlands:overworld/lake/ca",
+                          "right": {
+                            "type": "minecraft:sub",
+                            "left": "vastlands:overworld/lake/dz",
+                            "right": "vastlands:overworld/pond/dz"
+                          }
+                        },
+                        "right": {
+                          "type": "minecraft:mul",
+                          "left": "vastlands:overworld/lake/sa",
+                          "right": {
+                            "type": "minecraft:sub",
+                            "left": "vastlands:overworld/lake/dx",
+                            "right": "vastlands:overworld/pond/dx"
+                          }
+                        }
+                      },
+                      "right": "vastlands:overworld/lake/_e"
+                    }
+                  }
+                },
+                "right": 0.0
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": "vastlands:overworld/lake/_r",
+              "right": 1.3888888888888888
+            }
+          },
+          "right": {
+            "type": "minecraft:add",
+            "left": 78.0,
+            "right": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:sqrt",
+                "input": {
+                  "type": "minecraft:max",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:square",
+                      "input": {
+                        "type": "minecraft:add",
+                        "left": "vastlands:overworld/pond/_b",
+                        "right": 52.0
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:square",
+                      "input": {
+                        "type": "minecraft:add",
+                        "left": "vastlands:overworld/pond/_b",
+                        "right": 24.0
+                      }
+                    }
+                  },
+                  "right": 0.0
+                }
+              },
+              "right": "vastlands:overworld/lake/_e"
+            }
+          }
+        },
+        "min_inclusive": 0.0,
+        "max_exclusive": 1000000.0,
+        "when_in_range": 1.0,
+        "when_out_of_range": 0.0
+      },
+      "when_out_of_range": 1.0
+    }
+  }
+}

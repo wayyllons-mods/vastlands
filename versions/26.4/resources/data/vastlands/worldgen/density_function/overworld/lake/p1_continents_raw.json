@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/lake/p1_continents_detail",
+        "right": 0.32
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/lake/p0_continents_mega",
+        "right": 0.1
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:add",
+        "left": "vastlands:overworld/lake/p0_continents_rift",
+        "right": -0.175
+      },
+      "right": 2.9
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:noise",
+      "noise": "vastlands:shift",
+      "xz_scale": 0.25,
+      "y_scale": 0.0,
+      "shift_x": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/pond/p0_dx",
+        "right": 0.25
+      },
+      "shift_z": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/pond/p0_dz",
+        "right": 0.25
+      }
+    },
+    "right": 4.0
+  }
+}
