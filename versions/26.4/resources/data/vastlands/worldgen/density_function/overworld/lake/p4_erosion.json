@@ -9,7 +9,7 @@
       "right": {
         "type": "minecraft:mul",
         "left": "vastlands:overworld/lake/p4_dx",
-        "right": 0.0625
+        "right": 0.078125
       }
     },
     "shift_z": {
@@ -18,10 +18,10 @@
       "right": {
         "type": "minecraft:mul",
         "left": "vastlands:overworld/lake/p4_dz",
-        "right": 0.0625
+        "right": 0.078125
       }
     },
-    "xz_scale": 0.0625,
+    "xz_scale": 0.078125,
     "y_scale": 0.0
   }
 }

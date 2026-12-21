@@ -38,24 +38,27 @@ splines (copied with coordinates re-pointed at Vastlands climate noises) and bui
 
 `offset_terrain = H(offset_vanilla) + A(c) * V(e,|r|) + D(c) + T(c,|r|)`
 
-* **H** relief remap (vanilla height -> new): 70->70, 80->84, 90->102, 110->155, 150->290, 200->470,
-  250->580, then slope 0.8. Mountains/peaks get taller; lowlands nearly unchanged.
+* **H** relief remap (vanilla height -> new): 70->70, 80->82, 90->97, 110->138, 150->262, 200->452,
+  250->568, then slope 0.8 (0.4.0; 0.3.0 had 80->84, 90->102, 110->155, 150->290, 200->470, 250->580). Mountains/peaks
+  get taller; lowlands nearly unchanged.
 * **A(c)** inland uplift: 0 at c=-0.17 (coast), 55 at -0.08, 100 at 0, 125 at 0.12, 140 at c=1.
   This forms the ~150 plateau, reached by a coastal ramp of a few hundred blocks.
-* **V(e,|r|)** river valleys: uplift is 0 for |ridges| < 0.021, smoothly back to full at 0.36, so rivers
+* **V(e,|r|)** river valleys: uplift is 0 for |ridges| < 0.021, smoothly back to full at 0.38 (0.3.0: 0.36), so rivers
   sit at sea level in broad valleys. V = 1 in mountains (erosion < -0.5; vanilla never cuts rivers there)
   and fades to 0.5 at erosion > 0.63 (lower wetland basins for swamps).
 * **D(c)** ocean deepening (-9 at c=-0.19 ... -32 at -0.3, -40 at -0.455, -46..-52 in deep ocean),
   **T** trenches: extra -22 along ridge zero-lines in deep ocean (c < -0.62).
 * depth gradient keeps vanilla's 1/128 slope, extended to the new top; top slide moved 240..256 -> 600..624;
-  preliminary surface upper bound 320 -> 640; noodle caves Y range -> 641; jaggedness x1.7; factor x1.3
-  (slightly less 3D-noise roughness to keep slopes vanilla-like).
+  preliminary surface upper bound 320 -> 640; noodle caves Y range -> 641; jaggedness x1.4; factor x1.6
+  (less 3D-noise roughness to keep slopes near vanilla; 0.3.0: x1.7 / x1.3).
 * Taller caves: cave_cheese y_scale 0.667 -> 0.5, cave_layer 8 -> 6.
 
 ### Horizontal scale and continents
 Climate noises are vastlands copies of the vanilla noise defs with lower `xz_scale`: continentalness
 detail 2.5x, erosion 4x, ridges/weirdness 8x (terrain), temperature/humidity 1.25x. Domain warp (`vastlands:shift`)
 has 4x the vanilla wavelength and vanilla amplitude in noise units (2x warp amplitude shredded rivers).
+All of these are multiplied by the global horizontal scale `hscale` (0.4.0: 0.8, see below), so the effective
+factors are 2.0x / 3.2x / 6.4x / 1.0x (temperature/humidity now vanilla size), warp wavelength 3.2x.
 
 Continentalness = 0.32 * detail + 0.1 * mega + 2.9 * (min(|n1|,|n2|) - 0.175), remapped with a bias of
 0.015 and a stretched low tail (deepest ~0.15% < -1.05 so mushroom fields survive; deep ocean < -0.455).
@@ -75,6 +78,48 @@ swamp slices still only appear where the terrain is shaped for them. `biome_ridg
 variants, comes from a 1.5x-scale noise (`biome_variant_sign`).
 No custom multi-noise parameter list was needed (biome_source stays `preset: minecraft:overworld`).
 
+### Global horizontal scale (0.4.0, PARAMS `hscale` = 0.8)
+Request: "scale everything down a bit" (chosen: ~20% smaller horizontally, 0.8x linear). Interpretation: every
+horizontal structure of the Vastlands overworld shrinks by 0.8 (continents, ocean basins, mega/rift continent grouping,
+erosion/ridge structure = mountain ranges and valley spacing, domain warp, temperature/humidity zones, biome
+variant/erosion-detail noises, river/valley widths, lake and pond spacing and radii, dune crest spacing, cliff bands,
+fjord lengths/widths, delta fans, underground-river meanders and tunnel widths). Unchanged: all vertical sizes (plateau
+~Y150, peaks, ocean floor depths, trench clamp, cloud height, world height), sea level, ocean share as a fraction,
+feature rules (single-level lakes/ponds etc.), Vanilla Default.
+Implementation: one number. New world(x, z) = hscale-1 world(x / hscale, z / hscale):
+* every horizontal noise frequency is multiplied by 1/hscale: climate noises (`climate_noise`), coast noises
+  (`coast._noise`), dune noises, underground-river path/warp/shape noises, lake/pond shore noises, and the coast
+  selection noises sampled by the lake/pond clearance test (their block offsets are multiplied by 1/hscale too);
+* the domain warp: with hscale != 1, `shift_x`/`shift_z` are plain `noise` functions sampling vanilla's shift_a/shift_b
+  at (x, z)/hscale (shift_b's swapped axes use exact block coordinates as shifts, `shift_ax`/`shift_az`); the lake/pond
+  terrain clones sample the same warp (x/16 coordinates for the aquifer-spread clone);
+* lengths given in blocks are multiplied by hscale where used: lake/pond radii, rim sample distances, the clearance
+  extent margin, dune crest period (75 -> 60), underground tunnel half-widths (4.5-10 -> 3.6-8; heights unchanged),
+  underground meander amplitudes (applied through the scaled noise shifts);
+* per-block router gradients (`water_c_per_block`, `water_r_per_block`, `water_river_r_per_block`, coast-noise
+  margin 2e-4) are multiplied by 1/hscale;
+* thresholds in router units (continentalness / |ridges| / erosion: cliff bands, fjord and delta profiles, river
+  bands, river clearance of ponds, valley shape, trench width) need no change: the router fields themselves are
+  scaled, so every such feature keeps its shape at 0.8x size;
+* lake/pond cells: both must be multiples of 16 (aquifer spread grid) and pond cells nest in lake cells (4 per edge),
+  so 768/192 becomes 640/160 (0.833x); the presence chance is raised by (614.4/640)^2 (lake 0.9 -> 0.977, pond
+  0.95 -> 1.0) so candidates per km2 follow 1/hscale^2. Pond zone boxes must fit the smaller cell: the radius is capped at
+  (C - 16 - 76)/2 x 0.75 / E - 14 (binds only for the largest / most elongated candidates, max radius 6.4 at E = 1.25);
+* not scaled: vanilla 3D noise (base_3d_noise, jaggedness detail), caves, ore and aquifer noises, and the aquifer
+  mechanics margins (16x12x16 cells: zone_active, zone boxes, spread bands, seal depths).
+`hscale` = 1.0 (with the 0.3.0 slope/lake values, `--params`) reproduces the 0.3.0 data byte for byte (checked for both
+Minecraft versions), so the refactor itself changes nothing.
+
+### Slope retune (0.4.0)
+Shrinking alone raised the mean land slope (harness 16384/32) from 0.274 / 0.281 (0.3.0) to 0.316 / 0.317 (+15%;
+vanilla 0.274 / 0.276). Request: within ~10% of vanilla. Decomposition (probe of the terrain stages on the same grid):
+valley cuts A(c)(V-1) are the largest term, then hills H(offset_vanilla), the coastal ramp A(c), and the 3D-noise
+residual (~0.036). The mean |slope| of a monotone ramp only depends on its total rise, so reshaping valley sides or the
+coastal ramp does not lower the mean; only smaller rises or fewer of them do. Levers tried on 8k windows (both seeds):
+factor x1.6 / jaggedness x1.4 -1%; hills remap -1..-2%; valley_top 0.36 -> 0.46 -5%/-2% but land p50 -19 blocks; uplift
++5% to compensate cost the gain. Chosen: factor x1.6, jaggedness x1.4, relief remap 80->82, 90->97, 110->138, 150->262,
+200->452, 250->568, valley_top 0.38. Result: see "Measured, 0.4.0".
+
 ## Material rules
 `vastlands:overworld` = vanilla sequence with `vastlands:overworld/surface` (vanilla surface with absolute
 Y thresholds moved: wooded-badlands coarse dirt 97->190, badlands sand/terracotta line 74->165,
@@ -85,6 +130,8 @@ Snow: Biome temperature drops 0.05 per 40 blocks above Y80 (sea level+17). Plain
 below ~Y520/600; taiga (0.25) gets snow above ~Y160 (vanilla behaviour at that altitude).
 
 ## Lakes (0.3.0)
+(0.4.0: all lengths below are hscale-1 values; at hscale 0.8 lake cells are 640 blocks, radii 13-104; embankment
+changes in "Ponds" -> 0.4.0 spill fix.)
 Request: "make lakes more common at higher altitudes". Interpretation: natural freshwater lakes in the raised uplands
 (plateaus, hills, valley floors; lake levels Y90-470), flat water surfaces sitting in real terrain hollows with banks
 (no floating water, water walls or water pouring off plateaus), mostly 30-250 blocks across, occasionally ~300, frozen
@@ -201,6 +248,7 @@ start on the fjord centre line (ocean biome), so they are rarer in fjords. Villa
 delta/cliff coasts generate normally.
 
 ## Ponds (0.3.0)
+(0.4.0: pond cells 160 blocks, radius 5.6-12 (capped to fit the cell), see "Global horizontal scale".)
 Small flat ponds, 8-30 blocks across, on gentle ground at any altitude from Y70 to the lake ceiling. They use the lake
 mechanism (`build_water('pond')`, density functions under `vastlands:overworld/pond/*`, noises `vastlands:pond_*`) on a
 finer grid. Each 192x192 pond cell (a quarter of a lake cell edge, so pond cells nest in lake cells) has one candidate:
@@ -229,6 +277,13 @@ finer grid. Each 192x192 pond cell (a quarter of a lake cell edge, so pond cells
   so one can still overlap a pond edge.
 * Desert oases: dunes are faded out near ponds and lakes (`water_keep` multiplied into the dune mask), so desert ponds
   sit in flat sand hollows (in game: Y74 and Y84 oases, sand beds).
+* 0.4.0 spill fix (lakes and ponds): with the steeper 0.8x terrain, in-game ponds showed pond-level water outside the
+  bank on downhill sides (4 of 6 ponds in a test box, 74-128 source blocks each, flowing downhill). Causes: (1) a block
+  takes its fluid from the nearest aquifer location, and locations of active cells (t < 14) reach ~10-20 blocks further
+  out than the embankment, which held the level only to ~t = 16; (2) noise caves / 3D noise dipping into the berm
+  beyond the seal and smooth zones. Fix: the embankment top (L + `dam_top`, 4 for both; ponds had 2) is held out to
+  t = zone_active + `dam_hold` (14) = 28 before it slopes down; pond 3D-noise fade (28, 40) (was (8, 24)); seal zone
+  36 for ponds (16), 40 for lakes (30). After the fix: 0 downhill spills (see "Measured, 0.4.0").
 
 ## Desert dunes (`tools/features/dunes.py`, hook `# FEATURE:dunes`, switch `DUNES`)
 Transverse dunes in desert biomes, terrain only (`vastlands:overworld/dunes/*`, noises `vastlands:dune_*`): crests
@@ -279,6 +334,66 @@ water, Y62 top) and no exclusion. Lava-tunnel cells above the lava level are for
     and the effect on L is negligible.
   - `near` gates (candidate present and within reach of its shore) are tested before `valid` in delta/keep/seal, so
     point samplers (biome source, aquifer, surface) only evaluate the terrain clones near candidates.
+
+## Measured, 0.4.0 (hscale 0.8 + slope retune; runs in `/home/claude/tune040/runs`)
+Harness 26.3, seeds 12345 / 777, vs 0.3.0 (`/home/claude/tune-merged/runs`) and vanilla:
+* 16384/32: ocean-biome share 43.4 / 47.3% (0.3.0 43.6 / 46.8). Land p10/50/90/99/max 71/142/251/398/556 and
+  73/144/238/341/479 (0.3.0 72/149/262/424/598 and 74/150/252/351/~512). Mean land slope 0.298 / 0.300, p90 0.631 / 0.620
+  (vanilla 0.274 / 0.275, p90 0.610 / 0.604: +9% mean, +3% p90; 0.3.0 0.274 / 0.281; 0.8x before the retune 0.316 / 0.317).
+  Slope shares (mean slope added by each stage, from probes of the terrain chain on the same grid): land macro terrain
+  0.254 / 0.254 (valley cuts largest, then hills, then the coastal ramp), coast features +0.006 / +0.009, lakes/ponds
+  +0.003 / +0.003, dunes +0.001 / +0.001 (all land; in desert columns dune slopes ~0.27), 3D noise +0.033 / +0.032.
+  River biome width median 40 / 40 (52 / 48), water channel 44 / 44 (48 / 56). Land-biome patch metric 0.42 / 0.37 km2
+  (0.54 / 0.61; x0.64 expected 0.35 / 0.39); tiny land patches 4.00 / 4.25 per km2 (2.75 / 2.83). Landmasses >= 1 km2
+  7 / 9, largest 87.6 / 41.4 km2.
+* 49152/64: ocean-biome share 49.9 / 53.8% (0.3.0 45.4 / 53.7). Exactness check: the 49152/64 grid of 0.4.0 samples the
+  same terrain points as a 61440/80 grid of the 0.3.0 world; 0.3.0 at 61440/80 gives ocean-biome 49.9% and largest
+  landmass 851 km2 x 0.64 = 545 km2 (53% of land), 0.4.0 gives 49.9% and 542 km2 (53%). Seed 12345's 45 -> 50% is the
+  larger region now in the window. Landmasses >= 1 km2 43 / 47, >= 50 km2 4 / 5, islands 0.5-10 km2 38 / 22; ocean-biome
+  components 257 / 311 (more small fjord/lagoon pieces per area), largest ocean 98 / 99%. Land p50/p90/p99 133/247/417
+  and 130/231/351.
+* Wide map 131072/256 (seed 12345, `/home/claude/maps/wide_12345_080`): ocean-biome 51.8% (0.3.0 51.6%), largest
+  landmass 525 km2 (0.3.0 818 km2, x0.64 = 524).
+* 26.4 (harness-26.4, both seeds 16384/32 and 49152/64): terrain identical to 26.3 (height/floor percentiles, slope, ocean
+  share, landmasses; 49152 means differ in the 4th decimal, ocean-biome 53.7 vs 53.8% for 777 and 1-4 more tiny ocean
+  components); tiny patches 4.03 / 4.27 (vanilla 26.4 biome-list change). Ice caves (16384/128): 3.46% of columns, Y p5/50/95 -48/-12/52,
+  depth below surface 38/68/115 (0.3.0 -48/-20/36, 44/67/96); 9 of 567 ice-cave columns are < 26 blocks below the
+  surface (8 under deep trenches at 20-25, one 7 blocks below the floor of an open hole on a cold cliff coast).
+* Lakes (census, 16384, cell constants on a 64 grid): 1.13 / 1.15 per km2 of land above Y100 (0.78 / 0.72; x1.45 / x1.60,
+  1/0.64 = 1.56 expected), diameter (2R) p10/50/90 31/53/123 and 32/54/159 (0.3.0 40/78/191, 42/72/141). The centre-cut
+  rejection rate of large candidates rose slightly (21% vs 28% accepted for R >= 60-equivalent; within sampling noise).
+  Lakes mode (4096/8 windows at the 0.8x positions): 12 / 15 lakes >= 900 m2 (0.80 / 1.00 per km2 above Y100; 0.3.0 0.58 /
+  0.69), all single level, 0 low-shore lakes.
+* Ponds (census): 16.4 / 15.6 per km2 of land above Y70 (10.4 / 9.4, x1.58 / x1.66); plateau 22.8 / 21.9, hills 15.3 /
+  15.7, mountains 11.9 / 10.8. (The census "desert" class dropped to ~2 per km2 because the larger oasis fade now zeroes the
+  dune mask at the census point; not a rate change.) Ponds mode (2048 windows, step 2): 60/60 and 27/27 planned ponds
+  present, 14.3 / 6.4 per km2 above Y70, eq. diameter p10/50/90 10/13/16 (0.3.0 13/16/24), max depth p50 3, fill p50 100%
+  (min 80%), 0 multi-level, 0 low shore, 0 floating.
+* Coast types (coastm, 16384/32): designed cliff coast 19.6 / 25.1% (22.5 / 24.5), deltas 15.2 / 11.3%, fjord shores
+  7.8 / 4.9%; coastal water cells +29% / -9% (more, shorter coastline pieces per area); cliff rise p50 33 / 40 (p90 61 / 79).
+  Fjords: up to 2.9 km of deep water landward of the coast (0.3.0 3.6 / 4.1), mean widths 46-215.
+* Dunes (probe): relief p50/p90/max 4.4/12.0/19.9 and 4.5/11.8/19.4 blocks (3.5/11.6/19.5), 100% in desert biome
+  columns; crest spacing by design 60 (local 36-104).
+* Underground rivers (slice, 1536 window at (-2880,-1360), 26.4): 8.77 km of channel per 10 km2 of land (window
+  sample: one component), median width 9.6 (11.6), 96% of the design open, 0 open to the sky, water fill below Y63 100%,
+  0 water above Y63; lava tunnels 2.9 km per 10 km2 in this window. Channel length per area should be 1.25x by design.
+In game (Fabric 26.4.1 dedicated server with the 0.4.0 Fabric jar, seed 12345; 1,911 chunks: lake boxes 520, pond box
+465, desert 494, cliff/fjord/delta 3 x 144; `tools/lakecheck.py` and the spill check in `tune040/py/spill.py`):
+* Lakes at (-1594,946) and (-1492,-401): Y161 and Y175 everywhere (predicted L), 29.0k / 5.1k m2, max depth 17 / 9,
+  0 low-shore cells, river biome, beds gravel/sand/dirt/clay; 0 floating water near lakes. Small same-level side pools
+  1-8 blocks from both shores (bank notches), no downhill flow.
+* Ponds: all 8 planned ponds in the boxes present (6 forest/birch, 2 desert oases), each one exact level at the
+  predicted L (Y76-163), 93-210 m2, depth 2-4, 0 low shore, sand/dirt/clay beds. Before the spill fix (same boxes) 4
+  of 6 ponds leaked their level downhill (74-128 source blocks each); after: 0 downhill spills, 2 ponds with a small
+  same-level side pool (4 and 9 columns, 5-10 blocks from the shore).
+* Coast boxes: cliff faces 74% stone (0.3.0 69%), fjord walls 74% stone (62%), delta beach flats; water-over-air 5 / 5 / 7.
+  A desert village generated near the oases (ponds intact), a beached shipwreck on the delta, a plains village at a fjord.
+  0 errors in the log.
+* Boots: Fabric/NeoForge 26.3 and 26.4.1 with the 0.4.0 jars: `worldGenSettingsLifecycle=STABLE`, 704-high Vastlands
+  default, `vastlands:vanilla` 384-high (STABLE). NeoForge shows the known kqueue log4j appender error (environment).
+* Generation speed (same 400 chunk coordinates (-400..-381)^2, Fabric 26.4.1 + datapack, 3 alternating pairs): 0.3.0
+  56.3-57.3 s (CPU 80 s), 0.4.0 47.3-51.4 s (CPU 69-77 s): 0.86x the time. The box holds different terrain in 0.4.0
+  (scaled world), so this is a rough comparison; the clone and berm work per lake/pond is unchanged.
 
 ## Measured, 0.3.0 merged (all features on; `/home/claude/tune-merged/runs`)
 Harness, 26.3, vs the 0.2 snapshots in `tools/metrics/out_final_*` (12345 / 777):
@@ -425,9 +540,15 @@ NeoForge 26.4.1 give the same `/locate` results, and 622/768 of the same chunks 
 differ, from feature-order nondeterminism).
 
 ## Known gaps
-* Ponds sit on a 192-block grid with limited jitter (+-20..30 blocks in x, because the aquifer surface footprint
-  needs a box reaching 48 blocks west of the active cells). With rejections the pattern is mostly hidden, but rows of
-  ponds can line up on flat plateaus.
+* Ponds sit on a 160-block grid (0.4.0; 192 in 0.3.0) with limited jitter: in x only (C - 92 - 2B) blocks of play
+  (about +-8..16 for typical ponds at 0.4.0, because the aquifer surface footprint needs a box reaching 48 blocks west
+  of the active cells), +-(C/2 - 32 - B) in z. With rejections the pattern is mostly hidden, but rows of ponds can line
+  up on flat plateaus. The largest/most elongated pond candidates are capped to radius ~6.4-11.5 to fit the smaller cell.
+* Lake/pond cells are 640/160 blocks (0.833x of 0.3.0, not exactly 0.8x: multiples of 16 needed); the presence chance
+  compensates the count per km2.
+* 0.4.0 embankments: the bank top is held at L+4 up to 28 blocks from the shore, so ponds/lakes on sloping ground sit on
+  a low terrace on their downhill side. Small same-level side pools (1-10 blocks from the shore, a few columns) can
+  still appear in bank notches (in game: 2 of 8 ponds, 4 and 9 columns; small pools next to both lakes).
 * Lake/pond zones remove other near-surface aquifer water (vanilla puddles) inside them. Lakes remove it at all depths
   within 1.25R+100. Ponds remove it only from Y(centre)-80 up, but it also affects present-but-invalid pond candidates.
 * Lakes and ponds are only placed where coast shaping cannot reach them (no lakes on cliff tops near the edge,
@@ -437,6 +558,8 @@ differ, from feature-order nondeterminism).
 * The pond carve keeps air up to L+3 inside the shoreline, so a structure terrain adaptation (beardifier) can still
   fill a pond.
 * Ocean share varies by region (45-61% across 49k windows) because continents are very large features.
+* 0.4.0: the mean land slope is ~9% above vanilla (target <= 10%); valley cuts (sea-level rivers 80-140 blocks below the
+  plateau, now 1.25x as many per km) remain the largest slope source.
 * High-altitude ore densities are estimated, not measured in-game.
 * 26.4 ice caves (after the 0.3.0 fix) have about vanilla depth, but still less open air than vanilla (cave noise at
   that depth) and keep vanilla's aquifer lava pockets (aquifer cells with a level <= Y-10 can be lava; the lava choice is

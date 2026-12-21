@@ -18,7 +18,7 @@
             "type": "minecraft:mul",
             "left": {
               "type": "minecraft:sub",
-              "left": 16.0,
+              "left": 36.0,
               "right": "vastlands:overworld/pond/t"
             },
             "right": 0.1

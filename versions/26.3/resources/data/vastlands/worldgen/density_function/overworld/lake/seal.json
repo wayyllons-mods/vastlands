@@ -20,7 +20,7 @@
             "type": "minecraft:mul",
             "left": {
               "type": "minecraft:sub",
-              "left": 30.0,
+              "left": 40.0,
               "right": "vastlands:overworld/lake/t"
             },
             "right": 0.1

@@ -7,7 +7,7 @@
       "noise": "vastlands:continents_rift",
       "shift_x": "vastlands:overworld/shift_x",
       "shift_z": "vastlands:overworld/shift_z",
-      "xz_scale": 0.05555555555555555,
+      "xz_scale": 0.06944444444444445,
       "y_scale": 0.0
     }
   },
@@ -18,7 +18,7 @@
       "noise": "vastlands:continents_rift2",
       "shift_x": "vastlands:overworld/shift_x",
       "shift_z": "vastlands:overworld/shift_z",
-      "xz_scale": 0.05555555555555555,
+      "xz_scale": 0.06944444444444445,
       "y_scale": 0.0
     }
   }

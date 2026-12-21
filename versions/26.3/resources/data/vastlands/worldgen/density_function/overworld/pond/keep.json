@@ -16,12 +16,12 @@
           "coordinate": "vastlands:overworld/pond/t",
           "points": [
             {
-              "location": 8.0,
+              "location": 28.0,
               "value": 0.0,
               "derivative": 0.0
             },
             {
-              "location": 24.0,
+              "location": 40.0,
               "value": 1.0,
               "derivative": 0.0
             }

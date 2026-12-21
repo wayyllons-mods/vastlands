@@ -60,7 +60,9 @@ BARS_R = 0.16
 def _noise(ctx, name, octave, amps):
     ctx.write(f'{ctx.NS}/worldgen/noise/coast_{name}.json',
               {'base_octave': octave, 'octave_count': len(amps), 'base_amplitude': 1.0, 'amplitude_modifiers': amps})
-    return {'type': 'minecraft:noise', 'noise': f'{ctx.NS}:coast_{name}', 'xz_scale': 1.0, 'y_scale': 0.0}
+    # hscale (build_data PARAMS): coast noises sampled at (x, z) / hscale like every other horizontal structure;
+    # the shapes themselves are in router units (continentalness / |ridges|) and scale with the router noises
+    return {'type': 'minecraft:noise', 'noise': f'{ctx.NS}:coast_{name}', 'xz_scale': 1.0 / ctx.P.get('hscale', 1.0), 'y_scale': 0.0}
 
 
 def _clamp(x, lo, hi): return {'type': 'minecraft:clamp', 'input': x, 'min': lo, 'max': hi}

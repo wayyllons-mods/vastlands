@@ -9,18 +9,18 @@
         "coordinate": {
           "type": "minecraft:noise",
           "noise": "vastlands:underriver_lava_shape",
-          "xz_scale": 1.0,
+          "xz_scale": 1.25,
           "y_scale": 0.0
         },
         "points": [
           {
             "location": -0.6,
-            "value": 0.1111111111111111,
+            "value": 0.17361111111111108,
             "derivative": 0.0
           },
           {
             "location": 0.6,
-            "value": 0.04,
+            "value": 0.0625,
             "derivative": 0.0
           }
         ]

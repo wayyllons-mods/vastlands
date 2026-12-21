@@ -11,9 +11,9 @@
       "left": {
         "type": "minecraft:add",
         "left": "vastlands:overworld/pond/ds",
-        "right": 20.0
+        "right": 16.0
       },
-      "right": 0.00055
+      "right": 0.0006875000000000001
     }
   },
   "min_inclusive": 0.05,

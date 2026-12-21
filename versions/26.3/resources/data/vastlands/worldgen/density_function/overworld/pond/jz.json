@@ -19,7 +19,7 @@
           "type": "minecraft:max",
           "left": {
             "type": "minecraft:sub",
-            "left": 64.0,
+            "left": 48.0,
             "right": "vastlands:overworld/pond/_b"
           },
           "right": 0.0

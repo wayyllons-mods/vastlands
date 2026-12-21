@@ -9,7 +9,7 @@
       "from_coordinate": 0,
       "to_coordinate": 65536,
       "from_value": 0.0,
-      "to_value": 821.0
+      "to_value": 1026.0
     },
     "right": {
       "type": "minecraft:gradient",
@@ -18,7 +18,7 @@
       "from_coordinate": 0,
       "to_coordinate": 65536,
       "from_value": 0.0,
-      "to_value": 299.0
+      "to_value": 374.0
     }
   },
   "right": {
@@ -28,7 +28,7 @@
       "left": {
         "type": "minecraft:noise",
         "noise": "vastlands:dune_warp_big",
-        "xz_scale": 1.0,
+        "xz_scale": 1.25,
         "y_scale": 0.0
       },
       "right": 1.6
@@ -38,7 +38,7 @@
       "left": {
         "type": "minecraft:noise",
         "noise": "vastlands:dune_warp_small",
-        "xz_scale": 1.0,
+        "xz_scale": 1.25,
         "y_scale": 0.0
       },
       "right": 0.5

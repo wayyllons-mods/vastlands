@@ -11,7 +11,7 @@
         "left": "vastlands:overworld/pond/c_dx",
         "right": -1.0
       },
-      "right": 0.06944444444444445
+      "right": 0.08680555555555554
     }
   },
   "shift_z": {
@@ -24,9 +24,9 @@
         "left": "vastlands:overworld/pond/c_dz",
         "right": -1.0
       },
-      "right": 0.06944444444444445
+      "right": 0.08680555555555554
     }
   },
-  "xz_scale": 1.1111111111111112,
+  "xz_scale": 1.3888888888888886,
   "y_scale": 0.0
 }

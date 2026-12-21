@@ -44,6 +44,8 @@ PARAMS = {
     'shore': (-0.17, -0.14),             # continentalness: no dunes on beaches / in the sea (shoreline ~-0.165)
     'river': (0.0225, 0.06),             # |terrain ridges|: river biome band is |r| < 0.0225
     'low_ground': (65.0, 76.0),          # pre-dune terrain height (Y): no dunes at sea level (coasts, river valleys, oases)
+    'hscale': 1.0,                       # global horizontal scale (build_data PARAMS 'hscale'): crest spacing and
+                                         # noise wavelengths x hscale, heights unchanged
 }
 
 
@@ -94,7 +96,7 @@ def apply(write, ns, ref, router, terrain, params=None, keep=None):
         oct_, amps, scale = spec
         write(f'{ns}/worldgen/noise/dune_{name}.json', {'base_octave': oct_, 'octave_count': len(amps),
               'base_amplitude': 1.0, 'amplitude_modifiers': amps})
-        return {'type': 'minecraft:noise', 'noise': f'{ns}:dune_{name}', 'xz_scale': scale, 'y_scale': 0.0}
+        return {'type': 'minecraft:noise', 'noise': f'{ns}:dune_{name}', 'xz_scale': scale / P['hscale'], 'y_scale': 0.0}
 
     # --- mask (0..1), from the biome-source router values
     T, C, E, R = router['temperature'], router['continents'], router['erosion'], router['ridges']
@@ -120,8 +122,9 @@ def apply(write, ns, ref, router, terrain, params=None, keep=None):
     # --- phase (cycles): seamless tiled gradients along the wind direction + warp
     th = math.radians(P['wind_deg'])
     L = P['tile']
-    cx = round(L * math.cos(th) / P['period'])   # whole cycles per tile -> no seam at tile edges
-    cz = round(L * math.sin(th) / P['period'])
+    period = P['period'] * P['hscale']
+    cx = round(L * math.cos(th) / period)   # whole cycles per tile -> no seam at tile edges
+    cz = round(L * math.sin(th) / period)
     gx = {'type': 'minecraft:gradient', 'axis': 'x', 'tiling': 'repeat', 'from_coordinate': 0, 'to_coordinate': L,
           'from_value': 0.0, 'to_value': float(cx)}
     gz = {'type': 'minecraft:gradient', 'axis': 'z', 'tiling': 'repeat', 'from_coordinate': 0, 'to_coordinate': L,

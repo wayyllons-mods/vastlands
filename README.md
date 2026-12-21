@@ -13,14 +13,26 @@ Each jar only loads on its own Minecraft version (the loaders refuse the others)
 
 | Minecraft | Fabric | NeoForge |
 |---|---|---|
-| 26.3 | `vastlands-fabric-0.3.0+26.3.jar` | `vastlands-neoforge-0.3.0+26.3.jar` |
-| 26.4, 26.4.1 | `vastlands-fabric-0.3.0+26.4.jar` | `vastlands-neoforge-0.3.0+26.4.jar` |
+| 26.3 | `vastlands-fabric-0.4.0+26.3.jar` | `vastlands-neoforge-0.4.0+26.3.jar` |
+| 26.4, 26.4.1 | `vastlands-fabric-0.4.0+26.4.jar` | `vastlands-neoforge-0.4.0+26.4.jar` |
 
 The terrain is the same on both versions. 26.4's new ice caves also generate in Vastlands worlds, at about vanilla
 depth (see DESIGN.md for details).
 
+New in 0.4.0:
+- Everything horizontal is 20% smaller (0.8x): continents, oceans, mountain ranges, valleys and rivers, climate and
+  biome zones, lakes, ponds, dunes, cliffs, fjords, deltas and underground rivers. Heights are unchanged. One knob:
+  `hscale` in `tools/build_data.py`.
+- Smoother terrain to compensate: mean land slope about 9% above vanilla (hills and valley sides slightly gentler, 3D
+  noise roughness reduced; plateaus ~Y140-150, highest peaks ~Y480-560).
+- More lakes and ponds per area (same rules, closer spacing): about 1.1 lakes per km2 of land above Y100 and ~16
+  ponds per km2 of land above Y70.
+- Lakes and ponds no longer leak their water level onto downhill slopes next to the bank (wider embankment).
+- Existing 0.3.0 worlds: newly generated chunks use the new scale, so there will be seams at the border of explored
+  terrain. Start a new world for 0.4.0.
+
 New in 0.3.0:
-- Upland lakes: about 0.7-0.8 lakes per km2 of land above Y100 (lake levels Y90-470), mostly 40-190 blocks across,
+- Upland lakes (0.3.0 numbers; see 0.4.0 above): about 0.7-0.8 lakes per km2 of land above Y100 (lake levels Y90-470), mostly 40-190 blocks across,
   with flat water in real hollows and banks; frozen in cold biomes. Most of them use the river / frozen river biome.
 - Small ponds: about 10 per km2 of land above Y70 (16 on plateaus, 8-9 on hills, 7-8 in mountains, ~5 as desert
   oases), 12-28 blocks across, 2-5 deep, one flat water level, in the surrounding land biome.
@@ -45,10 +57,10 @@ Needs JDK 25 (Gradle toolchain is set to 25). One build produces all four jars:
     ./gradlew build
 
 Output:
-- `fabric/26.3/build/libs/vastlands-fabric-0.3.0+26.3.jar`
-- `neoforge/26.3/build/libs/vastlands-neoforge-0.3.0+26.3.jar`
-- `fabric/26.4/build/libs/vastlands-fabric-0.3.0+26.4.jar`
-- `neoforge/26.4/build/libs/vastlands-neoforge-0.3.0+26.4.jar`
+- `fabric/26.3/build/libs/vastlands-fabric-0.4.0+26.3.jar`
+- `neoforge/26.3/build/libs/vastlands-neoforge-0.4.0+26.3.jar`
+- `fabric/26.4/build/libs/vastlands-fabric-0.4.0+26.4.jar`
+- `neoforge/26.4/build/libs/vastlands-neoforge-0.4.0+26.4.jar`
 
 Layout: each `(loader, Minecraft version)` pair is a Gradle subproject (`:fabric-26.4`, ...) in `<loader>/<mc>/`.
 They all use the shared `fabric/build.gradle` or `neoforge/build.gradle`. Version-specific inputs are in `versions/<mc>/`:

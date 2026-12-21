@@ -7,9 +7,9 @@
       "axis": "x",
       "tiling": "repeat",
       "from_coordinate": 0,
-      "to_coordinate": 12,
-      "from_value": -96.0,
-      "to_value": 96.0
+      "to_coordinate": 10,
+      "from_value": -80.0,
+      "to_value": 80.0
     },
     "right": 0.5
   }

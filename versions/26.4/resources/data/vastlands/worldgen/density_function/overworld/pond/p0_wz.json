@@ -5,7 +5,7 @@
     "left": {
       "type": "minecraft:noise",
       "noise": "vastlands:shift",
-      "xz_scale": 0.25,
+      "xz_scale": 0.3125,
       "y_scale": 0.0,
       "shift_x": {
         "type": "minecraft:mul",
@@ -18,7 +18,7 @@
           },
           "right": "vastlands:overworld/pond/p0_dz"
         },
-        "right": 0.25
+        "right": 0.3125
       },
       "shift_y": {
         "type": "minecraft:mul",
@@ -27,12 +27,12 @@
           "left": "vastlands:overworld/pond/ax",
           "right": "vastlands:overworld/pond/p0_dx"
         },
-        "right": 0.25
+        "right": 0.3125
       },
       "shift_z": {
         "type": "minecraft:mul",
         "left": "vastlands:overworld/pond/az",
-        "right": -0.25
+        "right": -0.3125
       }
     },
     "right": 4.0

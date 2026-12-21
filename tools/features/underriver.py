@@ -55,6 +55,9 @@ DEFAULTS = {
     'lava_zone_blocks': 14.0, 'lava_zone_band': (-64, -30),
     # --- shared
     'strength': 0.35, 'roughness': 0.25, 'fd_step': 4.0, 'cell_y': 4,
+    # global horizontal scale (build_data PARAMS 'hscale'): path/warp/shape noises sampled at (x, z) / hscale (the warp
+    # amplitudes above are hscale-1 blocks), half-widths x hscale; heights, wall roughness and aquifer zones unchanged
+    'hscale': 1.0,
 }
 
 
@@ -176,12 +179,17 @@ def build(write, ns, offset_ref, vanilla_noodle, overrides=None):
         noise_def(f'{kind}_shape', Q[f'{kind}_octave'] + 2, [1.0, 0.5])   # width / height modulation
         noise_def(f'{kind}_level', Q[f'{kind}_octave'] + 3, [1.0])
         w, e = Q[f'{kind}_warp'], float(Q['fd_step'])
+        F = 1.0 / Q['hscale']
 
         def path(dx, dz):
-            # path noise at (x+dx, z+dz), domain-warped (warp evaluated at the offset point too)
-            wa = _noise(N(f'{kind}_warp_a'), sx=dx or None, sz=dz or None)
-            wb = _noise(N(f'{kind}_warp_b'), sx=dx or None, sz=dz or None)
-            return _noise(N(f'{kind}_path'), sx=_add(_mul(wa, w), dx), sz=_add(_mul(wb, w), dz))
+            # path noise at (x+dx, z+dz), domain-warped (warp evaluated at the offset point too); all at (x, z) / hscale
+            if F == 1.0:
+                wa = _noise(N(f'{kind}_warp_a'), sx=dx or None, sz=dz or None)
+                wb = _noise(N(f'{kind}_warp_b'), sx=dx or None, sz=dz or None)
+                return _noise(N(f'{kind}_path'), sx=_add(_mul(wa, w), dx), sz=_add(_mul(wb, w), dz))
+            wa = _noise(N(f'{kind}_warp_a'), xz=F, sx=(dx * F) or None, sz=(dz * F) or None)
+            wb = _noise(N(f'{kind}_warp_b'), xz=F, sx=(dx * F) or None, sz=(dz * F) or None)
+            return _noise(N(f'{kind}_path'), xz=F, sx=_add(_mul(wa, w * F), dx * F), sz=_add(_mul(wb, w * F), dz * F))
         # distance^2 to the zero-contour ~= P^2 / |grad P|^2 (gradient by forward differences over fd_step blocks)
         write(DF + f'{kind}_p.json', _cache(path(0.0, 0.0)))
         p0 = R(f'{kind}_p')
@@ -191,9 +199,10 @@ def build(write, ns, offset_ref, vanilla_noodle, overrides=None):
         dist2 = {'type': 'minecraft:div', 'left': _mul(_sq(p0), e * e), 'right': g2}
         # only evaluate the gradient near a contour: |P| above `near` is always far from the channel
         write(DF + f'{kind}_dist2.json', _cache(_rc(_abs(p0), 0.0, Q[f'{kind}_near'], dist2, 1.0e6)))
-        hw = _lin_spline(_noise(N(f'{kind}_shape')), [(x, 1.0 / (h * h)) for x, h in Q[f'{kind}_hw']])
-        yc = _add(Q[f'{kind}_yc'], _mul(_noise(N(f'{kind}_level')), Q[f'{kind}_yc_amp']))
-        hinv = _lin_spline(_noise(N(f'{kind}_shape'), xz=0.7), [(x, 1.0 / h) for x, h in Q[f'{kind}_hh']])
+        hs = Q['hscale']
+        hw = _lin_spline(_noise(N(f'{kind}_shape'), xz=F), [(x, 1.0 / (h * h * hs * hs)) for x, h in Q[f'{kind}_hw']])
+        yc = _add(Q[f'{kind}_yc'], _mul(_noise(N(f'{kind}_level'), xz=F), Q[f'{kind}_yc_amp']))
+        hinv = _lin_spline(_noise(N(f'{kind}_shape'), xz=0.7 * F), [(x, 1.0 / h) for x, h in Q[f'{kind}_hh']])
         write(DF + f'{kind}_r2.json', _cache(_mul(R(f'{kind}_dist2'), hw)))
         write(DF + f'{kind}_yc.json', _cache(yc))
         write(DF + f'{kind}_hinv.json', _cache(hinv))
@@ -204,7 +213,7 @@ def build(write, ns, offset_ref, vanilla_noodle, overrides=None):
         if kind == 'lava':
             noise_def('lava_rarity', Q['lava_rarity_octave'], [1.0])
             lo, hi = Q['lava_rarity']
-            gate = _add(gate, _lin_spline(_noise(N('lava_rarity')), [(lo, 2.0), (hi, 0.0)]))
+            gate = _add(gate, _lin_spline(_noise(N('lava_rarity'), xz=F), [(lo, 2.0), (hi, 0.0)]))
         write(DF + f'{kind}_gate.json', _cache(gate))
         # closed gate (>= 1.9) skips the whole tube computation
         carve = _rc(R(f'{kind}_gate'), -1.0, 1.9, _add(_mul(_add(shape, -1.0), Q['strength']), R(f'{kind}_gate')), 1.0)

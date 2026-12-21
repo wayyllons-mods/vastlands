@@ -3,6 +3,6 @@
   "noise": "vastlands:temperature",
   "shift_x": "vastlands:overworld/shift_x",
   "shift_z": "vastlands:overworld/shift_z",
-  "xz_scale": 0.2,
+  "xz_scale": 0.25,
   "y_scale": 0.0
 }

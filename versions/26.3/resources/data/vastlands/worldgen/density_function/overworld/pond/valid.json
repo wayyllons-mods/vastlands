@@ -51,9 +51,9 @@
                       "left": {
                         "type": "minecraft:add",
                         "left": "vastlands:overworld/pond/ds",
-                        "right": 20.0
+                        "right": 16.0
                       },
-                      "right": 0.00025
+                      "right": 0.0003125
                     }
                   },
                   "min_inclusive": -0.04,
@@ -73,9 +73,9 @@
                         "left": {
                           "type": "minecraft:add",
                           "left": "vastlands:overworld/pond/ds",
-                          "right": 20.0
+                          "right": 16.0
                         },
-                        "right": 0.00025
+                        "right": 0.0003125
                       }
                     },
                     "min_inclusive": -0.15,
@@ -94,10 +94,18 @@
                           "left": {
                             "type": "minecraft:noise",
                             "noise": "vastlands:coast_cliff",
-                            "xz_scale": 1.0,
+                            "xz_scale": 1.25,
                             "y_scale": 0.0,
-                            "shift_x": "vastlands:overworld/pond/p0_dx",
-                            "shift_z": "vastlands:overworld/pond/p0_dz"
+                            "shift_x": {
+                              "type": "minecraft:mul",
+                              "left": "vastlands:overworld/pond/p0_dx",
+                              "right": 1.25
+                            },
+                            "shift_z": {
+                              "type": "minecraft:mul",
+                              "left": "vastlands:overworld/pond/p0_dz",
+                              "right": 1.25
+                            }
                           },
                           "right": {
                             "type": "minecraft:mul",
@@ -117,9 +125,9 @@
                           "left": {
                             "type": "minecraft:add",
                             "left": "vastlands:overworld/pond/ds",
-                            "right": 20.0
+                            "right": 16.0
                           },
-                          "right": 0.0002
+                          "right": 0.00025
                         }
                       },
                       "min_inclusive": -1000000.0,
@@ -146,19 +154,27 @@
                             "left": {
                               "type": "minecraft:noise",
                               "noise": "vastlands:coast_delta",
-                              "xz_scale": 1.0,
+                              "xz_scale": 1.25,
                               "y_scale": 0.0,
-                              "shift_x": "vastlands:overworld/pond/p0_dx",
-                              "shift_z": "vastlands:overworld/pond/p0_dz"
+                              "shift_x": {
+                                "type": "minecraft:mul",
+                                "left": "vastlands:overworld/pond/p0_dx",
+                                "right": 1.25
+                              },
+                              "shift_z": {
+                                "type": "minecraft:mul",
+                                "left": "vastlands:overworld/pond/p0_dz",
+                                "right": 1.25
+                              }
                             },
                             "right": {
                               "type": "minecraft:mul",
                               "left": {
                                 "type": "minecraft:add",
                                 "left": "vastlands:overworld/pond/ds",
-                                "right": 20.0
+                                "right": 16.0
                               },
-                              "right": 0.0002
+                              "right": 0.00025
                             }
                           },
                           "min_inclusive": -1000000.0,
@@ -186,10 +202,18 @@
                 "input": {
                   "type": "minecraft:noise",
                   "noise": "vastlands:coast_fjord",
-                  "xz_scale": 1.0,
+                  "xz_scale": 1.25,
                   "y_scale": 0.0,
-                  "shift_x": "vastlands:overworld/pond/p0_dx",
-                  "shift_z": "vastlands:overworld/pond/p0_dz"
+                  "shift_x": {
+                    "type": "minecraft:mul",
+                    "left": "vastlands:overworld/pond/p0_dx",
+                    "right": 1.25
+                  },
+                  "shift_z": {
+                    "type": "minecraft:mul",
+                    "left": "vastlands:overworld/pond/p0_dz",
+                    "right": 1.25
+                  }
                 },
                 "min_inclusive": -0.03,
                 "max_exclusive": 1000000.0,
@@ -207,9 +231,9 @@
                           "left": {
                             "type": "minecraft:add",
                             "left": "vastlands:overworld/pond/ds",
-                            "right": 20.0
+                            "right": 16.0
                           },
-                          "right": 0.00025
+                          "right": 0.0003125
                         }
                       },
                       "min_inclusive": 0.42,
@@ -230,9 +254,9 @@
                           "left": {
                             "type": "minecraft:add",
                             "left": "vastlands:overworld/pond/ds",
-                            "right": 20.0
+                            "right": 16.0
                           },
-                          "right": 0.0006
+                          "right": 0.0007499999999999999
                         }
                       },
                       "min_inclusive": 0.15,
@@ -265,9 +289,9 @@
             "left": {
               "type": "minecraft:add",
               "left": "vastlands:overworld/pond/ds",
-              "right": 20.0
+              "right": 16.0
             },
-            "right": 0.00055
+            "right": 0.0006875000000000001
           }
         },
         "min_inclusive": 0.05,

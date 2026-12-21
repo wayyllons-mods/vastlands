@@ -42,7 +42,7 @@
             "left": {
               "type": "minecraft:noise",
               "noise": "vastlands:coast_cliff_height",
-              "xz_scale": 1.0,
+              "xz_scale": 1.25,
               "y_scale": 0.0
             },
             "right": 0.25

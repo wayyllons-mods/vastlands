@@ -8,7 +8,7 @@
         "type": "minecraft:add",
         "left": {
           "type": "minecraft:add",
-          "left": -36.0,
+          "left": -20.0,
           "right": "vastlands:overworld/pond/c__b"
         },
         "right": {
@@ -20,12 +20,12 @@
               "type": "minecraft:sub",
               "left": {
                 "type": "minecraft:sub",
-                "left": 64.0,
+                "left": 48.0,
                 "right": "vastlands:overworld/pond/c__b"
               },
               "right": {
                 "type": "minecraft:add",
-                "left": -36.0,
+                "left": -20.0,
                 "right": "vastlands:overworld/pond/c__b"
               }
             },

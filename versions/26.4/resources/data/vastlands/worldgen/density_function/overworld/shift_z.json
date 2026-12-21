@@ -3,9 +3,22 @@
   "input": {
     "type": "minecraft:mul",
     "left": {
-      "type": "minecraft:shift_b",
-      "noise": "vastlands:shift"
+      "type": "minecraft:noise",
+      "noise": "vastlands:shift",
+      "xz_scale": 0.0,
+      "y_scale": 0.0,
+      "shift_x": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/shift_az",
+        "right": 0.3125
+      },
+      "shift_y": {
+        "type": "minecraft:mul",
+        "left": "vastlands:overworld/shift_ax",
+        "right": 0.3125
+      },
+      "shift_z": 0.0
     },
-    "right": 1.0
+    "right": 4.0
   }
 }

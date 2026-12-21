@@ -29,7 +29,7 @@
               "left": {
                 "type": "minecraft:noise",
                 "noise": "vastlands:underriver_lava_path",
-                "xz_scale": 1.0,
+                "xz_scale": 1.25,
                 "y_scale": 0.0,
                 "shift_x": {
                   "type": "minecraft:add",
@@ -38,13 +38,13 @@
                     "left": {
                       "type": "minecraft:noise",
                       "noise": "vastlands:underriver_lava_warp_a",
-                      "xz_scale": 1.0,
+                      "xz_scale": 1.25,
                       "y_scale": 0.0,
-                      "shift_x": 4.0
+                      "shift_x": 5.0
                     },
-                    "right": 40.0
+                    "right": 50.0
                   },
-                  "right": 4.0
+                  "right": 5.0
                 },
                 "shift_z": {
                   "type": "minecraft:add",
@@ -53,11 +53,11 @@
                     "left": {
                       "type": "minecraft:noise",
                       "noise": "vastlands:underriver_lava_warp_b",
-                      "xz_scale": 1.0,
+                      "xz_scale": 1.25,
                       "y_scale": 0.0,
-                      "shift_x": 4.0
+                      "shift_x": 5.0
                     },
-                    "right": 40.0
+                    "right": 50.0
                   },
                   "right": 0.0
                 }
@@ -76,7 +76,7 @@
               "left": {
                 "type": "minecraft:noise",
                 "noise": "vastlands:underriver_lava_path",
-                "xz_scale": 1.0,
+                "xz_scale": 1.25,
                 "y_scale": 0.0,
                 "shift_x": {
                   "type": "minecraft:add",
@@ -85,11 +85,11 @@
                     "left": {
                       "type": "minecraft:noise",
                       "noise": "vastlands:underriver_lava_warp_a",
-                      "xz_scale": 1.0,
+                      "xz_scale": 1.25,
                       "y_scale": 0.0,
-                      "shift_z": 4.0
+                      "shift_z": 5.0
                     },
-                    "right": 40.0
+                    "right": 50.0
                   },
                   "right": 0.0
                 },
@@ -100,13 +100,13 @@
                     "left": {
                       "type": "minecraft:noise",
                       "noise": "vastlands:underriver_lava_warp_b",
-                      "xz_scale": 1.0,
+                      "xz_scale": 1.25,
                       "y_scale": 0.0,
-                      "shift_z": 4.0
+                      "shift_z": 5.0
                     },
-                    "right": 40.0
+                    "right": 50.0
                   },
-                  "right": 4.0
+                  "right": 5.0
                 }
               },
               "right": {

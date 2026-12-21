@@ -11,7 +11,7 @@
         "right": {
           "type": "minecraft:mul",
           "left": "vastlands:overworld/lake/p0_dx",
-          "right": 0.05555555555555555
+          "right": 0.06944444444444445
         }
       },
       "shift_z": {
@@ -20,10 +20,10 @@
         "right": {
           "type": "minecraft:mul",
           "left": "vastlands:overworld/lake/p0_dz",
-          "right": 0.05555555555555555
+          "right": 0.06944444444444445
         }
       },
-      "xz_scale": 0.05555555555555555,
+      "xz_scale": 0.06944444444444445,
       "y_scale": 0.0
     }
   },
@@ -38,7 +38,7 @@
         "right": {
           "type": "minecraft:mul",
           "left": "vastlands:overworld/lake/p0_dx",
-          "right": 0.05555555555555555
+          "right": 0.06944444444444445
         }
       },
       "shift_z": {
@@ -47,10 +47,10 @@
         "right": {
           "type": "minecraft:mul",
           "left": "vastlands:overworld/lake/p0_dz",
-          "right": 0.05555555555555555
+          "right": 0.06944444444444445
         }
       },
-      "xz_scale": 0.05555555555555555,
+      "xz_scale": 0.06944444444444445,
       "y_scale": 0.0
     }
   }

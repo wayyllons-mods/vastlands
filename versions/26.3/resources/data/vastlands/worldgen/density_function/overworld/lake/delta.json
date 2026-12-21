@@ -49,7 +49,7 @@
                             "right": {
                               "type": "minecraft:mul",
                               "left": "vastlands:overworld/lake/_r",
-                              "right": 0.1
+                              "right": 0.125
                             }
                           },
                           "min": 3.0,
@@ -123,7 +123,7 @@
                   "type": "minecraft:range_choice",
                   "input": "vastlands:overworld/lake/t",
                   "min_inclusive": 0.0,
-                  "max_exclusive": 30.0,
+                  "max_exclusive": 44.0,
                   "when_in_range": {
                     "type": "minecraft:min",
                     "left": {
@@ -145,7 +145,7 @@
                           "left": {
                             "type": "minecraft:sub",
                             "left": "vastlands:overworld/lake/t",
-                            "right": 14.0
+                            "right": 28.0
                           },
                           "right": 0.0
                         },

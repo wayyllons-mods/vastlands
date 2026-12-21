@@ -17,7 +17,7 @@
           "noise": "vastlands:erosion_detail",
           "shift_x": "vastlands:overworld/shift_x",
           "shift_z": "vastlands:overworld/shift_z",
-          "xz_scale": 0.1923076923076923,
+          "xz_scale": 0.24038461538461536,
           "y_scale": 0.0
         },
         "right": 0.6

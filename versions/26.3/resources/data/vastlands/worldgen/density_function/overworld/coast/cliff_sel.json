@@ -5,7 +5,7 @@
     "left": {
       "type": "minecraft:noise",
       "noise": "vastlands:coast_cliff",
-      "xz_scale": 1.0,
+      "xz_scale": 1.25,
       "y_scale": 0.0
     },
     "right": {

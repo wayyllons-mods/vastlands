@@ -7,23 +7,23 @@
       "points": [
         {
           "location": 0.0,
-          "value": 16.0,
-          "derivative": 57.0
+          "value": 12.8,
+          "derivative": 45.6
         },
         {
           "location": 0.5,
-          "value": 44.5,
-          "derivative": 85.50000000000001
+          "value": 35.6,
+          "derivative": 68.40000000000002
         },
         {
           "location": 0.8,
-          "value": 88.96000000000001,
-          "derivative": 173.97391304347826
+          "value": 71.168,
+          "derivative": 139.17913043478262
         },
         {
           "location": 1.0,
-          "value": 130.0,
-          "derivative": 205.20000000000002
+          "value": 104.0,
+          "derivative": 164.16
         }
       ]
     }

@@ -5,7 +5,7 @@
     "noise": "vastlands:ridge",
     "shift_x": "vastlands:overworld/shift_x",
     "shift_z": "vastlands:overworld/shift_z",
-    "xz_scale": 0.03125,
+    "xz_scale": 0.0390625,
     "y_scale": 0.0
   }
 }

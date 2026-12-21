@@ -15,7 +15,7 @@
             "left": "vastlands:overworld/pond/c_dx",
             "right": -1.0
           },
-          "right": 0.05555555555555555
+          "right": 0.06944444444444445
         }
       },
       "shift_z": {
@@ -28,10 +28,10 @@
             "left": "vastlands:overworld/pond/c_dz",
             "right": -1.0
           },
-          "right": 0.05555555555555555
+          "right": 0.06944444444444445
         }
       },
-      "xz_scale": 0.8888888888888888,
+      "xz_scale": 1.1111111111111112,
       "y_scale": 0.0
     }
   },
@@ -50,7 +50,7 @@
             "left": "vastlands:overworld/pond/c_dx",
             "right": -1.0
           },
-          "right": 0.05555555555555555
+          "right": 0.06944444444444445
         }
       },
       "shift_z": {
@@ -63,10 +63,10 @@
             "left": "vastlands:overworld/pond/c_dz",
             "right": -1.0
           },
-          "right": 0.05555555555555555
+          "right": 0.06944444444444445
         }
       },
-      "xz_scale": 0.8888888888888888,
+      "xz_scale": 1.1111111111111112,
       "y_scale": 0.0
     }
   }

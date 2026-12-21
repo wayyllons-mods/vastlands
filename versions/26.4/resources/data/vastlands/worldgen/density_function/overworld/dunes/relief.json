@@ -83,7 +83,7 @@
                 "left": {
                   "type": "minecraft:noise",
                   "noise": "vastlands:dune_height",
-                  "xz_scale": 1.0,
+                  "xz_scale": 1.25,
                   "y_scale": 0.0
                 },
                 "right": 9.0
